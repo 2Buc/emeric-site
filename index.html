@@ -124,6 +124,10 @@ h2.h{font:600 42px/1.05 "Inter Tight",sans-serif;letter-spacing:-.025em}
 .card .met{border-top:1px solid var(--rule);padding-top:14px;margin-top:12px;display:flex;justify-content:space-between;align-items:end}
 .card .met b{font:600 38px/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
 .card .met span{color:var(--mute);font-size:12.5px;text-align:right}
+.srcl{display:inline-block;margin-top:10px;color:var(--amber);text-decoration:none;border-bottom:1px solid currentColor;font-weight:500}
+.more{margin-top:28px}.more .mono{color:var(--soft);display:block;margin-bottom:10px}.more ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px}
+.more li{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-top:1px solid var(--rule)}.more a{color:var(--ink);font:600 15px "Inter Tight",sans-serif;text-decoration:none}.more a:hover{color:var(--amber)}.more li span{color:var(--mute);font-size:13px;line-height:1.45}
+@media(max-width:760px){.more ul{grid-template-columns:1fr}}
 .detail{display:none;margin-top:12px;border:1px solid var(--rule);border-radius:16px;background:var(--bg2);padding:24px;grid-template-columns:repeat(3,1fr);gap:24px}
 .detail.on{display:grid;animation:tabin .35s}.detail .mono{color:var(--soft);display:block;margin-bottom:8px}
 /* ---------- race ---------- */
@@ -343,11 +347,19 @@ section.tab.leave{opacity:0;transform:translateY(-8px);transition:opacity .2s ea
  <h2 class="h" data-c="work.title"></h2>
  <p class="lede" data-c="work.lede"></p>
  <div class="cards">
-  <div class="card" data-case="0"><div class="top mono"><span>01</span><span class="c" data-c="work.c1k"></span></div><h3 data-c="work.c1t"></h3><p data-c="work.c1s"></p><canvas data-seed="1"></canvas><div class="met"><b>+00%</b><span>Outcome<br><span class="ph">Placeholder</span></span></div></div>
+  <div class="card" data-case="0"><div class="top mono"><span>01</span><span class="c" data-c="work.c1k"></span></div><h3 data-c="work.c1t"></h3><p data-c="work.c1s"></p><canvas data-seed="1"></canvas><div class="met"><b>£267k+</b><span>Annual savings<br>identified</span></div></div>
   <div class="card" data-case="1"><div class="top mono"><span>02</span><span class="c" data-c="work.c2k"></span></div><h3 data-c="work.c2t"></h3><p data-c="work.c2s"></p><canvas data-seed="2"></canvas><div class="met"><b>4×</b><span>Faster pipeline runs<br>and 85× lower cost</span></div></div>
-  <div class="card" data-case="2"><div class="top mono"><span>03</span><span class="c" data-c="work.c3k"></span></div><h3 data-c="work.c3t"></h3><p data-c="work.c3s"></p><canvas data-seed="3"></canvas><div class="met"><b>00 h</b><span>Saved / month<br><span class="ph">Placeholder</span></span></div></div>
+  <div class="card" data-case="2"><div class="top mono"><span>03</span><span class="c" data-c="work.c3k"></span></div><h3 data-c="work.c3t"></h3><p data-c="work.c3s"></p><canvas data-seed="3"></canvas><div class="met"><b>8 wks</b><span>Full model suite<br>across 7 data domains</span></div></div>
  </div>
  <div class="detail" id="detail"><div><span class="mono">Context</span><p id="dc"></p></div><div><span class="mono">Approach</span><p id="da"></p></div><div><span class="mono">Outcome</span><p id="do"></p></div></div>
+
+ <div class="more"><span class="mono">More 173tech client work · published case studies</span><ul>
+  <li><a href="https://173tech.com/washclub/" target="_blank" rel="noopener">WashClub</a><span>Cost per conversion down 72% ($122 to $34); customer lifetime value up 41.4% in two months.</span></li>
+  <li><a href="https://173tech.com/rebrandly/" target="_blank" rel="noopener">Rebrandly</a><span>Five data sources unified; manual data requests down 80%; conversion numbers found inflated by up to 75%.</span></li>
+  <li><a href="https://173tech.com/routine/" target="_blank" rel="noopener">Routine</a><span>15 product features tracked, 50+ business metrics modelled, 4 core dashboards.</span></li>
+  <li><a href="https://173tech.com/simplifyvms/" target="_blank" rel="noopener">SimplifyVMS</a><span>$330,000+ in annual tech stack savings identified; client onboarding down 75%.</span></li>
+  <li><a href="https://173tech.com/digital-ventures-revenue-intelligence/" target="_blank" rel="noopener">Digital Ventures: revenue intelligence</a><span>84 KPIs, under 0.01% revenue reconciliation gap, automated executive dashboard.</span></li>
+ </ul></div>
  <div class="next"><span class="mono">03 / 05</span><a data-go="race">Next · <span data-l="race"></span> →</a></div>
 </div></section>
 <!-- RACE -->
@@ -380,7 +392,7 @@ section.tab.leave{opacity:0;transform:translateY(-8px);transition:opacity .2s ea
 <div id="gear"><div class="g"><span data-c="gearK"></span><b data-c="gearT"></b></div></div>
 <div id="note"></div>
 <script>
-/* shared: hash router, game embed, placeholder notes, landing profile */
+/* shared: hash router, game embed, notes, landing profile */
 const TABS=['home','cv','work','race','contact'];
 const VARS=['footprints'];   // v11: footprints is THE version
 let curTab=null,variant='footprints',busy=false;
@@ -438,10 +450,10 @@ const COPY={
           raceK:'The race',raceT:'Make the calls',raceS:'Trail simulation · ≈5 min',
           p1k:'Career',p2k:'Bike',p3k:'Run'},
     cv:{title:'Experience.',lede:'Three years leading client work. Being asked to step into a lead role.',next:'Next leg',kit:'Kit'},
-    work:{title:'Selected work.',lede:'Three ways I use data. Case 02 is real client work; cases 01 and 03 are placeholders until real, shareable ones are written up.',
-          c1k:'Strategy',c1t:'Where to place the next bet',c1s:'A fuzzy question, turned into a decision with a number on it.',
+    work:{title:'Selected work.',lede:'Client engagements from my time at 173tech. Cases 01 and 03 link to the published 173tech case studies; case 02 comes from my CV.',
+          c1k:'Strategy',c1t:'A data roadmap for 15% growth',c1s:'Digital Ventures: 30 data sources, no shared metric definitions, and a plan to move from 9.8% to 15% growth.',
           c2k:'Analysis',c2t:'One model, one source of truth',c2s:'Warehouse, dbt models and a dashboard people actually open.',
-          c3k:'AI & automation',c3t:'Automate the grind',c3s:'AI where it saves hours, not where it makes a demo.'},
+          c3k:'AI-powered analytics',c3t:'Self-serve analytics, AI-ready',c3s:'Blink IQ 2.0: the data models behind plain-English queries for enterprise customers.'},
     race:{title:'Make the calls. See if you\'d finish.',lede:'Trail mini-game · pick a race · stop at each numbered arch · ≈3 min',
           fs:'Full screen',fsx:'Exit',
           s1:'Real · Bike',s2:'Real · Ultra',s3:'Real · Run',s4:'Real · Engine',
@@ -460,10 +472,10 @@ const COPY={
           raceK:'The race',raceT:'Make the calls',raceS:'Trail simulation · ≈5 min',
           p1k:'Career',p2k:'Bike',p3k:'Run'},
     cv:{title:'Experience.',lede:'Three years leading client work. Being asked to step into a lead role.',next:'Next leg',kit:'Kit'},
-    work:{title:'Selected work.',lede:'Three ways I use data. Case 02 is real client work; cases 01 and 03 are placeholders until real, shareable ones are written up.',
-          c1k:'Strategy',c1t:'Where to place the next bet',c1s:'A fuzzy question, turned into a decision with a number on it.',
+    work:{title:'Selected work.',lede:'Client engagements from my time at 173tech. Cases 01 and 03 link to the published 173tech case studies; case 02 comes from my CV.',
+          c1k:'Strategy',c1t:'A data roadmap for 15% growth',c1s:'Digital Ventures: 30 data sources, no shared metric definitions, and a plan to move from 9.8% to 15% growth.',
           c2k:'Analysis',c2t:'One model, one source of truth',c2s:'Warehouse, dbt models and a dashboard people actually open.',
-          c3k:'AI & automation',c3t:'Automate the grind',c3s:'AI where it saves hours, not where it makes a demo.'},
+          c3k:'AI-powered analytics',c3t:'Self-serve analytics, AI-ready',c3s:'Blink IQ 2.0: the data models behind plain-English queries for enterprise customers.'},
     race:{title:'Make the calls. See if you\'d finish.',lede:'Trail mini-game · pick a race · stop at each numbered arch · ≈3 min',
           fs:'Full screen',fsx:'Exit',
           s1:'Real · Bike',s2:'Real · Ultra',s3:'Real · Run',s4:'Real · Engine',
@@ -482,10 +494,10 @@ const COPY={
           raceK:'The simulation',raceT:'Make the calls',raceS:'Four decisions · ≈5 min',
           p1k:'Tenure',p2k:'Bike',p3k:'Run'},
     cv:{title:'Track record.',lede:'Three years leading client work. Being asked to step into a lead role.',next:'Next brief',kit:'Stack'},
-    work:{title:'Projects.',lede:'Three ways I use data. Case 02 is real client work; cases 01 and 03 are placeholders until real, shareable ones are written up.',
-          c1k:'Strategy',c1t:'Where to place the next bet',c1s:'A fuzzy question, turned into a decision with a number on it.',
+    work:{title:'Projects.',lede:'Client engagements from my time at 173tech. Cases 01 and 03 link to the published 173tech case studies; case 02 comes from my CV.',
+          c1k:'Strategy',c1t:'A data roadmap for 15% growth',c1s:'Digital Ventures: 30 data sources, no shared metric definitions, and a plan to move from 9.8% to 15% growth.',
           c2k:'Analysis',c2t:'One model, one source of truth',c2s:'Warehouse, dbt models and a dashboard people actually open.',
-          c3k:'AI & automation',c3t:'Automate the grind',c3s:'AI where it saves hours, not where it makes a demo.'},
+          c3k:'AI-powered analytics',c3t:'Self-serve analytics, AI-ready',c3s:'Blink IQ 2.0: the data models behind plain-English queries for enterprise customers.'},
     race:{title:'Make the calls. See if you\'d finish.',lede:'Trail mini-game · pick a race · stop at each numbered arch · ≈3 min',
           fs:'Full screen',fsx:'Exit',
           s1:'Real · Bike',s2:'Real · Ultra',s3:'Real · Run',s4:'Real · Engine',
@@ -503,11 +515,14 @@ function applyCopy(){
 }
 applyCopy();
 
-const CASES=[["Placeholder · client and question to be written.","Placeholder · framing, data, model.","Placeholder · result and what changed."],["Client work at 173Tech (client not named): data pipelines on Redshift and BigQuery feeding dashboards in Looker, Metabase and Mixpanel.","Developed dbt data models and enhanced the data stack.","Pipeline run times cut 4× and costs cut 85×."],["Placeholder · manual process.","Placeholder · where AI was used, and where it was not.","Placeholder · hours saved, error rate."]];
+const CASES=[
+["Digital Ventures runs classified advertising platforms in the UK, Brazil and Belgium, growing 9.8% a year with a 15% ambition. Its data sat in 30 sources and three visualisation tools, with no shared metric definitions.","A review of the data infrastructure, a half-day strategy workshop, a shared data dictionary with agreed KPIs, a first revenue dashboard, and a prioritised roadmap weighing time, cost and return.","£267,000+ in identified annual savings, including a 40% BigQuery cost reduction (£17k+) found in the architecture review. Published 173tech case study.","https://173tech.com/digital-ventures/","Read the 173tech case study"],
+["Client work at 173tech (client not named): data pipelines on Redshift and BigQuery feeding dashboards in Looker, Metabase and Mixpanel.","Developed dbt data models and enhanced the data stack.","Pipeline run times cut 4× and costs cut 85×. From my CV; not a published case study."],
+["Blink's customer analytics product ran on an undocumented, untested legacy stack and static Power BI dashboards. Blink rebuilt it as Blink IQ 2.0 on ThoughtSpot with AI-powered natural-language querying.","A data dictionary covering every metric, dimension and filter; a tested, documented dbt codebase replacing the legacy transformations; models, naming and metric definitions built for ThoughtSpot's natural-language engine.","7 data domains modelled; the full model suite designed, built, tested and documented in 8 weeks. Customers can build their own dashboards and ask questions in plain English. Published 173tech case study.","https://173tech.com/blink/","Read the 173tech case study"]];
 let openCase=-1;
 document.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const i=+c.dataset.case;const d=$('#detail');
  if(openCase===i){openCase=-1;d.classList.remove('on');c.classList.remove('open');return}
- openCase=i;$$('.card').forEach(x=>x.classList.toggle('open',x===c));$('#dc').textContent=CASES[i][0];$('#da').textContent=CASES[i][1];$('#do').textContent=CASES[i][2];d.classList.add('on')});
+ openCase=i;$$('.card').forEach(x=>x.classList.toggle('open',x===c));$('#dc').textContent=CASES[i][0];$('#da').textContent=CASES[i][1];$('#do').textContent=CASES[i][2];const L=CASES[i][3];if(L){const k=document.createElement('a');k.href=L;k.target='_blank';k.rel='noopener';k.className='srcl';k.textContent=CASES[i][4]+' →';$('#do').appendChild(document.createElement('br'));$('#do').appendChild(k)}d.classList.add('on')});
 
 /* gear shift: flash opens from the Race checkpoint */
 function gearIn(swap){const g=$('#gear');const src=[...$$('[data-go=race]')].find(a=>a.offsetParent)||$('#raceLink');const r=src.getBoundingClientRect();
