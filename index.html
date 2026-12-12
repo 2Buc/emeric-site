@@ -364,6 +364,14 @@ body[data-mode=jury] .not-jury{display:none!important}
  .prin div,.prin div:nth-child(even){padding:16px 0;border-right:0}
  .mtabs{grid-template-columns:repeat(6,1fr)}.mtabs a{font-size:10.5px;letter-spacing:-.01em}
 }
+
+.nxt{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.nc{border:1px dashed rgba(242,179,61,.45);border-radius:14px;background:linear-gradient(180deg,rgba(242,179,61,.05),transparent 60%),var(--bg2);padding:18px 20px}
+.nc .nb{display:flex;justify-content:space-between;align-items:center;gap:10px}.nc .nb>span:first-child{color:var(--soft);font-size:10px}
+.nc .badge{color:var(--amber);border:1px dashed rgba(242,179,61,.7);border-radius:4px;padding:2px 7px;font-size:9.5px;white-space:nowrap}
+.nc h4{font:600 19px/1.2 "Inter Tight",sans-serif;margin-top:12px;letter-spacing:-.01em}
+.nc p{color:var(--mute);font-size:14px;margin-top:6px}
+@media (max-width:760px){.nxt{grid-template-columns:1fr}}
 </style></head>
 <body>
 <aside class="rail">
@@ -458,7 +466,7 @@ body[data-mode=jury] .not-jury{display:none!important}
 <section class="tab" id="t-agents"><div class="wrap ag">
  <p class="mono eyebrow"><span>04</span> · <span data-l="agents"></span></p>
  <h2 class="h">Agents that do the work.</h2>
- <p class="lede">I build agents as reliable, governed workflows grounded in clean data, not one-off chat prompts. Pick a pattern to see how each one is put together.</p>
+ <p class="lede">How I design, run and build governed AI workflows grounded in clean data: from daily routines I rely on today to custom agents I’m building next. Pick a pattern to see how each one is put together.</p>
 
  <div class="bp" id="bp">
   <div class="bp-tabs" role="tablist" aria-label="Agent patterns">
@@ -473,12 +481,18 @@ body[data-mode=jury] .not-jury{display:none!important}
   </div>
  </div>
 
- <h3 class="ag-h mono">Systems I run and build</h3>
+ <h3 class="ag-h mono">Running today &amp; foundations</h3>
  <div class="sys">
   <div class="sc"><span class="mono st">Personal · running</span><h4>Daily AI briefing agent</h4><p>Every weekday around 08:00 UK time, it scans the web and public X for AI releases, launches, funding, regulation and research. Every item is checked against its original source and linked, then 5–7 ranked updates arrive, or a one-line note on a quiet day.</p></div>
   <div class="sc"><span class="mono st">Personal · running</span><h4>Endurance training agent</h4><p>Twice-daily check-ins and a Monday weekly review on COROS and Garmin data: recovery, overnight HRV, resting HR, load and splits. It flags stale logins or missing data instead of guessing, and prescribes structured swim, run and bike blocks.</p></div>
   <div class="sc"><span class="mono st">Client work · 173tech</span><h4>AI-ready semantic layers</h4><p>Tested, documented dbt models designed so a natural-language engine returns answers people can trust.</p><a href="https://173tech.com/blink/" target="_blank" rel="noopener">Blink case study on 173tech.com →</a></div>
   <div class="sc"><span class="mono st">Meta · this site</span><h4>This site</h4><p>Designed, built and checked with headless-browser QA on desktop and mobile, then shipped through an agentic build loop with my review before every release.</p></div>
+ </div>
+
+ <h3 class="ag-h mono">Building next</h3>
+ <div class="nxt">
+  <div class="nc"><div class="nb"><span class="mono">01</span><span class="mono badge">In progress · Endurance</span></div><h4>Race-day &amp; conditions agent</h4><p>Takes a target race or open-water swim and ingests the GPX profile or marine forecast: tides, wind, swell and water temperature. It produces a deterministic pacing, fuelling and gear plan, and refuses to guess when forecast data is stale or incomplete.</p></div>
+  <div class="nc"><div class="nb"><span class="mono">02</span><span class="mono badge">In progress · Ops</span></div><h4>Travel &amp; race-logistics agent</h4><p>Plans trips and training camps across flights, nearby pools and trails, weather windows and budget trade-offs. A person signs off before anything is booked.</p></div>
  </div>
 
  <h3 class="ag-h mono">How I build them</h3>
