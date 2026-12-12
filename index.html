@@ -263,7 +263,7 @@ body{transition:background-color .6s ease}
 .rail{transition:width .5s cubic-bezier(.7,0,.3,1),padding .5s,transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s linear 0s}
 body[data-tab=home] .rail{transform:translateX(-102%);visibility:hidden;transition:width .5s,padding .5s,transform .42s cubic-bezier(.7,0,.3,1),visibility 0s linear .42s}
 body[data-tab=home].rail-in .rail{transform:none;visibility:visible;pointer-events:auto;transition:transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s}
-section.tab{transition:opacity .34s ease,transform .46s cubic-bezier(.2,.7,.2,1)}
+section.tab{transition:opacity .34s ease,transform .5s cubic-bezier(.2,1.25,.4,1)}
 section.tab.pre{opacity:0;transform:translateY(12px)}
 section.tab.leave{opacity:0;transform:translateY(-8px);transition:opacity .2s ease,transform .22s ease}
 #t-home.pre{transform:none}#t-home.leave{transform:scale(1.02);transition:opacity .26s ease,transform .3s ease}
@@ -463,6 +463,61 @@ body[data-mode=jury] .not-jury{display:none!important}
  .ra-splits li{grid-template-columns:1fr auto 64px;}.ra-splits li i{grid-column:1 / -1;text-align:left}
  .ra-hand .ra-btn{width:100%}
 }
+
+/* V6 */
+h2.h .dim{color:var(--mute)}
+.ag-next{margin-top:12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:12px 16px;border:1px dashed rgba(242,179,61,.45);border-radius:12px;color:var(--mute);font-size:13.5px}
+.ag-next .mono{color:var(--amber);border:1px dashed rgba(242,179,61,.7);border-radius:4px;padding:1px 6px;font-size:9.5px}
+.ag-next b{color:var(--ink);font:600 15px "Inter Tight",sans-serif}.ag-next em{font-style:normal}
+.ag-row{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:30px;padding-top:22px;border-top:1px solid var(--rule)}
+.ag-k{display:block;color:var(--soft);margin-bottom:10px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chips2 .chip,.chips2>span{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;border:1px solid var(--rule);background:var(--bg2);color:var(--ink);font:500 13px Inter,sans-serif;transition:border-color .2s,transform .3s cubic-bezier(.2,1.4,.4,1),background .2s}
+.chips2 .chip{cursor:pointer}.chips2 .chip:hover{border-color:var(--amber);transform:translateY(-1px)}
+.chips2 .chip i{font-style:normal;color:var(--amber);transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.chips2 .chip[aria-expanded=true]{border-color:var(--amber);background:rgba(242,179,61,.08)}.chips2 .chip[aria-expanded=true] i{transform:rotate(45deg)}
+.chips2 a.chip{color:var(--amber)}
+.prin2>span{background:transparent;color:var(--mute);border-style:dashed}
+.chipd{margin-top:10px;color:var(--mute);font-size:13.5px;line-height:1.45;max-width:62ch;padding-left:12px;border-left:2px solid var(--amber)}
+.chipd.in{animation:dropin .35s cubic-bezier(.2,1.3,.4,1)}
+@keyframes dropin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.ra-doors button{transition:border-color .2s,background .2s,transform .35s cubic-bezier(.2,1.4,.4,1)}
+.ra-doors button:active{transform:scale(.98)}.ra-doors button.on{transform:translateY(-2px)}
+.ra-trace li{transition:opacity .18s ease,transform .3s cubic-bezier(.2,1.4,.4,1),box-shadow .3s,border-color .3s}
+.ra-trace li.pre{opacity:.15;transform:translateY(5px)}
+.ra-trace li.lit{box-shadow:0 0 0 1px rgba(127,191,122,.7),0 0 18px rgba(127,191,122,.18)}
+.ra-trace li.alarm{animation:alarm .5s 2}
+@keyframes alarm{50%{background:rgba(242,179,61,.22);box-shadow:0 0 0 1px var(--amber)}}
+.ra-plan,#raOut .ra-hand{transition:opacity .3s ease,transform .4s cubic-bezier(.2,1.2,.4,1)}
+.ra-plan.pre,#raOut .ra-hand.pre{opacity:0;transform:translateY(8px)}
+.ra-plan.split{animation:split .32s ease-out}
+@keyframes split{0%{box-shadow:0 0 0 2px var(--amber)}100%{box-shadow:0 0 0 0 rgba(242,179,61,0)}}
+.snd{display:flex;align-items:center;gap:8px;margin-top:22px;padding:7px 11px;border:1px solid var(--rule);border-radius:999px;color:var(--mute);font:500 12px Inter,sans-serif;align-self:flex-start;transition:color .2s,border-color .2s}
+.snd:hover,.snd.on{color:var(--ink);border-color:rgba(241,238,230,.3)}
+.snd .x{display:inline}.snd .w{display:none}.snd.on .x{display:none}.snd.on .w{display:inline}
+.mbar .msnd{margin:0 8px 0 auto;padding:6px 8px}
+.splits .early-h{list-style:none;margin-top:6px}.splits .early-h .mono{color:var(--soft)}
+.splits li.early details summary{list-style:none;display:grid;grid-template-columns:120px 1fr auto auto;align-items:baseline;gap:12px;cursor:pointer;padding:9px 0;border-bottom:1px solid var(--rule)}
+.splits li.early summary::-webkit-details-marker{display:none}
+.splits li.early summary b{font:600 15.5px "Inter Tight",sans-serif;color:var(--ink)}
+.splits li.early summary .org{color:var(--mute);font-size:13.5px}
+.splits li.early summary i{font-style:normal;color:var(--amber);transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.splits li.early details[open] summary i{transform:rotate(45deg)}
+.splits li.early summary:hover b{color:var(--amber)}
+.splits li.early details>ul{animation:dropin .35s cubic-bezier(.2,1.3,.4,1);margin:8px 0 10px}
+details.more summary{list-style:none;cursor:pointer;display:inline-flex;gap:8px;align-items:center;padding:9px 15px;border:1px solid var(--rule);border-radius:999px;font:500 14px "Inter Tight",sans-serif;color:var(--ink);transition:border-color .2s}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary:hover{border-color:var(--amber)}
+details.more summary i{font-style:normal;color:var(--amber);transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+details.more[open] summary i{transform:rotate(90deg)}
+details.more[open] ul{margin-top:14px;animation:dropin .35s cubic-bezier(.2,1.3,.4,1)}
+@media (prefers-reduced-motion:reduce){.chipd.in,.splits li.early details>ul,details.more[open] ul,.ra-plan.split,.ra-trace li.alarm{animation:none}.ra-trace li.pre{opacity:1;transform:none}}
+@media (max-width:760px){
+ .ag-row{grid-template-columns:1fr;gap:20px}
+ .splits li.early details summary{grid-template-columns:1fr auto;gap:2px 10px}
+ .splits li.early summary .when{grid-column:1 / -1}
+ .splits li.early summary .org{grid-column:1}.splits li.early summary i{grid-row:2;grid-column:2}
+}
 </style></head>
 <body>
 <aside class="rail">
@@ -475,9 +530,10 @@ body[data-mode=jury] .not-jury{display:none!important}
   <a data-go="race" id="raceLink"><i></i><span class="n mono">05</span><span class="t" data-l="race"></span></a>
   <a data-go="contact"><i></i><span class="n mono">06</span><span class="t" data-l="contact"></span></a>
  </nav>
+ <button type="button" class="snd" data-snd aria-pressed="false" aria-label="Sound off"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M17 9c1.2 1.6 1.2 4.4 0 6"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sound off</span></button>
  <div class="foot jury-only"><p class="mono" data-c="railFoot"></p><a href="./Emeric-Bucaille-CV.pdf" target="_blank" rel="noopener"><span data-c="cvBtn"></span> ↓</a></div>
 </aside>
-<div class="mbar"><b data-go="home">Emeric Bucaille</b><span class="mono not-jury" data-c="railTag"></span><a class="mcv jury-only" href="./Emeric-Bucaille-CV.pdf" target="_blank" rel="noopener">CV (PDF) ↓</a></div>
+<div class="mbar"><b data-go="home">Emeric Bucaille</b><button type="button" class="snd msnd" data-snd aria-pressed="false" aria-label="Sound off"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M17 9c1.2 1.6 1.2 4.4 0 6"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button><span class="mono not-jury" data-c="railTag"></span><a class="mcv jury-only" href="./Emeric-Bucaille-CV.pdf" target="_blank" rel="noopener">CV (PDF) ↓</a></div>
 <nav class="mtabs"><a data-go="home"><i></i><span data-ls="home"></span></a><a data-go="cv"><i></i><span data-ls="cv"></span></a><a data-go="work"><i></i><span data-ls="work"></span></a><a data-go="agents"><i></i><span data-ls="agents"></span></a><a data-go="race"><i></i><span data-ls="race"></span></a><a data-go="contact"><i></i><span data-ls="contact"></span></a></nav>
 <main>
 <!-- START / LANDING -->
@@ -519,8 +575,13 @@ body[data-mode=jury] .not-jury{display:none!important}
     <li class="now"><span class="when mono">Jul 2023 – now</span><h3>Senior Data Analyst</h3><p class="org">173tech · London data consultancy</p>
      <div class="wins"><div><b>9</b><span>average NPS across 11 client projects</span></div><div><b>4× · 85×</b><span>faster pipeline runs · lower costs</span></div></div>
      <ul><li>Leads client-facing data engineering and analytics engagements.</li><li>Oversaw client projects end to end, from requirements to delivery: average NPS of 9 across 11 projects.</li><li>Built data pipelines on Redshift and BigQuery feeding dashboards in Looker, Metabase and Mixpanel.</li><li>Developed dbt data models and enhanced the data stack: pipeline run times cut 4×, costs cut 85×.</li></ul></li>
-    <li><span class="when mono">Nov – Jul 2023</span><h3>Data Analyst</h3><p class="org">Veolia · London</p><ul><li>Automated dashboards to monitor business performance against measurable KPIs, using SQL, DAX and Power BI.</li><li>Built reports tailored to specific end users, with analytics to spot trends and highlight patterns.</li></ul></li><li><span class="when mono">May – Aug 2022</span><h3>Data Scientist (Master’s thesis)</h3><p class="org">Cambridge · London</p><ul><li>Fine-tuned BERT and LSTM models with PhD researchers.</li><li>Built an NLP-based ML model to predict the Y02 class of green patent technologies.</li></ul></li><li><span class="when mono">Jan – Jul 2020</span><h3>M&amp;A Analyst</h3><p class="org">JCDecaux · Paris</p><ul><li>Ran valuation analysis using DCF, multiples and comparable transactions.</li><li>Created a post-acquisition analysis across 19 countries for KPI tracking.</li></ul></li><li><span class="when mono">Jul – Dec 2019</span><h3>Account Manager</h3><p class="org">Waze, Google · Paris</p><ul><li>Built a strategic proposal from mid-to-long-term data points to increase traffic at point of sale.</li><li>Ran in-depth market research to grow the client portfolio (70% growth).</li></ul></li>
-    <li><span class="when mono">2021 – 2022</span><h3>Master in Business Analytics</h3><p class="org">UCL · London</p><ul><li>Predictive analytics, data visualisation, NLP, machine learning, operations analytics.</li></ul></li><li><span class="when mono">2017 – 2021</span><h3>BSc in Management</h3><p class="org">Bath University · Bath</p><ul><li>Graduated with first class honours. Minor in French Politics.</li></ul></li>
+    <li class="early-h"><span class="mono">Earlier &amp; education · tap to expand</span></li>
+    <li class="early"><details><summary><span class="when mono">Nov – Jul 2023</span><b>Data Analyst</b><span class="org">Veolia · London</span><i aria-hidden="true">+</i></summary><ul><li>Automated dashboards to monitor business performance against measurable KPIs, using SQL, DAX and Power BI.</li><li>Built reports tailored to specific end users, with analytics to spot trends and highlight patterns.</li></ul></details></li>
+    <li class="early"><details><summary><span class="when mono">May – Aug 2022</span><b>Data Scientist (Master’s thesis)</b><span class="org">Cambridge · London</span><i aria-hidden="true">+</i></summary><ul><li>Fine-tuned BERT and LSTM models with PhD researchers.</li><li>Built an NLP-based ML model to predict the Y02 class of green patent technologies.</li></ul></details></li>
+    <li class="early"><details><summary><span class="when mono">Jan – Jul 2020</span><b>M&amp;A Analyst</b><span class="org">JCDecaux · Paris</span><i aria-hidden="true">+</i></summary><ul><li>Ran valuation analysis using DCF, multiples and comparable transactions.</li><li>Created a post-acquisition analysis across 19 countries for KPI tracking.</li></ul></details></li>
+    <li class="early"><details><summary><span class="when mono">Jul – Dec 2019</span><b>Account Manager</b><span class="org">Waze, Google · Paris</span><i aria-hidden="true">+</i></summary><ul><li>Built a strategic proposal from mid-to-long-term data points to increase traffic at point of sale.</li><li>Ran in-depth market research to grow the client portfolio (70% growth).</li></ul></details></li>
+    <li class="early"><details><summary><span class="when mono">2021 – 2022</span><b>Master in Business Analytics</b><span class="org">UCL · London</span><i aria-hidden="true">+</i></summary><ul><li>Predictive analytics, data visualisation, NLP, machine learning, operations analytics.</li></ul></details></li>
+    <li class="early"><details><summary><span class="when mono">2017 – 2021</span><b>BSc in Management</b><span class="org">Bath University · Bath</span><i aria-hidden="true">+</i></summary><ul><li>Graduated with first class honours. Minor in French Politics.</li></ul></details></li>
    </ol>
   </div>
   <div style="padding-top:8px">
@@ -544,32 +605,31 @@ body[data-mode=jury] .not-jury{display:none!important}
  </div>
  <div class="detail" id="detail"><div><span class="mono">Context</span><p id="dc"></p></div><div><span class="mono">Approach</span><p id="da"></p></div><div><span class="mono">Outcome</span><p id="do"></p></div></div>
 
- <div class="more"><span class="mono">More 173tech client work · case studies on 173tech.com</span><ul>
+ <details class="more"><summary class="more-t">5 more case studies <i>→</i></summary><ul>
   <li><a href="https://173tech.com/washclub/" target="_blank" rel="noopener">WashClub →</a><span>Cost per conversion down 72% ($122 to $34); customer lifetime value up 41.4% in two months.</span></li>
   <li><a href="https://173tech.com/rebrandly/" target="_blank" rel="noopener">Rebrandly →</a><span>Five data sources unified; manual data requests down 80%; conversion numbers found inflated by up to 75%.</span></li>
   <li><a href="https://173tech.com/routine/" target="_blank" rel="noopener">Routine →</a><span>15 product features tracked, 50+ business metrics modelled, 4 core dashboards.</span></li>
   <li><a href="https://173tech.com/simplifyvms/" target="_blank" rel="noopener">SimplifyVMS →</a><span>$330,000+ in annual tech stack savings identified; client onboarding down 75%.</span></li>
   <li><a href="https://173tech.com/digital-ventures-revenue-intelligence/" target="_blank" rel="noopener">Digital Ventures: revenue intelligence →</a><span>84 KPIs, under 0.01% revenue reconciliation gap, automated executive dashboard.</span></li>
- </ul></div>
+ </ul></details>
  <div class="next"><span class="mono">03 / 06</span><a data-go="agents">Next · <span data-l="agents"></span> →</a></div>
 </div></section>
 <!-- AGENTS -->
 <section class="tab" id="t-agents"><div class="wrap ag">
  <p class="mono eyebrow"><span>04</span> · <span data-l="agents"></span></p>
- <h2 class="h">Agents that do the work.</h2>
- <p class="lede">How I design, run and build governed AI workflows grounded in clean data. Start with a custom agent you can run right here, then see the patterns behind it.</p>
+ <h2 class="h">Agents I run and build. <span class="dim">Try one.</span></h2>
 
  <div class="ra" id="ra">
   <div class="ra-top"><span class="mono">01 · Race-day &amp; conditions agent</span><span class="mono ra-live"><i></i>Live · interactive</span></div>
   <h3 class="ra-title">Race-day &amp; conditions agent</h3>
-  <p class="ra-lead">A GPX file or a distance, a venue and a date in; a pacing, fuelling and gear plan out. It uses live weather and marine forecasts, and refuses to invent conditions it can’t verify.</p>
+  <p class="ra-lead">Give it a GPX file or a distance, a venue and a date: it returns a pacing, fuelling and gear plan from live forecasts, and refuses to invent conditions it can’t verify.</p>
   <div class="ra-doors" role="tablist" aria-label="Race-day agent views">
    <button role="tab" class="on" aria-selected="true" data-rv="live"><span class="mono">Door 1</span><b>Try it live</b><em>Using the agent is the best way to test it</em></button>
    <button role="tab" aria-selected="false" data-rv="tech"><span class="mono">Door 2</span><b>Under the hood</b><em>Go deep on the tech, guardrails &amp; evals</em></button>
   </div>
 
   <div class="ra-view" id="raLive">
-   <p class="mono ra-k">Pick a preset: it runs instantly in your browser, with live forecasts, no server and no API key</p>
+   <p class="mono ra-k">Pick a preset · runs in your browser · live forecasts · no API key</p>
    <div class="ra-presets">
     <button data-preset="0"><b>Playa Blanca 5K swim</b><span class="mono">Tomorrow · open water · Lanzarote</span></button>
     <button data-preset="1"><b>Surrey Hills 25K trail</b><span class="mono">Tomorrow · real GPX parsed in-browser</span></button>
@@ -613,39 +673,20 @@ body[data-mode=jury] .not-jury{display:none!important}
   </div>
  </div>
 
- <div class="nxt one">
-  <div class="nc"><div class="nb"><span class="mono">02</span><span class="mono badge">Building next · Ops</span></div><h4>Travel &amp; race-logistics agent</h4><p>Plans trips and training camps across flights, nearby pools and trails, weather windows and budget trade-offs. A person signs off before anything is booked. It gets the same two-door showcase next.</p></div>
- </div>
+ <p class="ag-next"><span class="mono">Next</span><b>Travel &amp; race-logistics agent</b><em>flights, pools and trails, weather windows · human sign-off before anything is booked</em></p>
 
-
- <h3 class="ag-h mono">Agent blueprint · 3 patterns</h3>
- <div class="bp" id="bp" style="margin-top:0">
-  <div class="bp-tabs" role="tablist" aria-label="Agent patterns">
-   <button role="tab" class="on" data-p="0"><span class="mono">01</span><b>Scheduled analyst</b><em>Daily intelligence routine</em></button>
-   <button role="tab" data-p="1"><span class="mono">02</span><b>Telemetry coach</b><em>Endurance training assistant</em></button>
-   <button role="tab" data-p="2"><span class="mono">03</span><b>Governed business agent</b><em>Enterprise / BI questions</em></button>
+ <div class="ag-row">
+  <div><span class="mono ag-k">Running today</span>
+   <div class="chips2" id="agChips">
+    <button type="button" class="chip" data-chip="0" aria-expanded="false">Daily AI briefing · weekdays 08:00 <i>+</i></button>
+    <button type="button" class="chip" data-chip="1" aria-expanded="false">Endurance coach · twice daily <i>+</i></button>
+    <a class="chip" href="https://173tech.com/blink/" target="_blank" rel="noopener">Blink semantic layer →</a>
+   </div>
+   <p class="chipd" id="agChipD" hidden></p>
   </div>
-  <div class="bp-body" role="tabpanel" aria-live="polite">
-   <p class="bp-sum" id="bpSum"></p>
-   <ol class="pipe" id="bpPipe"></ol>
-   <div class="bp-fail"><span class="mono">Where it fails if rushed</span><p id="bpFail"></p></div>
+  <div><span class="mono ag-k">How I build</span>
+   <div class="chips2 prin2"><span>Clean data first</span><span>Code does the maths</span><span>Human approves</span><span>Routines, not demos</span></div>
   </div>
- </div>
-
- <h3 class="ag-h mono">Running today &amp; foundations</h3>
- <div class="sys">
-  <div class="sc"><span class="mono st">Personal · running</span><h4>Daily AI briefing agent</h4><p>Every weekday around 08:00 UK time, it scans the web and public X for AI releases, launches, funding, regulation and research. Every item is checked against its original source and linked, then 5–7 ranked updates arrive, or a one-line note on a quiet day.</p></div>
-  <div class="sc"><span class="mono st">Personal · running</span><h4>Endurance training agent</h4><p>Twice-daily check-ins and a Monday weekly review on COROS and Garmin data: recovery, overnight HRV, resting HR, load and splits. It flags stale logins or missing data instead of guessing, and prescribes structured swim, run and bike blocks.</p></div>
-  <div class="sc"><span class="mono st">Client work · 173tech</span><h4>AI-ready semantic layers</h4><p>Tested, documented dbt models designed so a natural-language engine returns answers people can trust.</p><a href="https://173tech.com/blink/" target="_blank" rel="noopener">Blink case study on 173tech.com →</a></div>
-  <div class="sc"><span class="mono st">Meta · this site</span><h4>This site</h4><p>Designed, built and checked with headless-browser QA on desktop and mobile, then shipped through an agentic build loop with my review before every release.</p></div>
- </div>
-
- <h3 class="ag-h mono">How I build them</h3>
- <div class="prin">
-  <div><span class="mono">01</span><b>Clean data before prompts</b><p>Semantic models and schemas beat prompt gymnastics.</p></div>
-  <div><span class="mono">02</span><b>Deterministic code for deterministic work</b><p>SQL and scripts do the maths; LLMs handle synthesis and judgement.</p></div>
-  <div><span class="mono">03</span><b>Human in the loop on irreversible actions</b><p>Autonomous reads and drafts; explicit approval before sending or changing anything.</p></div>
-  <div><span class="mono">04</span><b>Ship routines, not demos</b><p>The test is whether someone actually uses the output every week.</p></div>
  </div>
  <div class="next"><span class="mono">04 / 06</span><a data-go="race">Next · <span data-l="race"></span> →</a></div>
 </div></section>
@@ -812,22 +853,43 @@ window.addEventListener('touchstart',e=>{if(curTab==='home'&&!entered)touchY=e.t
 window.addEventListener('touchend',e=>{if(touchY==null||entered||curTab!=='home')return;const y=e.changedTouches[0].clientY;if(touchY-y>36)enterTrail();touchY=null},{passive:true});
 document.addEventListener('keydown',e=>{if(curTab==='home'&&!entered&&(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'||e.key==='PageDown')){e.preventDefault();enterTrail()}});
 
-/* V4: Agents blueprint */
-const BP=[
- {sum:'Runs every weekday morning, reads the sources that matter, and sends a short ranked briefing. On a quiet day it says so in one line.',
-  steps:[['Trigger','Weekday schedule','Around 08:00 UK time, no prompt needed.'],['Data & context','Web + public X','Last 24 hours, 72 on Mondays, filtered for relevance.'],['Tools','Search, fetch, verify','Each item traced back to its original source.'],['Guardrails','Verify and link, or stay quiet','Every claim checked against its source and linked; otherwise a quiet-day note.'],['Output','5–7 ranked updates','Delivered automatically.']],
-  fail:'Stale or invented sources, and a daily wall of text nobody reads. The verification step and the quiet-day rule matter more than the model.'},
- {sum:'Turns wearable data into the next sessions: the numbers come from code, the coaching from the model.',
-  steps:[['Trigger','Twice daily + weekly review','Two check-ins a day, plus a Monday review.'],['Data & context','COROS + Garmin','Recovery, overnight HRV, resting HR, load and splits.'],['Tools','Deterministic checks','Load and pace maths in code, plus session analysis.'],['Guardrails','Flag, don’t guess','Stale logins or missing telemetry are called out explicitly.'],['Output','Check-in + adjustments','Tailored swim, run and bike blocks.']],
-  fail:'Letting an LLM fill gaps in missing data or estimate pace zones. A confident but wrong plan is worse than no plan.'},
- {sum:'Answers business questions on governed data, and only acts with a human sign-off.',
-  steps:[['Trigger','A question or workflow event','From a business user, or a step in an existing process.'],['Data & context','Approved docs + dbt semantic layer','Tested models with agreed metric definitions.'],['Tools','Scoped tools + escalation','Only the actions it needs, with a clear handover path to a person.'],['Guardrails','Approved sources, human sign-off','A person approves irreversible actions; test questions re-run after every change.'],['Output','Auditable answer or drafted action','With the source or definition behind it.']],
-  fail:'An agent on raw tables gives confident wrong numbers. Without approved sources, permissions and re-run tests, trust is gone after the first mismatch.'}];
-function bpShow(i){const P=BP[i];$$('#bp [data-p]').forEach(b=>{const on=+b.dataset.p===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
- $('#bpSum').textContent=P.sum;$('#bpFail').textContent=P.fail;
- $('#bpPipe').innerHTML=P.steps.map((st,k)=>'<li style="--d:'+(k*45)+'ms"><span class="mono">0'+(k+1)+' · '+st[0]+'</span><b>'+st[1]+'</b><p>'+st[2]+'</p></li>').join('');}
-document.addEventListener('click',e=>{const b=e.target.closest('#bp [data-p]');if(b)bpShow(+b.dataset.p)});
-bpShow(0);
+
+
+/* V6: watch-style sound (Web Audio, no files) + run animation + disclosures */
+const SND={ctx:null,m:null};
+function sndPref(){try{const v=localStorage.getItem('eb-sound');if(v==='1'||v==='0')return v==='1'}catch(e){}return document.body.dataset.mode==='participant'}
+function sndPaint(){const on=sndPref();$$('[data-snd]').forEach(b=>{b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Sound on':'Sound off');b.classList.toggle('on',on);const t=b.querySelector('span');if(t)t.textContent=on?'Sound on':'Sound off'})}
+function actx(){if(!sndPref())return null;try{if(!SND.ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;SND.ctx=new A();SND.m=SND.ctx.createGain();SND.m.gain.value=.1;const lp=SND.ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;SND.m.connect(lp);lp.connect(SND.ctx.destination)}if(SND.ctx.state==='suspended')SND.ctx.resume();return SND.ctx}catch(e){return null}}
+function tone(f,at,dur,type,vol,f2){const a=SND.ctx;if(!a||!sndPref()||a.state!=='running')return;const t=a.currentTime+.005+(at||0),o=a.createOscillator(),g=a.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.3,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(SND.m);o.start(t);o.stop(t+dur+.02)}
+const SFX={
+ click(){tone(2400,0,.012,'square',.18);tone(820,0,.03,'triangle',.3)},
+ beep(){tone(2000,0,.025,'square',.32);tone(2000,.075,.025,'square',.32)},
+ tick(i){tone(1100+i*140,0,.035,'triangle',.4)},
+ low(){tone(240,0,.32,'triangle',.6,200)},
+ chime(){tone(1319,0,.12,'triangle',.55);tone(1760,.11,.24,'triangle',.55)}};
+document.addEventListener('pointerdown',()=>{if(sndPref())actx()},{capture:true});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-snd]');if(!b)return;e.preventDefault();const on=!sndPref();try{localStorage.setItem('eb-sound',on?'1':'0')}catch(_){}sndPaint();if(on){actx();setTimeout(()=>SFX.click(),30)}});
+sndPaint();
+const _setMode=setMode;setMode=function(m){_setMode(m);sndPaint();if(sndPref())actx()};
+window.addEventListener('hashchange',()=>SFX.click());
+document.addEventListener('ra:door',()=>SFX.click());
+document.addEventListener('ra:start',()=>SFX.beep());
+document.addEventListener('ra:done',e=>{
+ const out=$('#raOut');if(!out)return;const lis=[...out.querySelectorAll('.ra-trace li')],plan=out.querySelector('.ra-plan'),hand=out.querySelector('.ra-hand');
+ const st=(e.detail||{}).status,bad=st==='OUT_OF_HORIZON'||st==='PARTIAL_DATA'||st==='STALE_DATA';
+ const finish=()=>{if(plan){plan.classList.remove('pre');plan.classList.add('split');setTimeout(()=>plan.classList.remove('split'),420)}if(hand)hand.classList.remove('pre');if(st==='OK')SFX.chime()};
+ if(RM){lis.forEach((li,i)=>{li.classList.add('lit')});if(bad)SFX.low();finish();return}
+ lis.forEach(li=>li.classList.add('pre'));if(plan)plan.classList.add('pre');if(hand)hand.classList.add('pre');
+ lis.forEach((li,i)=>setTimeout(()=>{li.classList.remove('pre');li.classList.add('lit');
+   const g=/guardrail_gate/.test(li.textContent);if(g&&bad){li.classList.add('alarm');SFX.low()}else SFX.tick(i);
+   setTimeout(()=>li.classList.remove('lit'),360)},110*i+40));
+ setTimeout(finish,110*lis.length+160)});
+const CHIPD=['Every weekday around 08:00 UK time: the web and public X scanned for AI news, every item verified against its source, then 5–7 ranked updates or a one-line quiet-day note.','Twice-daily check-ins and a Monday review on COROS and Garmin data. It flags stale logins or missing data instead of guessing, then prescribes swim, run and bike blocks.'];
+document.addEventListener('click',e=>{const c=e.target.closest('[data-chip]');if(!c)return;const d=$('#agChipD'),i=+c.dataset.chip,open=c.getAttribute('aria-expanded')==='true';
+ $$('[data-chip]').forEach(x=>x.setAttribute('aria-expanded','false'));
+ if(open){d.hidden=true;return}c.setAttribute('aria-expanded','true');d.textContent=CHIPD[i];d.hidden=false;d.classList.remove('in');void d.offsetWidth;d.classList.add('in');SFX.click()});
+document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details'))SFX.click()},true);
 </script>
 <script src="./assets/race-agent-web.js" defer></script>
 </body></html>

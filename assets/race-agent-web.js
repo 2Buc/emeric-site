@@ -265,6 +265,7 @@ function paceLabel() { const f = $('#raForm'); $('#raPaceL').textContent = f.dis
 
 async function go() {
   if (busy) return; busy = true; const f = $('#raForm'), out = $('#raOut'); out.classList.add('busy'); $('#raRun').disabled = true;
+  document.dispatchEvent(new CustomEvent('ra:start'));
   out.innerHTML = '<p class="ra-wait mono">Running parse_gpx → check_horizon → fetch_open_meteo → guardrail_gate → build_race_plan…</p>';
   try {
     const disc = f.disc.value, pace = parsePace(f.pace.value);
@@ -276,7 +277,7 @@ async function go() {
     if (gpxFile) src = gpxFile; else if (presetGpx) { const r = await fetch(presetGpx); if (!r.ok) throw new Error('Could not load sample GPX'); src = await r.text(); }
     if (!src && !(spec.km > 0)) throw new Error('Add a distance or a GPX file.');
     if (!src && (isNaN(spec.lat) || isNaN(spec.lon))) throw new Error('Add latitude/longitude or a GPX file.');
-    last = await runAgent(spec, src); out.innerHTML = render(last); markTech(last);
+    last = await runAgent(spec, src); out.innerHTML = render(last); markTech(last); document.dispatchEvent(new CustomEvent('ra:done', {detail: {status: last.status}}));
   } catch (e) { out.innerHTML = '<p class="ra-err"><b class="mono">TOOL_ERROR</b> ' + esc(e.message) + '</p>'; }
   out.classList.remove('busy'); $('#raRun').disabled = false; busy = false;
 }
@@ -284,7 +285,7 @@ async function go() {
 function markTech(R) { document.querySelectorAll('#raTech [data-state]').forEach(el => el.classList.toggle('hit', el.dataset.state === R.status));
   const n = $('#raLastRun'); if (n) { n.hidden = false; n.innerHTML = '<span class="mono">Your last run</span> ' + esc(R.spec.name) + ' → <b>' + R.status + '</b> · ' + R.calls + ' HTTP call' + (R.calls === 1 ? '' : 's') + ' · ' + R.trace.map(t => t.tool).join(' → '); } }
 
-function door(v, hl) { document.querySelectorAll('#ra [data-rv]').forEach(b => { if (b.closest('.ra-doors')) { const on = b.dataset.rv === v; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); } });
+function door(v, hl, user) { if (user) document.dispatchEvent(new CustomEvent('ra:door')); document.querySelectorAll('#ra [data-rv]').forEach(b => { if (b.closest('.ra-doors')) { const on = b.dataset.rv === v; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); } });
   $('#raLive').hidden = v !== 'live'; $('#raTech').hidden = v !== 'tech';
   if (hl && last) { const el = $('#raTech [data-state="' + last.status + '"]'); if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } }
   const top = $('#ra .ra-doors'); if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({block: 'start', behavior: 'smooth'}); }
@@ -292,7 +293,7 @@ function door(v, hl) { document.querySelectorAll('#ra [data-rv]').forEach(b => {
 function init() {
   const root = $('#ra'); if (!root) return;
   root.addEventListener('click', e => { const p = e.target.closest('[data-preset]'); if (p) { root.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('on', b === p)); fill(PRESETS[+p.dataset.preset]()); go(); return; }
-    const d = e.target.closest('[data-rv]'); if (d) { e.preventDefault(); door(d.dataset.rv, !!d.dataset.hl); } });
+    const d = e.target.closest('[data-rv]'); if (d) { e.preventDefault(); door(d.dataset.rv, !!d.dataset.hl, true); } });
   const f = $('#raForm'); f.addEventListener('submit', e => { e.preventDefault(); root.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('on')); go(); });
   f.disc.addEventListener('change', paceLabel);
   ['date', 'lat', 'lon', 'km', 'pace', 'start', 'disc'].forEach(n => f[n].addEventListener('input', () => { f.dataset.name = 'Custom race'; }));
