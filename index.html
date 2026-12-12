@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emeric Bucaille — Analyst. Endurance athlete. (v12-A)</title>
+<style>
+@font-face{font-family:Oswald;src:url('./fonts/Oswald.ttf') format('truetype');font-weight:200 700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url('./fonts/BarlowCondensed-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url('./fonts/BarlowCondensed-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url('./fonts/BarlowCondensed-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url('./fonts/BarlowCondensed-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url('./fonts/InterTight.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url('./fonts/Inter.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url('./fonts/JetBrainsMono.ttf') format('truetype');font-weight:100 800;font-display:swap}
+
+</style>
+<style>
+:root{--bg:#0E120F;--bg2:#141914;--ink:#F1EEE6;--mute:#93998A;--soft:#5F665A;--rule:rgba(241,238,230,.10);--dirt:#E8843C;--amber:#F2B33D;--ok:#7FBF7A;--dusk:#0B1018;--rail:212px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+.ph{display:inline-block;font:500 9.5px "JetBrains Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--amber);border:1px dashed rgba(242,179,61,.7);border-radius:4px;padding:1px 5px;vertical-align:middle;white-space:nowrap}
+/* rail */
+.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);background:#0A0D0B;border-right:1px solid var(--rule);z-index:20;display:flex;flex-direction:column;padding:28px 22px;transition:width .5s cubic-bezier(.7,0,.3,1),padding .5s}
+.rail .me{cursor:pointer;white-space:nowrap;overflow:hidden}
+.rail .me b{display:block;font:600 17px "Inter Tight",sans-serif;letter-spacing:-.01em}
+.rail .me span{display:block;color:var(--mute);margin-top:5px;font-size:9.5px;letter-spacing:.04em}
+.cps{list-style:none;margin-top:54px;position:relative}
+.cps::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--rule),rgba(241,238,230,.22),var(--rule))}
+.cps a{position:relative;display:flex;align-items:center;gap:14px;padding:11px 0;cursor:pointer;color:var(--mute);white-space:nowrap;transition:color .2s}
+.cps a:hover{color:var(--ink)}
+.cps a i{flex:none;width:11px;height:11px;border-radius:50%;background:#0A0D0B;border:1.5px solid #5F665A;transition:all .25s;position:relative;z-index:1}
+.cps a .n{color:var(--soft);width:18px}
+.cps a .t{font:500 15px "Inter Tight",sans-serif;letter-spacing:-.005em}
+.cps a.on{color:var(--ink)}.cps a.on i{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 4px rgba(241,238,230,.08)}
+.cps a[data-go=race] i{border-color:var(--amber)}.cps a[data-go=race].on i{background:var(--amber);box-shadow:0 0 14px var(--amber)}
+.rail .foot{margin-top:auto;overflow:hidden}
+.rail .foot p{color:var(--mute);line-height:1.7}
+.rail .foot a{display:inline-flex;margin-top:14px;padding:9px 14px;border:1px solid rgba(241,238,230,.22);border-radius:999px;font:500 13px Inter,sans-serif;cursor:pointer}
+.rail .foot a:hover{background:var(--ink);color:var(--bg)}
+body[data-tab=race] .rail{width:64px;padding:28px 16px}
+body[data-tab=race] .rail .me span,body[data-tab=race] .rail .foot,body[data-tab=race] .cps a .n,body[data-tab=race] .cps a .t{opacity:0}
+body[data-tab=race] .rail .me b{font-size:0}body[data-tab=race] .rail .me b::before{content:"EB";font-size:15px}
+body[data-tab=race] .cps{margin-left:10px}
+main{margin-left:var(--rail);transition:margin-left .5s cubic-bezier(.7,0,.3,1);min-height:100vh}
+body[data-tab=race] main{margin-left:64px}
+.mbar,.mtabs{display:none}
+section.tab{display:none}
+section.tab.on{display:block;animation:tabin .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{max-width:1040px;padding:0 56px}
+.next{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);margin-top:64px;padding:24px 0 40px;color:var(--mute)}
+.next a{font:500 15px "Inter Tight",sans-serif;color:var(--ink);cursor:pointer}.next a:hover{color:var(--amber)}
+.eyebrow{color:var(--mute);margin-bottom:16px}
+h2.h{font:600 42px/1.05 "Inter Tight",sans-serif;letter-spacing:-.025em}
+.kick{color:var(--dirt);margin-bottom:14px;letter-spacing:.12em}
+.lede{color:var(--mute);margin-top:10px;max-width:42ch;font-size:16px;line-height:1.45}
+.lede.big{max-width:36ch;font:400 20px/1.4 "Inter Tight",sans-serif;margin:16px 0 0;color:var(--ink)}
+.contact h2{font:600 clamp(48px,7vw,92px)/.96 "Inter Tight",sans-serif;letter-spacing:-.04em}
+.contact h2 .em{color:var(--amber)}
+
+/* ---------- landing ---------- */
+.stage{position:relative;height:100vh;min-height:640px;overflow:hidden}
+#bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:56px;right:40px;top:28px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.live{display:flex;align-items:center;gap:12px;padding:7px 14px 7px 10px;border:1px solid var(--rule);border-radius:999px;background:rgba(14,18,15,.55);backdrop-filter:blur(6px)}
+.live .rec{width:7px;height:7px;border-radius:50%;background:var(--dirt);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.live canvas{width:120px;height:22px;display:block}
+.live b{font:500 13px "JetBrains Mono",monospace;min-width:74px}
+.live .tag{color:var(--soft);border-left:1px solid var(--rule);padding-left:12px}
+.hud .pos{color:var(--mute)}
+.hero{position:absolute;left:56px;top:15vh;z-index:2;max-width:760px}
+.hero h1{font:600 clamp(52px,6.8vw,92px)/.96 "Inter Tight",sans-serif;letter-spacing:-.035em}
+.hero h1 span{display:block;opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 span:nth-child(2){animation-delay:.12s}
+.hero .sub{font:500 clamp(18px,1.6vw,22px) "Inter Tight",sans-serif;color:var(--dirt);margin-top:18px;opacity:0;animation:rise .7s .26s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.idl{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;opacity:0;animation:rise .6s .4s forwards}
+.idl span{display:flex;align-items:center;gap:8px;padding:6px 11px;border:1px solid var(--rule);border-radius:7px;background:rgba(14,18,15,.5);color:#C9CCC1}
+.idl span i{width:6px;height:6px;border-radius:50%}
+.idl span:nth-child(1) i{background:var(--ink)}.idl span:nth-child(2) i{background:var(--dirt)}.idl span:nth-child(3) i{background:var(--amber)}
+.modes{display:flex;gap:12px;margin-top:34px;opacity:0;animation:rise .6s .55s forwards;position:relative;z-index:3}
+.mode{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:250px;height:112px;padding:16px 18px;border-radius:14px;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;overflow:hidden}
+.mode:hover{transform:translateY(-2px)}
+.mode .k{color:var(--mute)}
+.mode b{font:600 22px/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.mode small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+.mode .arr{position:absolute;right:16px;top:14px;font-size:16px;transition:transform .25s}
+.mode:hover .arr{transform:translateX(3px)}
+.mode.work{border:1px solid rgba(241,238,230,.22);background:rgba(14,18,15,.6);backdrop-filter:blur(6px)}
+.mode.work:hover{background:rgba(241,238,230,.08)}
+.mode.race{background:var(--amber);color:#1A1405;box-shadow:0 0 0 1px rgba(242,179,61,.4),0 10px 40px -8px rgba(242,179,61,.55)}
+.mode.race .k,.mode.race small{color:rgba(26,20,5,.65)}
+.mode.race:hover{box-shadow:0 0 0 1px rgba(242,179,61,.6),0 14px 50px -6px rgba(242,179,61,.75)}
+.proof{position:absolute;left:56px;right:40px;bottom:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;z-index:2;opacity:0;animation:rise .6s .75s forwards}
+.proof div{padding:14px 16px;border:1px solid var(--rule);border-radius:12px;background:rgba(11,14,12,.72);backdrop-filter:blur(8px)}
+.proof .mono{color:var(--soft);font-size:10px}
+.proof b{display:block;font:600 26px/1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin-top:9px}
+.proof span{display:block;color:var(--mute);font-size:12.5px;margin-top:5px}
+/* ---------- CV ---------- */
+.cvg{display:grid;grid-template-columns:1fr 290px;gap:56px;padding-top:64px}
+.splits{list-style:none;margin-top:28px;position:relative}
+.splits::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:1px;background:var(--rule)}
+.splits>li{position:relative;padding:0 0 34px 38px}
+.splits>li::before{content:"";position:absolute;left:0;top:7px;width:13px;height:13px;border-radius:50%;border:1.5px solid var(--soft);background:var(--bg)}
+.splits>li.now::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 12px var(--amber)}
+.splits .when{color:var(--mute)}
+.splits h3{font:600 23px/1.2 "Inter Tight",sans-serif;letter-spacing:-.015em;margin-top:6px}
+.splits .org{color:var(--mute)}
+.splits ul{margin-top:12px;list-style:none}.splits ul li{padding:5px 0 5px 16px;position:relative;color:#D5D7CF}.splits ul li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:1px;background:var(--mute)}
+.panel{border:1px solid var(--rule);border-radius:14px;background:var(--bg2);padding:20px;margin-bottom:12px}
+.panel .mono{color:var(--soft);display:block;margin-bottom:12px}
+.panel ul{list-style:none}.panel ul li{padding:6px 0;border-bottom:1px solid var(--rule);font-weight:500}.panel ul li:last-child{border:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font:500 12px "JetBrains Mono",monospace;padding:5px 9px;border-radius:6px;background:rgba(241,238,230,.06);border:1px solid var(--rule)}
+.btn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:13px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font:500 14px Inter,sans-serif;cursor:pointer}
+.btn:hover{background:#fff}
+/* ---------- work ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px}
+.card{border:1px solid var(--rule);border-radius:16px;background:var(--bg2);padding:20px;min-height:320px;display:flex;flex-direction:column;cursor:pointer;transition:border-color .25s,transform .25s}
+.card:hover{transform:translateY(-3px);border-color:rgba(241,238,230,.25)}
+.card.open{border-color:var(--amber)}
+.card .top{display:flex;justify-content:space-between;color:var(--soft)}
+.card .top .c{color:var(--dirt)}
+.card h3{font:600 23px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin-top:24px}
+.card p{color:var(--mute);margin-top:8px;font-size:14px}
+.card canvas{width:100%;height:36px;margin-top:auto;display:block;opacity:.85}
+.card .met{border-top:1px solid var(--rule);padding-top:14px;margin-top:12px;display:flex;justify-content:space-between;align-items:end}
+.card .met b{font:600 38px/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.card .met span{color:var(--mute);font-size:12.5px;text-align:right}
+.detail{display:none;margin-top:12px;border:1px solid var(--rule);border-radius:16px;background:var(--bg2);padding:24px;grid-template-columns:repeat(3,1fr);gap:24px}
+.detail.on{display:grid;animation:tabin .35s}.detail .mono{color:var(--soft);display:block;margin-bottom:8px}
+/* ---------- race ---------- */
+#t-race{background:var(--dusk)}
+.race-head{display:flex;justify-content:space-between;align-items:center;gap:20px;height:70px;padding:0 28px;border-bottom:1px solid var(--rule)}
+.race-head h2{font:600 24px "Inter Tight",sans-serif;letter-spacing:-.02em}
+.race-head h2 small{display:block;font:400 11px "JetBrains Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-top:5px;margin-left:0}
+.fsbtn{display:none;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--rule);border-radius:8px;color:var(--ink);background:rgba(241,238,230,.05);font:500 12px Inter,sans-serif;cursor:pointer}
+.fsbtn span{font-size:15px}.fsx{display:none;position:absolute;top:12px;right:12px;z-index:8;padding:8px 12px;border-radius:8px;background:rgba(10,13,11,.85);color:var(--ink);border:1px solid var(--rule);cursor:pointer;font:500 13px Inter,sans-serif}
+body.fs #t-race{position:fixed;inset:0;z-index:40;background:var(--dusk)}
+body.fs .rail,body.fs .mbar,body.fs .mtabs,body.fs .race-head,body.fs .stats,body.fs .offtrail{display:none!important}
+body.fs main,body.fs[data-tab=race] main{margin:0;padding:0}
+body.fs .frame{height:100svh;min-height:0}
+body.fs .fsx{display:flex;align-items:center;gap:6px}
+
+.seg{display:flex;gap:2px;border:1px solid var(--rule);border-radius:9px;padding:3px;background:rgba(241,238,230,.04)}
+.seg button{padding:6px 12px;border-radius:6px;font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.seg button.on{background:var(--amber);color:#1A1405}
+.frame{position:relative;height:calc(100vh - 70px);min-height:560px}
+#game{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--dusk)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px 28px}
+.stats div{border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:rgba(241,238,230,.025)}
+.stats .mono{color:var(--amber);font-size:10px}
+.stats b{display:block;font:600 28px/1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin-top:10px}
+.stats span{display:block;color:var(--mute);font-size:12.5px;margin-top:6px}
+.offtrail{display:flex;gap:28px;align-items:center;padding:8px 28px 44px;color:#C9CCC1}
+.offtrail .mono{color:var(--amber);flex:none}
+.offtrail a{margin-left:auto;font:500 15px "Inter Tight",sans-serif;cursor:pointer;flex:none}
+/* ---------- contact ---------- */
+.contact{padding-top:72px;min-height:calc(100vh - 120px)}
+.contact h2{font:600 clamp(48px,7vw,92px)/.96 "Inter Tight",sans-serif;letter-spacing:-.04em}
+.contact h2 em{font-style:normal;color:var(--amber)}
+.rows{margin-top:44px;display:grid;gap:10px;max-width:760px}
+.rows a{display:grid;grid-template-columns:120px 1fr auto;align-items:center;padding:18px 20px;border:1px solid var(--rule);border-radius:14px;background:var(--bg2);cursor:pointer;transition:border-color .2s,transform .2s}
+.rows a:hover{border-color:rgba(241,238,230,.3);transform:translateX(3px)}
+.rows a span:first-child{color:var(--soft)}
+.rows a b{font:500 20px "Inter Tight",sans-serif}
+.open-to{margin-top:26px;color:var(--mute)}
+/* gear shift */
+#gear{position:fixed;inset:0;z-index:50;pointer-events:none;background:radial-gradient(circle at var(--gx,10%) var(--gy,50%),#FFE7B8 0,#F2B33D 3%,rgba(242,179,61,.25) 9%,#0B1018 22%);clip-path:circle(0 at var(--gx,10%) var(--gy,50%));opacity:1;display:grid;place-items:center}
+#gear .g{font:500 13px "JetBrains Mono",monospace;letter-spacing:.2em;color:var(--amber);opacity:0;text-align:center}
+#gear .g b{display:block;font:600 34px "Inter Tight",sans-serif;letter-spacing:-.01em;color:var(--ink);margin-top:8px;text-transform:none}
+#gear.in{transition:clip-path .55s cubic-bezier(.7,0,.3,1);clip-path:circle(150% at var(--gx,10%) var(--gy,50%))}
+#gear.in .g{opacity:1;transition:opacity .2s .3s}
+#gear.out{transition:opacity .45s;opacity:0;clip-path:circle(150% at var(--gx,10%) var(--gy,50%))}
+#gear.back{background:#000;clip-path:none;opacity:0}#gear.back.in{opacity:1;transition:opacity .25s}#gear.back.out{opacity:0;transition:opacity .35s}
+#note{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font:500 13px Inter,sans-serif;padding:11px 16px;border-radius:999px;opacity:0;transition:all .3s;z-index:60;pointer-events:none}
+#note.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+/* ---------- mobile ---------- */
+@media (max-width:760px){
+ .rail{display:none}
+ main,body[data-tab=race] main{margin-left:0;padding-top:54px;padding-bottom:64px}
+ .mbar{display:flex;position:fixed;top:0;left:0;right:0;height:54px;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(10,13,11,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);z-index:20}
+ .mbar b{font:600 16px "Inter Tight",sans-serif}
+ .mbar span{color:var(--mute)}
+ .mtabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;height:64px;background:rgba(10,13,11,.94);backdrop-filter:blur(10px);border-top:1px solid var(--rule);z-index:20}
+ .mtabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--mute);font:500 11.5px Inter,sans-serif;cursor:pointer}
+ .mtabs a i{width:9px;height:9px;border-radius:50%;border:1.5px solid #5F665A}
+ .mtabs a.on{color:var(--ink)}.mtabs a.on i{background:var(--ink);border-color:var(--ink)}
+ .mtabs a[data-go=race] i{border-color:var(--amber)}.mtabs a[data-go=race].on i{background:var(--amber);box-shadow:0 0 10px var(--amber)}
+ .wrap{padding:0 18px}
+ .stage{height:calc(100svh - 118px);min-height:720px}
+ .hud{left:18px;right:18px;top:16px}.hud .pos{display:none}
+ .live canvas{width:90px}
+ .hero{left:18px;right:18px;top:70px}
+ .hero h1{font-size:46px}
+ .idl{margin-top:18px;gap:6px}.idl span{font-size:10px;padding:5px 8px}
+ .modes{flex-direction:column;margin-top:22px;gap:10px}.mode{width:100%;height:86px;padding:13px 16px}.mode b{font-size:19px}
+ .proof{left:18px;right:18px;bottom:16px;grid-template-columns:repeat(3,1fr);gap:6px}.proof div{padding:10px}.proof b{font-size:18px}.proof span{font-size:10.5px}.proof .mono{font-size:9px}
+ .cvg{grid-template-columns:1fr;gap:24px;padding-top:32px}
+ h2.h{font-size:32px}
+ .cards{grid-template-columns:1fr}.card{min-height:0}.card canvas{margin-top:18px}
+ .detail{grid-template-columns:1fr}
+ .race-head{height:auto;flex-direction:column;align-items:flex-start;padding:10px 14px;gap:8px}
+ .race-head{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}.race-head h2{font-size:19px}.race-head h2 small{display:block;margin:2px 0 0}.fsbtn{display:inline-flex}
+ .frame{height:calc(100svh - 54px - 64px - 92px);min-height:600px}
+ .stats{grid-template-columns:1fr 1fr;padding:14px}.stats b{font-size:22px}
+ .offtrail{flex-direction:column;align-items:flex-start;gap:8px;padding:6px 16px 30px}.offtrail a{margin-left:0}
+ .contact{padding-top:36px}.rows a{grid-template-columns:1fr auto}.rows a span:first-child{grid-column:1 / -1}.rows a b{font-size:17px}
+ #note{bottom:80px}
+}
+/* A Trailhead: landing is the dusk terrain. Full-bleed, almost no chrome. */
+body[data-tab=home]{background:#0C121C}
+body[data-tab=home] .rail{transform:translateX(-110%);pointer-events:none;visibility:hidden}
+body[data-tab=home] main{margin:0;padding:0}
+body[data-tab=home] .mbar,body[data-tab=home] .mtabs{display:none!important}
+#t-home{background:#0C121C}
+#t-home .stage{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:#0C121C}
+#land3d{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:transparent}
+#t-home .veil{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(12,18,28,.12) 0%,transparent 22%,transparent 52%,rgba(12,18,28,.62) 100%),
+    linear-gradient(90deg,rgba(12,18,28,.42) 0%,rgba(12,18,28,.12) 38%,transparent 62%)}
+#t-home .type{position:absolute;left:5.5vw;bottom:16vh;z-index:3;max-width:90vw;pointer-events:none}
+#t-home h1{font:700 clamp(70px,15.4vw,200px)/.8 Oswald,sans-serif;letter-spacing:-.034em;text-transform:uppercase;color:#F4F0E8;
+  text-shadow:0 10px 48px rgba(0,0,0,.5);font-feature-settings:"kern"}
+#t-home h1 span{display:block}
+#t-home .line{margin-top:1.15rem;font:500 clamp(16px,1.55vw,22px)/1.35 "Inter Tight",sans-serif;color:#E8843C;letter-spacing:.01em;max-width:28ch}
+#enter{position:absolute;left:50%;bottom:6.5vh;transform:translateX(-50%);z-index:4;
+  font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#F4F0E8;
+  background:none;border:0;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;
+  transition:opacity .5s,transform .5s}
+#enter:hover{color:#E8843C}
+#enter i{display:block;width:1px;height:38px;background:linear-gradient(#E8843C,transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(9px);opacity:.35}}
+#dest{position:absolute;left:0;right:0;bottom:6vh;z-index:4;display:flex;justify-content:center;gap:clamp(20px,4.5vw,56px);
+  opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+body.entered #dest{opacity:1;pointer-events:auto;transform:none}
+body.entered #enter{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(8px)}
+#dest a{font:500 16px "Inter Tight",sans-serif;color:#F4F0E8;letter-spacing:.01em;opacity:.78;text-align:center}
+#dest a:hover{opacity:1;color:#E8843C}
+#dest a em{display:block;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#8A9084;margin-bottom:6px;font-style:normal}
+@media (prefers-reduced-motion:reduce){#enter i{animation:none}}
+@media (max-width:760px){
+  #t-home .type{left:7vw;right:6vw;bottom:22vh}
+  #t-home h1{font-size:clamp(62px,21vw,118px);line-height:.8}
+  #t-home .line{margin-top:.85rem;font-size:16px}
+  #enter{bottom:8.5vh}
+  #dest{bottom:7.5vh;flex-wrap:wrap;gap:14px 26px;padding:0 18px}
+  #dest a{font-size:15px}
+}
+
+#t-home .type.hero,#t-home .type.mini{transition:opacity .7s ease}
+#t-home .type.mini{top:28px;bottom:auto;left:36px;opacity:0;z-index:5}
+#t-home .type.mini h1{font-size:clamp(28px,3.2vw,40px);line-height:.85;letter-spacing:-.03em;text-shadow:0 4px 18px rgba(0,0,0,.45)}
+#t-home .type.mini .line{margin-top:.4rem;font-size:15px}
+body.entered #t-home .type.hero{opacity:0}
+body.entered #t-home .type.mini{opacity:1}
+@media (max-width:760px){
+  #t-home .type.mini{top:18px;left:20px;right:20px}
+  #t-home .type.mini h1{font-size:26px}
+  #t-home .type.mini .line{font-size:14px}
+}
+
+</style></head>
+<body>
+<aside class="rail">
+ <div class="me" data-go="home"><b>Emeric Bucaille</b><span class="mono" data-c="railTag"></span></div>
+ <nav class="cps">
+  <a data-go="home"><i></i><span class="n mono">01</span><span class="t" data-l="home"></span></a>
+  <a data-go="cv"><i></i><span class="n mono">02</span><span class="t" data-l="cv"></span></a>
+  <a data-go="work"><i></i><span class="n mono">03</span><span class="t" data-l="work"></span></a>
+  <a data-go="race" id="raceLink"><i></i><span class="n mono">04</span><span class="t" data-l="race"></span></a>
+  <a data-go="contact"><i></i><span class="n mono">05</span><span class="t" data-l="contact"></span></a>
+ </nav>
+ <div class="foot"><p class="mono" data-c="railFoot"></p><a data-ph="Placeholder · the CV PDF is not attached yet"><span data-c="cvBtn"></span> ↓</a></div>
+</aside>
+<div class="mbar"><b data-go="home">Emeric Bucaille</b><span class="mono" data-c="railTag"></span></div>
+<nav class="mtabs"><a data-go="home"><i></i><span data-l="home"></span></a><a data-go="cv"><i></i><span data-l="cv"></span></a><a data-go="work"><i></i><span data-l="work"></span></a><a data-go="race"><i></i><span data-l="race"></span></a><a data-go="contact"><i></i><span data-l="contact"></span></a></nav>
+<main>
+<!-- START / LANDING -->
+<section class="tab" id="t-home">
+ <div class="stage">
+  <iframe id="land3d" title="Dusk trail, sample data" src="./game/footprints/index.html?landing=1"></iframe>
+  <div class="veil"></div>
+  <div class="type hero">
+   <h1><span>Emeric</span><span>Bucaille</span></h1>
+   <p class="line">Analyst. Endurance athlete.</p>
+  </div>
+  <div class="type mini" aria-hidden="true">
+   <h1><span>Emeric</span><span>Bucaille</span></h1>
+   <p class="line">Analyst. Endurance athlete.</p>
+  </div>
+  <button type="button" class="enter" id="enter">Step onto the trail<i></i></button>
+  <nav class="dest" id="dest" aria-label="On the trail">
+   <a data-go="cv"><em>01</em><span data-l="cv"></span></a>
+   <a data-go="work"><em>02</em><span data-l="work"></span></a>
+   <a data-go="race"><em>03</em><span data-l="race"></span></a>
+   <a data-go="contact"><em>04</em><span data-l="contact"></span></a>
+  </nav>
+ </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="tab" id="t-cv"><div class="wrap">
+ <div class="cvg">
+  <div>
+   <p class="mono eyebrow"><span>02</span> · <span data-l="cv"></span></p>
+   <h2 class="h" data-c="cv.title"></h2>
+   <p class="lede" data-c="cv.lede"></p>
+   <ol class="splits">
+    <li class="now"><span class="when mono">≈3 yrs · now</span><h3>Senior Data Analyst</h3><p class="org">173tech · London data consultancy</p>
+     <ul><li>Leads client-facing data engineering and analytics engagements.</li><li>Being asked to step into a lead role.</li><li>Client outcome <span class="ph">Placeholder</span></li><li>Client outcome <span class="ph">Placeholder</span></li></ul></li>
+    <li><span class="when mono">Dates <span class="ph">Placeholder</span></span><h3>Earlier role <span class="ph">Placeholder</span></h3><p class="org">Company · location <span class="ph">Placeholder</span></p></li>
+    <li><span class="when mono">Year <span class="ph">Placeholder</span></span><h3>Education <span class="ph">Placeholder</span></h3><p class="org">Degree · school <span class="ph">Placeholder</span></p></li>
+   </ol>
+  </div>
+  <div style="padding-top:8px">
+   <div class="panel"><span class="mono" data-c="cv.next"></span><ul><li>Product management</li><li>Data</li><li>AI usage &amp; strategy</li></ul></div>
+   <div class="panel"><span class="mono" data-c="cv.kit"></span><div class="chips"><span>BigQuery</span><span>Snowflake</span><span>dbt</span><span>Dataform</span><span>ThoughtSpot</span><span>Count</span></div></div>
+   <a class="btn" data-ph="Placeholder · the CV PDF is not attached yet"><span data-c="cvBtn"></span> <span class="ph" style="color:#7A5A10;border-color:#7A5A10">Placeholder</span></a>
+  </div>
+ </div>
+ <div class="next"><span class="mono">02 / 05</span><a data-go="work">Next · <span data-l="work"></span> →</a></div>
+</div></section>
+<!-- WORK -->
+<section class="tab" id="t-work"><div class="wrap" style="padding-top:64px">
+ <p class="mono eyebrow"><span>03</span> · <span data-l="work"></span></p>
+ <h2 class="h" data-c="work.title"></h2>
+ <p class="lede" data-c="work.lede"></p>
+ <div class="cards">
+  <div class="card" data-case="0"><div class="top mono"><span>01</span><span class="c" data-c="work.c1k"></span></div><h3 data-c="work.c1t"></h3><p data-c="work.c1s"></p><canvas data-seed="1"></canvas><div class="met"><b>+00%</b><span>Outcome<br><span class="ph">Placeholder</span></span></div></div>
+  <div class="card" data-case="1"><div class="top mono"><span>02</span><span class="c" data-c="work.c2k"></span></div><h3 data-c="work.c2t"></h3><p data-c="work.c2s"></p><canvas data-seed="2"></canvas><div class="met"><b>−00%</b><span>Outcome<br><span class="ph">Placeholder</span></span></div></div>
+  <div class="card" data-case="2"><div class="top mono"><span>03</span><span class="c" data-c="work.c3k"></span></div><h3 data-c="work.c3t"></h3><p data-c="work.c3s"></p><canvas data-seed="3"></canvas><div class="met"><b>00 h</b><span>Saved / month<br><span class="ph">Placeholder</span></span></div></div>
+ </div>
+ <div class="detail" id="detail"><div><span class="mono">Context</span><p id="dc"></p></div><div><span class="mono">Approach</span><p id="da"></p></div><div><span class="mono">Outcome</span><p id="do"></p></div></div>
+ <div class="next"><span class="mono">03 / 05</span><a data-go="race">Next · <span data-l="race"></span> →</a></div>
+</div></section>
+<!-- RACE -->
+<section class="tab" id="t-race">
+ <div class="race-head"><h2><span data-c="race.title"></span><small data-c="race.lede"></small></h2>
+  <button class="fsbtn" id="fsbtn" aria-label="Full screen"><span>⤢</span> <b data-c="race.fs"></b></button></div>
+ <div class="frame" id="frame"><iframe id="game" title="Trail run simulation" loading="lazy"></iframe><button class="fsx" id="fsx" aria-label="Exit full screen">✕ <b data-c="race.fsx"></b></button></div>
+ <div class="stats">
+  <div><span class="mono" data-c="race.s1"></span><b>8h35</b><span>Étape du Tour 2026 · 169 km · 6,339 m</span></div>
+  <div><span class="mono" data-c="race.s2"></span><b>≈21 h</b><span>Gran Canaria ultra · Feb 2025</span></div>
+  <div><span class="mono" data-c="race.s3"></span><b>≈2,800 km</b><span>logged since 2020</span></div>
+  <div><span class="mono" data-c="race.s4"></span><b>59</b><span>VO2 Max</span></div>
+ </div>
+ <div class="offtrail"><span class="mono" data-c="race.offK"></span><p data-c="race.off"></p><a data-go="contact"><span data-l="contact"></span> →</a></div>
+</section>
+<!-- CONTACT -->
+<section class="tab" id="t-contact"><div class="wrap contact">
+ <p class="mono eyebrow"><span>05</span> · <span data-l="contact"></span></p>
+ <h2 data-c="contact.title"></h2>
+ <p class="lede big" data-c="contact.lede"></p>
+ <div class="rows">
+  <a data-ph="Placeholder · real email to be added"><span class="mono">Email</span><b>name@placeholder.com</b><span class="ph">Placeholder</span></a>
+  <a data-ph="Placeholder · real LinkedIn URL to be added"><span class="mono">LinkedIn</span><b>linkedin.com/in/placeholder</b><span class="ph">Placeholder</span></a>
+  <a data-ph="Placeholder · the CV PDF is not attached yet"><span class="mono">CV</span><b>Download CV (PDF)</b><span class="ph">Placeholder</span></a>
+ </div>
+ <div class="next"><span class="mono">05 / 05</span><a data-go="home"><span data-c="contact.back"></span> ↺</a></div>
+</div></section>
+</main>
+<div id="gear"><div class="g"><span data-c="gearK"></span><b data-c="gearT"></b></div></div>
+<div id="note"></div>
+<script>
+/* shared: hash router, game embed, placeholder notes, landing profile */
+const TABS=['home','cv','work','race','contact'];
+const VARS=['footprints'];   // v11: footprints is THE version
+let curTab=null,variant='footprints',busy=false;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function parseHash(){const h=(location.hash||'#home').slice(1);const [t,v]=h.split('/');return{t:TABS.includes(t)?t:'home',v:VARS.includes(v)?v:null}}
+function route(){const {t,v}=parseHash();if(v)variant=v;showTab(t)}
+function showTab(t){
+  if(t===curTab){if(t==='race')syncGame();return}
+  const prev=curTab;curTab=t;
+  $$('[data-go]').forEach(a=>a.classList.toggle('on',a.dataset.go===t));
+  const swap=()=>{document.body.dataset.tab=t;$$('section.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));window.scrollTo(0,0);
+    if(t==='race')syncGame();if(t==='home'&&window.landingStart)landingStart();if(window.onTab)onTab(t,prev)};
+  if(t==='race'&&prev!==null&&window.gearIn)gearIn(swap);
+  else if(prev==='race'&&window.gearOut)gearOut(swap);
+  else swap();
+}
+function syncGame(){
+  const f=$('#game');if(!f)return;const src='./game/'+variant+'/index.html?embed=1';
+  if(f.dataset.src!==src){f.dataset.src=src;f.src=src}
+  $$('[data-var]').forEach(b=>b.classList.toggle('on',b.dataset.var===variant));
+  const lab=$('#varname');if(lab)lab.textContent=variant[0].toUpperCase()+variant.slice(1);
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){e.preventDefault();const t=g.dataset.go;if(location.hash!=='#'+t)location.hash=t;else route();return}
+  const v=e.target.closest('[data-var]');if(v){e.preventDefault();variant=v.dataset.var;history.replaceState(null,'','#race/'+variant);syncGame();return}
+  const ph=e.target.closest('[data-ph]');if(ph){e.preventDefault();note(ph.dataset.ph)}
+});
+let noteT=null;
+function note(msg){const n=$('#note');n.textContent=msg;n.classList.add('on');clearTimeout(noteT);noteT=setTimeout(()=>n.classList.remove('on'),2600)}
+window.addEventListener('hashchange',route);
+/* elevation profile from the game course (sample data) */
+const PROF=[[0,323],[0.1,328],[0.2,333],[0.3,340],[0.4,347],[0.5,353],[0.6,360],[0.7,367],[0.8,373],[0.9,379],[1,385],[1.1,390],[1.2,395],[1.3,400],[1.4,407],[1.5,416],[1.6,427],[1.7,441],[1.8,457],[1.9,473],[2,489],[2.1,503],[2.2,514],[2.3,522],[2.4,528],[2.5,532],[2.6,534],[2.7,533],[2.8,528],[2.9,520],[3,510],[3.1,500],[3.2,493],[3.3,491],[3.4,494],[3.5,503],[3.6,514],[3.7,526],[3.8,537],[3.9,550],[4,565],[4.1,583],[4.2,603],[4.3,625],[4.4,647],[4.5,667],[4.6,686],[4.7,702],[4.8,717],[4.9,730],[5,743],[5.1,752],[5.2,755],[5.3,750],[5.4,738],[5.5,721],[5.6,705],[5.7,689],[5.8,673],[5.9,656],[6,639],[6.1,621],[6.2,602],[6.3,583],[6.4,564],[6.5,545],[6.6,526],[6.7,507],[6.8,488],[6.9,470],[7,455],[7.1,441],[7.2,430],[7.3,420],[7.4,410],[7.5,401],[7.6,395]];
+function profilePath(w,h,pad){const mn=300,mx=770;return PROF.map(([k,e],i)=>{const x=pad+(w-2*pad)*k/7.6,y=h-pad-(h-2*pad)*(e-mn)/(mx-mn);return(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join(' ')}
+function profAt(k){for(let i=1;i<PROF.length;i++){if(PROF[i][0]>=k){const a=PROF[i-1],b=PROF[i],u=(k-a[0])/Math.max(1e-6,b[0]-a[0]);return{e:a[1]+(b[1]-a[1])*u,g:(b[1]-a[1])/Math.max(1,(b[0]-a[0])*1000)}}}return{e:PROF[PROF.length-1][1],g:0}}
+window.addEventListener('DOMContentLoaded',route);
+
+
+/* ——— titles: one config, three label sets. ?labels=clear|trail|data ——— */
+const COPY={
+  clear:{
+    labels:{home:'Start',cv:'Experience',work:'Work',race:'The race',contact:'Contact'},
+    railTag:'Analyst · Athlete · Gamer',
+    railFoot:'Open to\nPM · Data · AI strategy',
+    cvBtn:'Download CV',
+    gearK:'Gear change',gearT:'The race',
+    home:{kicker:'Start line',
+          tag1:'Data → PM · Data · AI strategy',tag2:'Endurance athlete',tag3:'Gamer',
+          workK:'The work',workT:'Experience & cases',workS:'Track record, stack, outcomes',
+          raceK:'The race',raceT:'Make the calls',raceS:'Trail simulation · ≈5 min',
+          p1k:'Career',p2k:'Bike',p3k:'Run'},
+    cv:{title:'Splits so far.',lede:'Three years leading client work. Being asked to step into a lead role.',next:'Next leg',kit:'Kit'},
+    work:{title:'Race reports.',lede:'Three ways I use data. Cases and numbers are placeholders until real, shareable ones are written up.',
+          c1k:'Strategy',c1t:'Where to place the next bet',c1s:'A fuzzy question, turned into a decision with a number on it.',
+          c2k:'Analysis',c2t:'One model, one source of truth',c2s:'Warehouse, dbt models and a dashboard people actually open.',
+          c3k:'AI & automation',c3t:'Automate the grind',c3s:'AI where it saves hours, not where it makes a demo.'},
+    race:{title:'Make the calls. See if you\'d finish.',lede:'Simulated trail run · 4 decisions · ≈5 min',
+          fs:'Full screen',fsx:'Exit',
+          s1:'Real · Bike',s2:'Real · Ultra',s3:'Real · Run',s4:'Real · Engine',
+          offK:'Off-trail',off:'Ultras, long days on the bike, and games. Same habit every time: read the numbers, make the call.'},
+    contact:{title:'Aid station.',lede:'Open to product management, data and AI usage & strategy roles.',back:'Back to start'}
+  },
+  trail:{
+    labels:{home:'Start line',cv:'Splits',work:'Race reports',race:'The race',contact:'Aid station'},
+    railTag:'Analyst · Athlete · Gamer',
+    railFoot:'Open to\nPM · Data · AI strategy',
+    cvBtn:'Download CV',
+    gearK:'Gear change',gearT:'The race',
+    home:{kicker:'On the line',
+          tag1:'Data → PM · Data · AI strategy',tag2:'Endurance athlete',tag3:'Gamer',
+          workK:'The work',workT:'Splits & reports',workS:'Track record, stack, outcomes',
+          raceK:'The race',raceT:'Make the calls',raceS:'Trail simulation · ≈5 min',
+          p1k:'Career',p2k:'Bike',p3k:'Run'},
+    cv:{title:'Splits so far.',lede:'Three years leading client work. Being asked to step into a lead role.',next:'Next leg',kit:'Kit'},
+    work:{title:'Race reports.',lede:'Three ways I use data. Cases and numbers are placeholders until real, shareable ones are written up.',
+          c1k:'Strategy',c1t:'Where to place the next bet',c1s:'A fuzzy question, turned into a decision with a number on it.',
+          c2k:'Analysis',c2t:'One model, one source of truth',c2s:'Warehouse, dbt models and a dashboard people actually open.',
+          c3k:'AI & automation',c3t:'Automate the grind',c3s:'AI where it saves hours, not where it makes a demo.'},
+    race:{title:'Make the calls. See if you\'d finish.',lede:'Simulated trail run · 4 decisions · ≈5 min',
+          fs:'Full screen',fsx:'Exit',
+          s1:'Real · Bike',s2:'Real · Ultra',s3:'Real · Run',s4:'Real · Engine',
+          offK:'Off-trail',off:'Ultras, long days on the bike, and games. Same habit every time: read the numbers, make the call.'},
+    contact:{title:'Aid station.',lede:'Open to product management, data and AI usage & strategy roles.',back:'Back to the start line'}
+  },
+  data:{
+    labels:{home:'Overview',cv:'Track record',work:'Projects',race:'Simulation',contact:'Ping'},
+    railTag:'Analyst · Athlete · Gamer',
+    railFoot:'Open to\nPM · Data · AI strategy',
+    cvBtn:'Download CV',
+    gearK:'Loading',gearT:'Simulation',
+    home:{kicker:'Overview',
+          tag1:'Data → PM · Data · AI strategy',tag2:'Endurance athlete',tag3:'Gamer',
+          workK:'The work',workT:'Track record & projects',workS:'Experience, stack, outcomes',
+          raceK:'The simulation',raceT:'Make the calls',raceS:'Four decisions · ≈5 min',
+          p1k:'Tenure',p2k:'Bike',p3k:'Run'},
+    cv:{title:'Track record.',lede:'Three years leading client work. Being asked to step into a lead role.',next:'Next brief',kit:'Stack'},
+    work:{title:'Projects.',lede:'Three ways I use data. Cases and numbers are placeholders until real, shareable ones are written up.',
+          c1k:'Strategy',c1t:'Where to place the next bet',c1s:'A fuzzy question, turned into a decision with a number on it.',
+          c2k:'Analysis',c2t:'One model, one source of truth',c2s:'Warehouse, dbt models and a dashboard people actually open.',
+          c3k:'AI & automation',c3t:'Automate the grind',c3s:'AI where it saves hours, not where it makes a demo.'},
+    race:{title:'Make the calls. See if you\'d finish.',lede:'Simulated trail run · 4 decisions · ≈5 min',
+          fs:'Full screen',fsx:'Exit',
+          s1:'Real · Bike',s2:'Real · Ultra',s3:'Real · Run',s4:'Real · Engine',
+          offK:'Note',off:'Ultras, long days on the bike, and games. Same habit every time: read the numbers, make the call.'},
+    contact:{title:'Ping.',lede:'Open to product management, data and AI usage & strategy roles.',back:'Back to overview'}
+  }
+};
+const SET=(new URLSearchParams(location.search).get('labels')||'clear');
+const C=COPY[SET]||COPY.clear;
+function setPath(el,path){const v=path.split('.').reduce((o,k)=>o&&o[k],C);if(v!=null)el.textContent=v}
+function applyCopy(){
+  $$('[data-l]').forEach(el=>el.textContent=C.labels[el.dataset.l]||'');
+  $$('[data-c]').forEach(el=>{const v=el.dataset.c.split('.').reduce((o,k)=>o&&o[k],C);if(v!=null)el.textContent=v});
+  document.title='Emeric Bucaille — Analyst. Endurance athlete. (v12-A)';
+}
+applyCopy();
+
+const CASES=[["Placeholder · client and question to be written.","Placeholder · framing, data, model.","Placeholder · result and what changed."],["Placeholder · client and messy reporting.","Placeholder · warehouse, dbt/Dataform, semantic layer.","Placeholder · adoption and time saved."],["Placeholder · manual process.","Placeholder · where AI was used, and where it was not.","Placeholder · hours saved, error rate."]];
+let openCase=-1;
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const i=+c.dataset.case;const d=$('#detail');
+ if(openCase===i){openCase=-1;d.classList.remove('on');c.classList.remove('open');return}
+ openCase=i;$$('.card').forEach(x=>x.classList.toggle('open',x===c));$('#dc').textContent=CASES[i][0];$('#da').textContent=CASES[i][1];$('#do').textContent=CASES[i][2];d.classList.add('on')});
+
+/* gear shift: flash opens from the Race checkpoint */
+function gearIn(swap){const g=$('#gear');const src=[...$$('[data-go=race]')].find(a=>a.offsetParent)||$('#raceLink');const r=src.getBoundingClientRect();
+ g.style.setProperty('--gx',(r.left+14)+'px');g.style.setProperty('--gy',(r.top+r.height/2)+'px');g.className='';void g.offsetWidth;g.className='in';
+ setTimeout(()=>{swap();g.className='in out'},700);setTimeout(()=>g.className='',1200)}
+function gearOut(swap){const g=$('#gear');g.className='back';void g.offsetWidth;g.className='back in';setTimeout(()=>{swap();g.className='back out'},260);setTimeout(()=>g.className='',700)}
+
+/* small waves on case cards (decorative) */
+function waves(){ $$('.card canvas').forEach(c=>{const r=c.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.scale(d,d);const n=44,bw=r.width/n,s=+c.dataset.seed;
+  for(let i=0;i<n;i++){const v=.25+.6*Math.abs(Math.sin(i*.37*s+s)*Math.cos(i*.11+s*2));const h=v*r.height;x.fillStyle=i>n*.72?'#E8843C':'rgba(241,238,230,.22)';x.fillRect(i*bw+1,(r.height-h)/2,Math.max(1,bw-2.2),h)}})}
+window.onTab=t=>{if(t==='work')requestAnimationFrame(waves);if(t!=='race')document.body.classList.remove('fs')};
+
+/* full-screen game on mobile */
+function fsOn(){document.body.classList.add('fs');const f=$('#game');try{f.contentWindow&&f.contentWindow.dispatchEvent(new Event('resize'))}catch(e){}}
+function fsOff(){document.body.classList.remove('fs');const f=$('#game');try{f.contentWindow&&f.contentWindow.dispatchEvent(new Event('resize'))}catch(e){}}
+$('#fsbtn')&&$('#fsbtn').addEventListener('click',fsOn);
+$('#fsx')&&$('#fsx').addEventListener('click',fsOff);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fs'))fsOff()});
+
+/* Trailhead: idle drift, then a fly down the trail into the destinations. */
+function landWin(){const f=$('#land3d');try{return f&&f.contentWindow}catch(e){return null}}
+function setLand(u){const w=landWin();if(w&&w.__setLand)w.__setLand(u)}
+let landRaf=0,entered=false;
+function flyLand(to,ms,done){
+  const w=landWin();if(!w||!w.__setLand){done&&done();return}
+  const from=w.__getLand?+w.__getLand()||0:0;const t0=performance.now();
+  cancelAnimationFrame(landRaf);
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(reduce){w.__setLand(to);done&&done();return}
+  (function step(now){const u=Math.min(1,(now-t0)/ms);const e=1-Math.pow(1-u,3);w.__setLand(from+(to-from)*e);
+    if(u<1)landRaf=requestAnimationFrame(step);else{w.__setLand(to);done&&done()}})(t0);
+}
+function enterTrail(){if(entered)return;entered=true;document.body.classList.add('entered');flyLand(1,2800)}
+function landingStart(){
+  entered=document.body.classList.contains('entered');
+  const boot=()=>{const w=landWin();if(w&&w.__landReady){setLand(entered?1:0);return}setTimeout(boot,60)};
+  boot();
+}
+$('#enter')&&$('#enter').addEventListener('click',enterTrail);
+window.addEventListener('wheel',e=>{if(curTab!=='home'||entered)return;if(e.deltaY>18){e.preventDefault();enterTrail()}},{passive:false});
+let touchY=null;
+window.addEventListener('touchstart',e=>{if(curTab==='home'&&!entered)touchY=e.touches[0].clientY},{passive:true});
+window.addEventListener('touchend',e=>{if(touchY==null||entered||curTab!=='home')return;const y=e.changedTouches[0].clientY;if(touchY-y>36)enterTrail();touchY=null},{passive:true});
+document.addEventListener('keydown',e=>{if(curTab==='home'&&!entered&&(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'||e.key==='PageDown')){e.preventDefault();enterTrail()}});
+</script>
+</body></html>
