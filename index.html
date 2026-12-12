@@ -313,6 +313,57 @@ body[data-mode=jury] .not-jury{display:none!important}
  .frame{height:calc(100svh - 54px - 64px - var(--rh,92px));min-height:440px}
  .cards .detail{margin-top:0}
 }
+
+/* V4: Agents tab */
+.ag{padding-top:64px}
+.bp{margin-top:34px;border:1px solid var(--rule);border-radius:18px;background:var(--bg2);overflow:hidden}
+.bp-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule)}
+.bp-tabs button{text-align:left;padding:16px 18px;border-right:1px solid var(--rule);color:var(--mute);position:relative;transition:color .2s,background .2s}
+.bp-tabs button:last-child{border-right:0}
+.bp-tabs button span{color:var(--soft)}
+.bp-tabs button b{display:block;font:600 16px "Inter Tight",sans-serif;color:var(--ink);margin-top:6px}
+.bp-tabs button em{display:block;font-style:normal;font-size:12.5px;margin-top:2px}
+.bp-tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--amber);transform:scaleX(0);transition:transform .3s}
+.bp-tabs button.on{background:rgba(242,179,61,.06)}.bp-tabs button.on span{color:var(--amber)}.bp-tabs button.on::after{transform:none}
+.bp-tabs button:hover b{color:var(--amber)}
+.bp-body{padding:22px}
+.bp-sum{color:var(--ink);font-size:16px;max-width:70ch}
+.pipe{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:18px;counter-reset:s}
+.pipe li{position:relative;border:1px solid var(--rule);border-radius:12px;padding:14px 13px;background:#10150F;animation:pin .4s both;animation-delay:var(--d)}
+.pipe li:not(:last-child)::after{content:"→";position:absolute;right:-21px;width:20px;text-align:center;top:50%;transform:translateY(-50%);color:var(--dirt);font-size:14px;z-index:1}
+.pipe li span{color:var(--dirt);font-size:10px}
+.pipe li b{display:block;font:600 14.5px/1.25 "Inter Tight",sans-serif;margin-top:8px}
+.pipe li p{color:var(--mute);font-size:12.5px;line-height:1.4;margin-top:6px}
+.pipe li:nth-child(4){border-color:rgba(242,179,61,.35)}.pipe li:nth-child(4) span{color:var(--amber)}
+@keyframes pin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bp-fail{margin-top:16px;padding:12px 14px;border-left:3px solid #D2603A;background:rgba(210,96,58,.07);border-radius:0 10px 10px 0}
+.bp-fail span{color:#E58A63;font-size:10px}.bp-fail p{color:var(--ink);font-size:14px;margin-top:4px}
+.ag-h{color:var(--soft);margin:44px 0 12px;font-weight:500}
+.sys{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.sc{border:1px solid var(--rule);border-radius:14px;background:var(--bg2);padding:18px 20px;display:flex;flex-direction:column}
+.sc .st{color:var(--dirt);font-size:10px}
+.sc h4{font:600 19px/1.2 "Inter Tight",sans-serif;margin-top:10px;letter-spacing:-.01em}
+.sc p{color:var(--mute);font-size:14px;margin-top:6px}
+.sc a{margin-top:12px;align-self:flex-start;color:var(--amber);border-bottom:1px solid currentColor;font-size:13.5px}
+.prin{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--rule)}
+.prin div{padding:18px 20px 18px 0;border-bottom:1px solid var(--rule)}
+.prin div:nth-child(odd){border-right:1px solid var(--rule)}.prin div:nth-child(even){padding-left:22px}
+.prin span{color:var(--amber);font-size:10px}.prin b{display:block;font:600 17px "Inter Tight",sans-serif;margin-top:6px}.prin p{color:var(--mute);font-size:14px;margin-top:4px}
+@media (prefers-reduced-motion:reduce){.pipe li{animation:none}}
+@media (max-width:1100px) and (min-width:761px){.pipe{grid-template-columns:repeat(3,1fr)}.pipe li::after{display:none}}
+@media (max-width:760px){
+ .ag{padding-top:30px}
+ .bp-tabs{grid-template-columns:1fr}
+ .bp-tabs button{border-right:0;border-bottom:1px solid var(--rule);padding:12px 14px;display:grid;grid-template-columns:28px 1fr;column-gap:6px}
+ .bp-tabs button span{grid-row:1 / 3;padding-top:3px}.bp-tabs button b{margin-top:0}
+ .bp-tabs button::after{left:0;right:auto;top:0;bottom:0;width:2px;height:auto;transform:scaleY(0)}
+ .bp-body{padding:16px}
+ .pipe{grid-template-columns:1fr;gap:18px}
+ .pipe li:not(:last-child)::after{content:"↓";left:0;right:0;width:auto;top:auto;bottom:-17px;height:16px;line-height:16px;transform:none}
+ .sys,.prin{grid-template-columns:1fr}
+ .prin div,.prin div:nth-child(even){padding:16px 0;border-right:0}
+ .mtabs{grid-template-columns:repeat(6,1fr)}.mtabs a{font-size:10.5px;letter-spacing:-.01em}
+}
 </style></head>
 <body>
 <aside class="rail">
@@ -321,13 +372,14 @@ body[data-mode=jury] .not-jury{display:none!important}
   <a data-go="home"><i></i><span class="n mono">01</span><span class="t" data-l="home"></span></a>
   <a data-go="cv"><i></i><span class="n mono">02</span><span class="t" data-l="cv"></span></a>
   <a data-go="work"><i></i><span class="n mono">03</span><span class="t" data-l="work"></span></a>
-  <a data-go="race" id="raceLink"><i></i><span class="n mono">04</span><span class="t" data-l="race"></span></a>
-  <a data-go="contact"><i></i><span class="n mono">05</span><span class="t" data-l="contact"></span></a>
+  <a data-go="agents"><i></i><span class="n mono">04</span><span class="t" data-l="agents"></span></a>
+  <a data-go="race" id="raceLink"><i></i><span class="n mono">05</span><span class="t" data-l="race"></span></a>
+  <a data-go="contact"><i></i><span class="n mono">06</span><span class="t" data-l="contact"></span></a>
  </nav>
  <div class="foot jury-only"><p class="mono" data-c="railFoot"></p><a href="./Emeric-Bucaille-CV.pdf" target="_blank" rel="noopener"><span data-c="cvBtn"></span> ↓</a></div>
 </aside>
 <div class="mbar"><b data-go="home">Emeric Bucaille</b><span class="mono not-jury" data-c="railTag"></span><a class="mcv jury-only" href="./Emeric-Bucaille-CV.pdf" target="_blank" rel="noopener">CV (PDF) ↓</a></div>
-<nav class="mtabs"><a data-go="home"><i></i><span data-l="home"></span></a><a data-go="cv"><i></i><span data-l="cv"></span></a><a data-go="work"><i></i><span data-l="work"></span></a><a data-go="race"><i></i><span data-l="race"></span></a><a data-go="contact"><i></i><span data-l="contact"></span></a></nav>
+<nav class="mtabs"><a data-go="home"><i></i><span data-ls="home"></span></a><a data-go="cv"><i></i><span data-ls="cv"></span></a><a data-go="work"><i></i><span data-ls="work"></span></a><a data-go="agents"><i></i><span data-ls="agents"></span></a><a data-go="race"><i></i><span data-ls="race"></span></a><a data-go="contact"><i></i><span data-ls="contact"></span></a></nav>
 <main>
 <!-- START / LANDING -->
 <section class="tab" id="t-home">
@@ -350,8 +402,9 @@ body[data-mode=jury] .not-jury{display:none!important}
   <nav class="dest" id="dest" aria-label="On the trail">
    <a data-go="cv"><em>01</em><span data-l="cv"></span></a>
    <a data-go="work"><em>02</em><span data-l="work"></span></a>
-   <a data-go="race"><em>03</em><span data-l="race"></span></a>
-   <a data-go="contact"><em>04</em><span data-l="contact"></span></a>
+   <a data-go="agents"><em>03</em><span data-l="agents"></span></a>
+   <a data-go="race"><em>04</em><span data-l="race"></span></a>
+   <a data-go="contact"><em>05</em><span data-l="contact"></span></a>
   </nav>
  </div>
 </section>
@@ -378,7 +431,7 @@ body[data-mode=jury] .not-jury{display:none!important}
    <a class="btn" href="./Emeric-Bucaille-CV.pdf" target="_blank" rel="noopener"><span data-c="cvBtn"></span> <span>↓</span></a>
   </div>
  </div>
- <div class="next"><span class="mono">02 / 05</span><a data-go="work">Next · <span data-l="work"></span> →</a></div>
+ <div class="next"><span class="mono">02 / 06</span><a data-go="work">Next · <span data-l="work"></span> →</a></div>
 </div></section>
 <!-- WORK -->
 <section class="tab" id="t-work"><div class="wrap" style="padding-top:64px">
@@ -399,7 +452,43 @@ body[data-mode=jury] .not-jury{display:none!important}
   <li><a href="https://173tech.com/simplifyvms/" target="_blank" rel="noopener">SimplifyVMS →</a><span>$330,000+ in annual tech stack savings identified; client onboarding down 75%.</span></li>
   <li><a href="https://173tech.com/digital-ventures-revenue-intelligence/" target="_blank" rel="noopener">Digital Ventures: revenue intelligence →</a><span>84 KPIs, under 0.01% revenue reconciliation gap, automated executive dashboard.</span></li>
  </ul></div>
- <div class="next"><span class="mono">03 / 05</span><a data-go="race">Next · <span data-l="race"></span> →</a></div>
+ <div class="next"><span class="mono">03 / 06</span><a data-go="agents">Next · <span data-l="agents"></span> →</a></div>
+</div></section>
+<!-- AGENTS -->
+<section class="tab" id="t-agents"><div class="wrap ag">
+ <p class="mono eyebrow"><span>04</span> · <span data-l="agents"></span></p>
+ <h2 class="h">Agents that do the work.</h2>
+ <p class="lede">I build agents as reliable, governed workflows grounded in clean data, not one-off chat prompts. Pick a pattern to see how each one is put together.</p>
+
+ <div class="bp" id="bp">
+  <div class="bp-tabs" role="tablist" aria-label="Agent patterns">
+   <button role="tab" class="on" data-p="0"><span class="mono">01</span><b>Scheduled analyst</b><em>Daily intelligence routine</em></button>
+   <button role="tab" data-p="1"><span class="mono">02</span><b>Telemetry coach</b><em>Endurance training assistant</em></button>
+   <button role="tab" data-p="2"><span class="mono">03</span><b>Governed business agent</b><em>Enterprise / BI questions</em></button>
+  </div>
+  <div class="bp-body" role="tabpanel" aria-live="polite">
+   <p class="bp-sum" id="bpSum"></p>
+   <ol class="pipe" id="bpPipe"></ol>
+   <div class="bp-fail"><span class="mono">Where it fails if rushed</span><p id="bpFail"></p></div>
+  </div>
+ </div>
+
+ <h3 class="ag-h mono">Systems I run and build</h3>
+ <div class="sys">
+  <div class="sc"><span class="mono st">Personal · running</span><h4>Daily AI briefing agent</h4><p>Every weekday around 08:00 UK time, it scans the web and public X for AI releases, launches, funding, regulation and research. Every item is checked against its original source and linked, then 5–7 ranked updates arrive, or a one-line note on a quiet day.</p></div>
+  <div class="sc"><span class="mono st">Personal · running</span><h4>Endurance training agent</h4><p>Twice-daily check-ins and a Monday weekly review on COROS and Garmin data: recovery, overnight HRV, resting HR, load and splits. It flags stale logins or missing data instead of guessing, and prescribes structured swim, run and bike blocks.</p></div>
+  <div class="sc"><span class="mono st">Client work · 173tech</span><h4>AI-ready semantic layers</h4><p>Tested, documented dbt models designed so a natural-language engine returns answers people can trust.</p><a href="https://173tech.com/blink/" target="_blank" rel="noopener">Blink case study on 173tech.com →</a></div>
+  <div class="sc"><span class="mono st">Meta · this site</span><h4>This site</h4><p>Designed, built and checked with headless-browser QA on desktop and mobile, then shipped through an agentic build loop with my review before every release.</p></div>
+ </div>
+
+ <h3 class="ag-h mono">How I build them</h3>
+ <div class="prin">
+  <div><span class="mono">01</span><b>Clean data before prompts</b><p>Semantic models and schemas beat prompt gymnastics.</p></div>
+  <div><span class="mono">02</span><b>Deterministic code for deterministic work</b><p>SQL and scripts do the maths; LLMs handle synthesis and judgement.</p></div>
+  <div><span class="mono">03</span><b>Human in the loop on irreversible actions</b><p>Autonomous reads and drafts; explicit approval before sending or changing anything.</p></div>
+  <div><span class="mono">04</span><b>Ship routines, not demos</b><p>The test is whether someone actually uses the output every week.</p></div>
+ </div>
+ <div class="next"><span class="mono">04 / 06</span><a data-go="race">Next · <span data-l="race"></span> →</a></div>
 </div></section>
 <!-- RACE -->
 <section class="tab" id="t-race">
@@ -416,7 +505,7 @@ body[data-mode=jury] .not-jury{display:none!important}
 </section>
 <!-- CONTACT -->
 <section class="tab" id="t-contact"><div class="wrap contact">
- <p class="mono eyebrow"><span>05</span> · <span data-l="contact"></span></p>
+ <p class="mono eyebrow"><span>06</span> · <span data-l="contact"></span></p>
  <h2 data-c="contact.title"></h2>
  <p class="lede big" data-c="contact.lede"></p>
  <p class="lede jury-only roles" data-c="contact.roles"></p>
@@ -427,14 +516,14 @@ body[data-mode=jury] .not-jury{display:none!important}
   <a href="./Emeric-Bucaille-CV.pdf" target="_blank" rel="noopener"><span class="mono">CV</span><b>Download CV (PDF)</b><span>↓</span></a>
   <div class="static"><span class="mono">Based in</span><b>London, UK · GMT/BST</b><span></span></div>
  </div>
- <div class="next"><span class="mono">05 / 05</span><a data-go="home"><span data-c="contact.back"></span> ↺</a></div>
+ <div class="next"><span class="mono">06 / 06</span><a data-go="home"><span data-c="contact.back"></span> ↺</a></div>
 </div></section>
 </main>
 <div id="gear"><div class="g"><span data-c="gearK"></span><b data-c="gearT"></b></div></div>
 <div id="note"></div>
 <script>
 /* shared: hash router, game embed, notes, landing profile */
-const TABS=['home','cv','work','race','contact'];
+const TABS=['home','cv','work','agents','race','contact'];
 const VARS=['footprints'];   // v11: footprints is THE version
 let curTab=null,variant='footprints',busy=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -479,7 +568,8 @@ window.addEventListener('DOMContentLoaded',route);
 
 /* ——— copy ——— */
 const C={
-    labels:{home:'Start',cv:'Experience',work:'Work',race:'The race',contact:'Contact'},
+    labels:{home:'Start',cv:'Experience',work:'Work',agents:'Agents',race:'The race',contact:'Contact'},
+    short:{home:'Start',cv:'Career',work:'Work',agents:'Agents',race:'Race',contact:'Contact'},
     railTag:'Data · Endurance · London',
     railFoot:'Open to\nPM · Data · AI strategy',
     cvBtn:'CV (PDF)',
@@ -497,7 +587,7 @@ const C={
 };
 function setPath(el,path){const v=path.split('.').reduce((o,k)=>o&&o[k],C);if(v!=null)el.textContent=v}
 function applyCopy(){
-  $$('[data-l]').forEach(el=>el.textContent=C.labels[el.dataset.l]||'');
+  $$('[data-l]').forEach(el=>el.textContent=C.labels[el.dataset.l]||'');$$('[data-ls]').forEach(el=>el.textContent=C.short[el.dataset.ls]||'');
   $$('[data-c]').forEach(el=>{const v=el.dataset.c.split('.').reduce((o,k)=>o&&o[k],C);if(v!=null)el.textContent=v});
   document.title='Emeric Bucaille — data analyst and endurance athlete';
 }
@@ -562,5 +652,22 @@ let touchY=null;
 window.addEventListener('touchstart',e=>{if(curTab==='home'&&!entered)touchY=e.touches[0].clientY},{passive:true});
 window.addEventListener('touchend',e=>{if(touchY==null||entered||curTab!=='home')return;const y=e.changedTouches[0].clientY;if(touchY-y>36)enterTrail();touchY=null},{passive:true});
 document.addEventListener('keydown',e=>{if(curTab==='home'&&!entered&&(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'||e.key==='PageDown')){e.preventDefault();enterTrail()}});
+
+/* V4: Agents blueprint */
+const BP=[
+ {sum:'Runs every weekday morning, reads the sources that matter, and sends a short ranked briefing. On a quiet day it says so in one line.',
+  steps:[['Trigger','Weekday schedule','Around 08:00 UK time, no prompt needed.'],['Data & context','Web + public X','Last 24 hours, 72 on Mondays, filtered for relevance.'],['Tools','Search, fetch, verify','Each item traced back to its original source.'],['Guardrails','Verify and link, or stay quiet','Every claim checked against its source and linked; otherwise a quiet-day note.'],['Output','5–7 ranked updates','Delivered automatically.']],
+  fail:'Stale or invented sources, and a daily wall of text nobody reads. The verification step and the quiet-day rule matter more than the model.'},
+ {sum:'Turns wearable data into the next sessions: the numbers come from code, the coaching from the model.',
+  steps:[['Trigger','Twice daily + weekly review','Two check-ins a day, plus a Monday review.'],['Data & context','COROS + Garmin','Recovery, overnight HRV, resting HR, load and splits.'],['Tools','Deterministic checks','Load and pace maths in code, plus session analysis.'],['Guardrails','Flag, don’t guess','Stale logins or missing telemetry are called out explicitly.'],['Output','Check-in + adjustments','Tailored swim, run and bike blocks.']],
+  fail:'Letting an LLM fill gaps in missing data or estimate pace zones. A confident but wrong plan is worse than no plan.'},
+ {sum:'Answers business questions on governed data, and only acts with a human sign-off.',
+  steps:[['Trigger','A question or workflow event','From a business user, or a step in an existing process.'],['Data & context','Approved docs + dbt semantic layer','Tested models with agreed metric definitions.'],['Tools','Scoped tools + escalation','Only the actions it needs, with a clear handover path to a person.'],['Guardrails','Approved sources, human sign-off','A person approves irreversible actions; test questions re-run after every change.'],['Output','Auditable answer or drafted action','With the source or definition behind it.']],
+  fail:'An agent on raw tables gives confident wrong numbers. Without approved sources, permissions and re-run tests, trust is gone after the first mismatch.'}];
+function bpShow(i){const P=BP[i];$$('#bp [data-p]').forEach(b=>{const on=+b.dataset.p===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+ $('#bpSum').textContent=P.sum;$('#bpFail').textContent=P.fail;
+ $('#bpPipe').innerHTML=P.steps.map((st,k)=>'<li style="--d:'+(k*45)+'ms"><span class="mono">0'+(k+1)+' · '+st[0]+'</span><b>'+st[1]+'</b><p>'+st[2]+'</p></li>').join('');}
+document.addEventListener('click',e=>{const b=e.target.closest('#bp [data-p]');if(b)bpShow(+b.dataset.p)});
+bpShow(0);
 </script>
 </body></html>
