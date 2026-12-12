@@ -1,16 +1,12 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><meta name="description" content="Emeric Bucaille: Senior Data Analyst at 173tech in London. Data, product and AI strategy. Endurance athlete."><meta property="og:title" content="Emeric Bucaille — Analyst. Endurance athlete."><meta property="og:description" content="Senior Data Analyst at 173tech, London. Open to product management, data and AI strategy roles."><meta name="theme-color" content="#0C121C"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Emeric Bucaille — Analyst. Endurance athlete.</title>
 <style>
-@font-face{font-family:Oswald;src:url('./fonts/Oswald.ttf') format('truetype');font-weight:200 700;font-display:swap}
-@font-face{font-family:"Barlow Condensed";src:url('./fonts/BarlowCondensed-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:"Barlow Condensed";src:url('./fonts/BarlowCondensed-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
-@font-face{font-family:"Barlow Condensed";src:url('./fonts/BarlowCondensed-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:"Barlow Condensed";src:url('./fonts/BarlowCondensed-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
-@font-face{font-family:"Inter Tight";src:url('./fonts/InterTight.ttf') format('truetype');font-weight:100 900;font-display:swap}
-@font-face{font-family:Inter;src:url('./fonts/Inter.ttf') format('truetype');font-weight:100 900;font-display:swap}
-@font-face{font-family:"JetBrains Mono";src:url('./fonts/JetBrainsMono.ttf') format('truetype');font-weight:100 800;font-display:swap}
+@font-face{font-family:Oswald;src:url('./fonts/Oswald.woff2') format('woff2'),url('./fonts/Oswald.ttf') format('truetype');font-weight:200 700;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url('./fonts/InterTight.woff2') format('woff2'),url('./fonts/InterTight.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url('./fonts/Inter.woff2') format('woff2'),url('./fonts/Inter.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url('./fonts/JetBrainsMono.woff2') format('woff2'),url('./fonts/JetBrainsMono.ttf') format('truetype');font-weight:100 800;font-display:swap}
 
 </style>
 <style>
@@ -46,7 +42,7 @@ main{margin-left:var(--rail);transition:margin-left .5s cubic-bezier(.7,0,.3,1);
 body[data-tab=race] main{margin-left:64px}
 .mbar,.mtabs{display:none}
 section.tab{display:none}
-section.tab.on{display:block;animation:tabin .45s cubic-bezier(.2,.7,.2,1)}
+section.tab.on{display:block}
 @keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .wrap{max-width:1040px;padding:0 56px}
 .next{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);margin-top:64px;padding:24px 0 40px;color:var(--mute)}
@@ -214,7 +210,7 @@ body.fs .fsx{display:flex;align-items:center;gap:6px}
 body[data-tab=home]{background:#0C121C}
 body[data-tab=home] .rail{transform:translateX(-110%);pointer-events:none;visibility:hidden}
 body[data-tab=home] main{margin:0;padding:0}
-body[data-tab=home] .mbar,body[data-tab=home] .mtabs{display:none!important}
+
 #t-home{background:#0C121C}
 #t-home .stage{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:#0C121C}
 #land3d{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:transparent}
@@ -263,6 +259,22 @@ body.entered #t-home .type.mini{opacity:1}
   #t-home .type.mini .line{font-size:14px}
 }
 
+/* V2 transitions: one system for every page change */
+body{transition:background-color .6s ease}
+.rail{transition:width .5s cubic-bezier(.7,0,.3,1),padding .5s,transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s linear 0s}
+body[data-tab=home] .rail{transform:translateX(-102%);visibility:hidden;transition:width .5s,padding .5s,transform .42s cubic-bezier(.7,0,.3,1),visibility 0s linear .42s}
+body[data-tab=home].rail-in .rail{transform:none;visibility:visible;pointer-events:auto;transition:transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s}
+section.tab{transition:opacity .34s ease,transform .46s cubic-bezier(.2,.7,.2,1)}
+section.tab.pre{opacity:0;transform:translateY(12px)}
+section.tab.leave{opacity:0;transform:translateY(-8px);transition:opacity .2s ease,transform .22s ease}
+#t-home.pre{transform:none}#t-home.leave{transform:scale(1.02);transition:opacity .26s ease,transform .3s ease}
+.cps a i{transition:background .3s,border-color .3s,box-shadow .3s,transform .3s}.cps a.on i{transform:scale(1.15)}
+@media (max-width:760px){
+ .mbar,.mtabs{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+ body[data-tab=home] .mbar{transform:translateY(-102%)}body[data-tab=home] .mtabs{transform:translateY(102%)}
+ body[data-tab=home].rail-in .mbar,body[data-tab=home].rail-in .mtabs{transform:none}
+}
+@media (prefers-reduced-motion:reduce){section.tab.pre,section.tab.leave{transform:none}}
 </style></head>
 <body>
 <aside class="rail">
@@ -375,15 +387,21 @@ let curTab=null,variant='footprints',busy=false;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 function parseHash(){const h=(location.hash||'#home').slice(1);const [t,v]=h.split('/');return{t:TABS.includes(t)?t:'home',v:VARS.includes(v)?v:null}}
 function route(){const {t,v}=parseHash();if(v)variant=v;showTab(t)}
+let navT=0;const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function showTab(t){
   if(t===curTab){if(t==='race')syncGame();return}
   const prev=curTab;curTab=t;
   $$('[data-go]').forEach(a=>a.classList.toggle('on',a.dataset.go===t));
-  const swap=()=>{document.body.dataset.tab=t;$$('section.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));window.scrollTo(0,0);
-    if(t==='race')syncGame();if(t==='home'&&window.landingStart)landingStart();if(window.onTab)onTab(t,prev)};
-  if(t==='race'&&prev!==null&&window.gearIn)gearIn(swap);
-  else if(prev==='race'&&window.gearOut)gearOut(swap);
-  else swap();
+  const out=prev?$('#t-'+prev):null;
+  const swap=()=>{document.body.classList.remove('rail-in');document.body.dataset.tab=t;
+    $$('section.tab').forEach(s=>{s.classList.remove('leave');s.classList.toggle('on',s.id==='t-'+t)});
+    const inn=$('#t-'+t);if(prev!==null&&!RM)inn.classList.add('pre');window.scrollTo(0,0);
+    if(t==='race')syncGame();
+    if(t==='home'){if(prev!==null){entered=true;document.body.classList.add('entered')}if(window.landingStart)landingStart()}
+    if(window.onTab)onTab(t,prev);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>inn.classList.remove('pre')))};
+  clearTimeout(navT);
+  if(out&&!RM){if(prev==='home')document.body.classList.add('rail-in');out.classList.add('leave');navT=setTimeout(swap,prev==='home'?280:200)}else swap();
 }
 function syncGame(){
   const f=$('#game');if(!f)return;const src='./game/'+variant+'/index.html?embed=1';
@@ -419,16 +437,16 @@ const COPY={
           workK:'The work',workT:'Experience & cases',workS:'Track record, stack, outcomes',
           raceK:'The race',raceT:'Make the calls',raceS:'Trail simulation · ≈5 min',
           p1k:'Career',p2k:'Bike',p3k:'Run'},
-    cv:{title:'Splits so far.',lede:'Three years leading client work. Being asked to step into a lead role.',next:'Next leg',kit:'Kit'},
-    work:{title:'Race reports.',lede:'Three ways I use data. Case 02 is real client work; cases 01 and 03 are placeholders until real, shareable ones are written up.',
+    cv:{title:'Experience.',lede:'Three years leading client work. Being asked to step into a lead role.',next:'Next leg',kit:'Kit'},
+    work:{title:'Selected work.',lede:'Three ways I use data. Case 02 is real client work; cases 01 and 03 are placeholders until real, shareable ones are written up.',
           c1k:'Strategy',c1t:'Where to place the next bet',c1s:'A fuzzy question, turned into a decision with a number on it.',
           c2k:'Analysis',c2t:'One model, one source of truth',c2s:'Warehouse, dbt models and a dashboard people actually open.',
           c3k:'AI & automation',c3t:'Automate the grind',c3s:'AI where it saves hours, not where it makes a demo.'},
-    race:{title:'Make the calls. See if you\'d finish.',lede:'Simulated trail run · 4 decisions · ≈5 min',
+    race:{title:'Make the calls. See if you\'d finish.',lede:'Trail mini-game · pick a race · stop at each numbered arch · ≈3 min',
           fs:'Full screen',fsx:'Exit',
           s1:'Real · Bike',s2:'Real · Ultra',s3:'Real · Run',s4:'Real · Engine',
           offK:'Off-trail',off:'Ultras, long days on the bike, and games. Same habit every time: read the numbers, make the call.'},
-    contact:{title:'Aid station.',lede:'Open to product management, data and AI usage & strategy roles.',back:'Back to start'}
+    contact:{title:'Get in touch.',lede:'Open to product management, data and AI usage & strategy roles.',back:'Back to start'}
   },
   trail:{
     labels:{home:'Start line',cv:'Splits',work:'Race reports',race:'The race',contact:'Aid station'},
@@ -441,16 +459,16 @@ const COPY={
           workK:'The work',workT:'Splits & reports',workS:'Track record, stack, outcomes',
           raceK:'The race',raceT:'Make the calls',raceS:'Trail simulation · ≈5 min',
           p1k:'Career',p2k:'Bike',p3k:'Run'},
-    cv:{title:'Splits so far.',lede:'Three years leading client work. Being asked to step into a lead role.',next:'Next leg',kit:'Kit'},
-    work:{title:'Race reports.',lede:'Three ways I use data. Case 02 is real client work; cases 01 and 03 are placeholders until real, shareable ones are written up.',
+    cv:{title:'Experience.',lede:'Three years leading client work. Being asked to step into a lead role.',next:'Next leg',kit:'Kit'},
+    work:{title:'Selected work.',lede:'Three ways I use data. Case 02 is real client work; cases 01 and 03 are placeholders until real, shareable ones are written up.',
           c1k:'Strategy',c1t:'Where to place the next bet',c1s:'A fuzzy question, turned into a decision with a number on it.',
           c2k:'Analysis',c2t:'One model, one source of truth',c2s:'Warehouse, dbt models and a dashboard people actually open.',
           c3k:'AI & automation',c3t:'Automate the grind',c3s:'AI where it saves hours, not where it makes a demo.'},
-    race:{title:'Make the calls. See if you\'d finish.',lede:'Simulated trail run · 4 decisions · ≈5 min',
+    race:{title:'Make the calls. See if you\'d finish.',lede:'Trail mini-game · pick a race · stop at each numbered arch · ≈3 min',
           fs:'Full screen',fsx:'Exit',
           s1:'Real · Bike',s2:'Real · Ultra',s3:'Real · Run',s4:'Real · Engine',
           offK:'Off-trail',off:'Ultras, long days on the bike, and games. Same habit every time: read the numbers, make the call.'},
-    contact:{title:'Aid station.',lede:'Open to product management, data and AI usage & strategy roles.',back:'Back to the start line'}
+    contact:{title:'Get in touch.',lede:'Open to product management, data and AI usage & strategy roles.',back:'Back to the start line'}
   },
   data:{
     labels:{home:'Overview',cv:'Track record',work:'Projects',race:'Simulation',contact:'Ping'},
@@ -468,7 +486,7 @@ const COPY={
           c1k:'Strategy',c1t:'Where to place the next bet',c1s:'A fuzzy question, turned into a decision with a number on it.',
           c2k:'Analysis',c2t:'One model, one source of truth',c2s:'Warehouse, dbt models and a dashboard people actually open.',
           c3k:'AI & automation',c3t:'Automate the grind',c3s:'AI where it saves hours, not where it makes a demo.'},
-    race:{title:'Make the calls. See if you\'d finish.',lede:'Simulated trail run · 4 decisions · ≈5 min',
+    race:{title:'Make the calls. See if you\'d finish.',lede:'Trail mini-game · pick a race · stop at each numbered arch · ≈3 min',
           fs:'Full screen',fsx:'Exit',
           s1:'Real · Bike',s2:'Real · Ultra',s3:'Real · Run',s4:'Real · Engine',
           offK:'Note',off:'Ultras, long days on the bike, and games. Same habit every time: read the numbers, make the call.'},
