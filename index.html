@@ -481,7 +481,7 @@ function setPath(el,path){const v=path.split('.').reduce((o,k)=>o&&o[k],C);if(v!
 function applyCopy(){
   $$('[data-l]').forEach(el=>el.textContent=C.labels[el.dataset.l]||'');
   $$('[data-c]').forEach(el=>{const v=el.dataset.c.split('.').reduce((o,k)=>o&&o[k],C);if(v!=null)el.textContent=v});
-  document.title='Emeric Bucaille — Analyst. Endurance athlete. (v12-A)';
+  document.title='Emeric Bucaille — Analyst. Endurance athlete.';
 }
 applyCopy();
 
