@@ -372,6 +372,97 @@ body[data-mode=jury] .not-jury{display:none!important}
 .nc h4{font:600 19px/1.2 "Inter Tight",sans-serif;margin-top:12px;letter-spacing:-.01em}
 .nc p{color:var(--mute);font-size:14px;margin-top:6px}
 @media (max-width:760px){.nxt{grid-template-columns:1fr}}
+
+/* V5: race-day agent showcase */
+.ra{margin-top:34px;border:1px solid rgba(242,179,61,.38);border-radius:18px;background:linear-gradient(180deg,rgba(242,179,61,.05),transparent 240px),var(--bg2);padding:22px}
+.ra-top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-size:10px}
+.ra-live{display:inline-flex;align-items:center;gap:7px;color:var(--ok);border:1px solid rgba(127,191,122,.5);border-radius:4px;padding:2px 8px;font-size:9.5px;white-space:nowrap}
+.ra-live i{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:rapulse 1.6s infinite}
+@keyframes rapulse{50%{opacity:.25}}
+.ra-title{font:600 26px/1.15 "Inter Tight",sans-serif;letter-spacing:-.015em;margin-top:12px}
+.ra-lead{color:var(--mute);font-size:15px;max-width:72ch;margin-top:6px}
+.ra-doors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.ra-doors button{text-align:left;border:1px solid var(--rule);border-radius:12px;padding:14px 16px;background:#10150F;color:var(--mute);position:relative;transition:border-color .2s,background .2s}
+.ra-doors button span{color:var(--soft);font-size:10px}
+.ra-doors button b{display:block;font:600 18px "Inter Tight",sans-serif;color:var(--ink);margin-top:4px}
+.ra-doors button em{display:block;font-style:normal;font-size:13px;margin-top:2px}
+.ra-doors button.on{border-color:var(--amber);background:rgba(242,179,61,.08)}.ra-doors button.on span,.ra-doors button:hover b{color:var(--amber)}
+.ra-view{margin-top:18px}
+.ra-k{color:var(--soft);font-size:10px;margin-bottom:10px}
+.ra-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ra-presets button{text-align:left;border:1px solid var(--rule);border-radius:10px;padding:11px 13px;background:#0F130F;transition:border-color .2s}
+.ra-presets button b{display:block;font:600 15px "Inter Tight",sans-serif}.ra-presets button span{display:block;color:var(--mute);font-size:9.5px;margin-top:3px}
+.ra-presets button:hover,.ra-presets button.on{border-color:var(--amber)}.ra-presets button.on b{color:var(--amber)}
+.ra-form{display:grid;grid-template-columns:1.4fr 1.2fr .8fr .8fr .8fr .8fr .8fr;gap:8px;margin-top:12px;align-items:end}
+.ra-form label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ra-form label>span{color:var(--soft);font-size:9.5px}
+.ra-form input,.ra-form select{width:100%;min-width:0;background:#0B0F0C;border:1px solid var(--rule);border-radius:8px;color:var(--ink);font:400 13.5px Inter,sans-serif;padding:8px 9px;color-scheme:dark}
+.ra-form input:focus,.ra-form select:focus{outline:none;border-color:var(--amber)}
+.ra-file{grid-column:span 5;position:relative}
+.ra-file em{font-style:normal;color:var(--mute);text-transform:none}
+.ra-file input{position:absolute;inset:auto 0 0 0;height:36px;opacity:0;cursor:pointer}
+.ra-file i{font-style:normal;display:block;border:1px dashed rgba(242,179,61,.5);border-radius:8px;padding:8px 10px;color:var(--amber);font-size:13px}
+.ra-form .ra-btn{grid-column:span 2}
+.ra-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--amber);color:#14110A;border:1px solid var(--amber);border-radius:9px;padding:9px 14px;font:600 14px "Inter Tight",sans-serif;cursor:pointer;transition:filter .2s}
+.ra-btn:hover{filter:brightness(1.08)}.ra-btn:disabled{opacity:.6;cursor:progress}
+.ra-btn.ghost{background:transparent;color:var(--amber)}
+.ra-btn code{font:500 12.5px "JetBrains Mono",monospace}
+.ra-out{margin-top:16px;min-height:60px}.ra-out.busy{opacity:.75}
+.ra-wait{color:var(--mute);font-size:10px;border:1px dashed var(--rule);border-radius:10px;padding:14px;text-transform:none;letter-spacing:.02em}
+.ra-err{border-left:3px solid #D2603A;background:rgba(210,96,58,.08);padding:10px 12px;border-radius:0 8px 8px 0}.ra-err b{color:#E58A63}
+.ra-trace{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.ra-trace li{border:1px solid var(--rule);border-left:3px solid var(--ok);border-radius:8px;padding:7px 9px;background:#0F130F;display:flex;flex-direction:column;min-width:0}
+.ra-trace li.warn{border-left-color:var(--amber)}.ra-trace li.skip{border-left-color:var(--soft)}
+.ra-trace b{font-size:9.5px;color:var(--ink);text-transform:none;letter-spacing:.01em;overflow-wrap:anywhere}.ra-trace span{color:var(--mute);font-size:11.5px;line-height:1.3;margin-top:3px}
+.ra-trace em{font-style:normal;color:var(--soft);font-size:9px;margin-top:4px}
+.ra-plan{margin-top:12px;border:1px solid var(--rule);border-radius:14px;background:#10150F;padding:16px 18px}
+.ra-ph{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.ra-ph h4{font:600 20px "Inter Tight",sans-serif;margin-top:8px}.ra-ph p{color:var(--soft);font-size:9.5px;margin-top:4px}
+.ra-pill{display:inline-block;font:600 10.5px "JetBrains Mono",monospace;letter-spacing:.06em;border-radius:5px;padding:3px 8px}
+.ra-pill.ok{color:#0E120F;background:var(--ok)}.ra-pill.warn{color:#14110A;background:var(--amber)}.ra-pill.bad{color:#fff;background:#C8553A}
+.ra-est{text-align:right;flex:none}.ra-est span{color:var(--soft);font-size:9.5px}.ra-est b{display:block;font:600 30px/1.05 Oswald,sans-serif;letter-spacing:.01em;margin-top:2px}.ra-est em{font-style:normal;color:var(--mute);font-size:12.5px}
+.ra-unv{margin-top:12px;color:var(--amber);font-size:13.5px;border:1px dashed rgba(242,179,61,.5);border-radius:8px;padding:8px 10px}
+.ra-sec{margin-top:14px}.ra-sec>.mono{color:var(--soft);font-size:9.5px;display:block;margin-bottom:7px;text-transform:none;letter-spacing:.03em}
+.ra-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.ra-grid div{border:1px solid var(--rule);border-radius:8px;padding:7px 9px}.ra-grid span{color:var(--soft);font-size:9px}.ra-grid b{display:block;font:600 15px "Inter Tight",sans-serif;margin-top:2px}.ra-grid small{color:var(--mute);font-weight:400;font-size:11px}
+.ra-grid .miss{border-style:dashed;border-color:rgba(200,85,58,.6)}.ra-grid .miss b{color:#E58A63;font:600 12px "JetBrains Mono",monospace;letter-spacing:.06em}
+.ra-cols{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.ra-splits{list-style:none;max-height:236px;overflow:auto;border:1px solid var(--rule);border-radius:8px}
+.ra-splits li{display:grid;grid-template-columns:1fr auto 74px 1fr;gap:8px;padding:5px 9px;font-size:12.5px;border-bottom:1px solid var(--rule)}.ra-splits li:last-child{border-bottom:0}
+.ra-splits span{color:var(--mute)}.ra-splits em{font-style:normal;color:var(--soft);font-size:11.5px}.ra-splits i{font-style:normal;color:var(--soft);font-size:11.5px;text-align:right}
+.ra-fuel{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ra-fuel div{border:1px solid var(--rule);border-radius:8px;padding:7px 9px}.ra-fuel b{display:block;font:600 22px/1.1 Oswald,sans-serif}.ra-fuel small{color:var(--mute);font-size:11px}
+.ra-cues,.ra-notes{list-style:none;margin-top:7px}.ra-cues li,.ra-notes li{font-size:12.5px;color:var(--mute);padding:2px 0 2px 12px;position:relative}.ra-cues li::before,.ra-notes li::before{content:"·";position:absolute;left:2px;color:var(--amber)}
+.ra-sub2{display:block;color:var(--soft);font-size:9.5px;margin-top:12px}
+.ra-gear{list-style:none;margin-top:6px}.ra-gear li{font-size:13px;padding:4px 0;border-bottom:1px solid var(--rule)}.ra-gear li b{font-weight:600}.ra-gear li span{display:block;color:var(--mute);font-size:12px}.ra-gear li.soft b{color:var(--mute);font-weight:500}
+.ra-flags{list-style:none;display:grid;gap:5px}.ra-flags li{border-left:3px solid var(--soft);padding:5px 9px;background:rgba(241,238,230,.03);border-radius:0 6px 6px 0;font-size:13px}
+.ra-flags li.critical{border-left-color:#C8553A;background:rgba(200,85,58,.08)}.ra-flags li.warn{border-left-color:var(--amber)}.ra-flags li b{font-size:9.5px;margin-right:8px}.ra-flags li.critical b{color:#E58A63}.ra-flags li.warn b{color:var(--amber)}
+.ra-src{color:var(--soft);font-size:9px;margin-top:14px;text-transform:none;letter-spacing:.02em}
+.ra-hand{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}
+.ra-last{border:1px solid rgba(242,179,61,.4);border-radius:10px;padding:9px 12px;font-size:13px;color:var(--mute);margin-bottom:12px}.ra-last span{color:var(--amber);font-size:9.5px;margin-right:6px}.ra-last b{color:var(--ink)}
+.ra-tg{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+.ra-tb{border:1px solid var(--rule);border-radius:12px;background:#10150F;padding:14px 16px;margin-bottom:14px}.ra-tb>.mono{color:var(--amber);font-size:10px;display:block;margin-bottom:10px}
+.ra-tb p{color:var(--mute);font-size:13.5px;margin-top:10px}.ra-tb p b{color:var(--ink)}
+.ra-arch{list-style:none;display:grid;gap:4px}.ra-arch li{border:1px solid var(--rule);border-radius:8px;padding:6px 10px;position:relative}.ra-arch li b{font:600 14px "Inter Tight",sans-serif}.ra-arch li span{display:block;color:var(--mute);font-size:12px}
+.ra-arch li.g{border-color:rgba(242,179,61,.5)}.ra-arch li.g b{color:var(--amber)}
+.ra-states{list-style:none;display:grid;gap:6px}.ra-states li{border:1px solid var(--rule);border-radius:8px;padding:7px 10px;transition:border-color .3s,background .3s}.ra-states li b{font-size:10.5px;color:var(--ink)}.ra-states li span{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.ra-states li[data-state=OK] b{color:var(--ok)}.ra-states li[data-state=PARTIAL_DATA] b,.ra-states li[data-state=STALE_DATA] b{color:var(--amber)}.ra-states li[data-state=OUT_OF_HORIZON] b{color:#E58A63}
+.ra-states li.hit{border-color:var(--amber);background:rgba(242,179,61,.1);box-shadow:0 0 0 1px var(--amber)}.ra-states li.hit b::after{content:"  ← your last run";color:var(--amber)}
+.ra-states li.flash{animation:raflash 1.4s 2}@keyframes raflash{50%{background:rgba(242,179,61,.28)}}
+.ra-anti{border-left:3px solid var(--amber);padding-left:10px}
+.ra-evals{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:3px 18px}.ra-evals li{font-size:12.5px;color:var(--mute);padding-left:16px;position:relative}.ra-evals li::before{content:"✓";position:absolute;left:0;color:var(--ok)}
+.nxt.one{grid-template-columns:1fr;margin-top:12px}
+@media (max-width:1100px) and (min-width:761px){.ra-form{grid-template-columns:repeat(4,1fr)}.ra-file{grid-column:span 3}.ra-form .ra-btn{grid-column:span 1}.ra-trace{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){
+ .ra{padding:16px;margin-top:24px}.ra-title{font-size:22px}
+ .ra-doors{gap:8px}.ra-doors button{padding:11px 12px}.ra-doors button b{font-size:16px}.ra-doors button em{font-size:12px}
+ .ra-presets{grid-template-columns:1fr}
+ .ra-form{grid-template-columns:1fr 1fr}.ra-form label:first-child,.ra-file,.ra-form .ra-btn{grid-column:1 / -1}
+ .ra-trace{grid-template-columns:1fr}.ra-trace li{flex-direction:row;flex-wrap:wrap;gap:4px 8px;align-items:baseline}.ra-trace span,.ra-trace em{margin-top:0}
+ .ra-ph{flex-direction:column}.ra-est{text-align:left}
+ .ra-cols,.ra-tg,.ra-evals{grid-template-columns:1fr}
+ .ra-splits li{grid-template-columns:1fr auto 64px;}.ra-splits li i{grid-column:1 / -1;text-align:left}
+ .ra-hand .ra-btn{width:100%}
+}
 </style></head>
 <body>
 <aside class="rail">
@@ -466,9 +557,69 @@ body[data-mode=jury] .not-jury{display:none!important}
 <section class="tab" id="t-agents"><div class="wrap ag">
  <p class="mono eyebrow"><span>04</span> · <span data-l="agents"></span></p>
  <h2 class="h">Agents that do the work.</h2>
- <p class="lede">How I design, run and build governed AI workflows grounded in clean data: from daily routines I rely on today to custom agents I’m building next. Pick a pattern to see how each one is put together.</p>
+ <p class="lede">How I design, run and build governed AI workflows grounded in clean data. Start with a custom agent you can run right here, then see the patterns behind it.</p>
 
- <div class="bp" id="bp">
+ <div class="ra" id="ra">
+  <div class="ra-top"><span class="mono">01 · Race-day &amp; conditions agent</span><span class="mono ra-live"><i></i>Live · interactive</span></div>
+  <h3 class="ra-title">Race-day &amp; conditions agent</h3>
+  <p class="ra-lead">A GPX file or a distance, a venue and a date in; a pacing, fuelling and gear plan out. It uses live weather and marine forecasts, and refuses to invent conditions it can’t verify.</p>
+  <div class="ra-doors" role="tablist" aria-label="Race-day agent views">
+   <button role="tab" class="on" aria-selected="true" data-rv="live"><span class="mono">Door 1</span><b>Try it live</b><em>Using the agent is the best way to test it</em></button>
+   <button role="tab" aria-selected="false" data-rv="tech"><span class="mono">Door 2</span><b>Under the hood</b><em>Go deep on the tech, guardrails &amp; evals</em></button>
+  </div>
+
+  <div class="ra-view" id="raLive">
+   <p class="mono ra-k">Pick a preset: it runs instantly in your browser, with live forecasts, no server and no API key</p>
+   <div class="ra-presets">
+    <button data-preset="0"><b>Playa Blanca 5K swim</b><span class="mono">Tomorrow · open water · Lanzarote</span></button>
+    <button data-preset="1"><b>Surrey Hills 25K trail</b><span class="mono">Tomorrow · real GPX parsed in-browser</span></button>
+    <button data-preset="2"><b>45-day guardrail test</b><span class="mono">Out of horizon · 0 API calls</span></button>
+   </div>
+   <form class="ra-form" id="raForm" autocomplete="off">
+    <label><span class="mono">Discipline</span><select name="disc"><option value="open_water_swim">Open-water swim</option><option value="trail_run">Trail run</option><option value="road_run">Road run</option></select></label>
+    <label><span class="mono">Date</span><input name="date" type="date" required></label>
+    <label><span class="mono">Start</span><input name="start" type="time" value="09:00"></label>
+    <label><span class="mono">Lat</span><input name="lat" inputmode="decimal" placeholder="from GPX"></label>
+    <label><span class="mono">Lon</span><input name="lon" inputmode="decimal" placeholder="from GPX"></label>
+    <label><span class="mono">Distance km</span><input name="km" inputmode="decimal" placeholder="from GPX"></label>
+    <label><span class="mono" id="raPaceL">CSS /100m</span><input name="pace" placeholder="m:ss"></label>
+    <label class="ra-file"><span class="mono">GPX · <em id="raGpxName">none</em></span><input name="gpx" type="file" accept=".gpx,application/gpx+xml"><i>Drop / upload .gpx</i></label>
+    <button class="ra-btn" id="raRun" type="submit">Run agent →</button>
+   </form>
+   <div class="ra-out" id="raOut" aria-live="polite"><p class="ra-wait mono">Pick a preset or fill in your own race. The trace, the guardrail status and the plan appear here.</p></div>
+  </div>
+
+  <div class="ra-view" id="raTech" hidden>
+   <p class="ra-last" id="raLastRun" hidden></p>
+   <div class="ra-tg">
+    <div class="ra-tb"><span class="mono">Architecture &amp; method</span>
+     <ol class="ra-arch"><li><b>CLI · MCP host</b><span>race-agent · race-agent-mcp (stdio)</span></li><li><b>Agent loop</b><span>Anthropic / OpenAI tool-calling, or a deterministic mode with no key</span></li><li><b>3 deterministic tools</b><span>parse_gpx · fetch_conditions · build_race_plan</span></li><li class="g"><b>Guardrail gate</b><span>status · staleness · date and location match</span></li><li><b>Plan + checked narrative</b><span>pacing · fuelling · gear · flags</span></li></ol>
+     <p>Code does everything that has one right answer: GPX parsing, elevation smoothing, grade-adjusted pacing (Riegel + Minetti energy cost), heat slowdown, carb, fluid and sodium maths, and the wetsuit and thermal thresholds. The LLM orchestrates the tools and explains the result. The same three-tool core runs both the Python CLI agent loop and a stdio MCP server, so Claude Desktop, Cursor or any MCP host can call it directly. This page runs a JavaScript port of the same engine.</p>
+    </div>
+    <div class="ra-tb"><span class="mono">Guardrail gate · 4 states</span>
+     <ul class="ra-states">
+      <li data-state="OK"><b class="mono">OK</b><span>All required fields are live for the race window, so the plan is verified.</span></li>
+      <li data-state="PARTIAL_DATA"><b class="mono">PARTIAL_DATA</b><span>An API failed or returned nulls. Missing fields are named and stay empty.</span></li>
+      <li data-state="STALE_DATA"><b class="mono">STALE_DATA</b><span>Conditions older than 6 h are discarded, not reused.</span></li>
+      <li data-state="OUT_OF_HORIZON"><b class="mono">OUT_OF_HORIZON</b><span>Past dates, weather beyond 14 days or marine beyond 7 days. Zero HTTP calls, baseline plan only.</span></li>
+     </ul>
+     <p class="ra-anti"><b>Anti-hallucination check:</b> every °C, m, km/h and % figure in the LLM’s prose must exist in the tool outputs, and a non-OK status must be stated. Otherwise the narrative is thrown out and replaced by a deterministic briefing.</p>
+    </div>
+   </div>
+   <div class="ra-tb"><span class="mono">Verified evals · 40/40 pytest · 14/14 guardrail &amp; live evals</span>
+    <ul class="ra-evals"><li>45 days out → OUT_OF_HORIZON, 0 HTTP calls, 0 values</li><li>Marine beyond 7 days → weather kept, sea withheld</li><li>Past date refused</li><li>Marine API 503 → PARTIAL_DATA, fields named</li><li>Null sea temperature → PARTIAL_DATA [water_temp_c]</li><li>9 h-old conditions discarded</li><li>13 °C water → wetsuit, neoprene cap, warm feeds</li><li>17.5 °C → wetsuit optional, ambient feeds</li><li>23 °C → no wetsuit, cool feeds</li><li>Hot &amp; hilly trail → heat, sodium and grade pacing</li><li>Invented LLM numbers caught</li><li>MCP stdio round-trip</li><li>Live: Lanzarote swim</li><li>Live: Surrey Hills trail</li></ul>
+   </div>
+   <div class="ra-hand"><button class="ra-btn" data-rv="live">Try it live →</button><a class="ra-btn ghost" href="https://github.com/2Buc/race-day-agent" target="_blank" rel="noopener">Open <code>2Buc/race-day-agent</code> on GitHub ↗</a></div>
+  </div>
+ </div>
+
+ <div class="nxt one">
+  <div class="nc"><div class="nb"><span class="mono">02</span><span class="mono badge">Building next · Ops</span></div><h4>Travel &amp; race-logistics agent</h4><p>Plans trips and training camps across flights, nearby pools and trails, weather windows and budget trade-offs. A person signs off before anything is booked. It gets the same two-door showcase next.</p></div>
+ </div>
+
+
+ <h3 class="ag-h mono">Agent blueprint · 3 patterns</h3>
+ <div class="bp" id="bp" style="margin-top:0">
   <div class="bp-tabs" role="tablist" aria-label="Agent patterns">
    <button role="tab" class="on" data-p="0"><span class="mono">01</span><b>Scheduled analyst</b><em>Daily intelligence routine</em></button>
    <button role="tab" data-p="1"><span class="mono">02</span><b>Telemetry coach</b><em>Endurance training assistant</em></button>
@@ -487,12 +638,6 @@ body[data-mode=jury] .not-jury{display:none!important}
   <div class="sc"><span class="mono st">Personal · running</span><h4>Endurance training agent</h4><p>Twice-daily check-ins and a Monday weekly review on COROS and Garmin data: recovery, overnight HRV, resting HR, load and splits. It flags stale logins or missing data instead of guessing, and prescribes structured swim, run and bike blocks.</p></div>
   <div class="sc"><span class="mono st">Client work · 173tech</span><h4>AI-ready semantic layers</h4><p>Tested, documented dbt models designed so a natural-language engine returns answers people can trust.</p><a href="https://173tech.com/blink/" target="_blank" rel="noopener">Blink case study on 173tech.com →</a></div>
   <div class="sc"><span class="mono st">Meta · this site</span><h4>This site</h4><p>Designed, built and checked with headless-browser QA on desktop and mobile, then shipped through an agentic build loop with my review before every release.</p></div>
- </div>
-
- <h3 class="ag-h mono">Building next</h3>
- <div class="nxt">
-  <div class="nc"><div class="nb"><span class="mono">01</span><span class="mono badge">In progress · Endurance</span></div><h4>Race-day &amp; conditions agent</h4><p>Takes a target race or open-water swim and ingests the GPX profile or marine forecast: tides, wind, swell and water temperature. It produces a deterministic pacing, fuelling and gear plan, and refuses to guess when forecast data is stale or incomplete.</p></div>
-  <div class="nc"><div class="nb"><span class="mono">02</span><span class="mono badge">In progress · Ops</span></div><h4>Travel &amp; race-logistics agent</h4><p>Plans trips and training camps across flights, nearby pools and trails, weather windows and budget trade-offs. A person signs off before anything is booked.</p></div>
  </div>
 
  <h3 class="ag-h mono">How I build them</h3>
@@ -684,4 +829,5 @@ function bpShow(i){const P=BP[i];$$('#bp [data-p]').forEach(b=>{const on=+b.data
 document.addEventListener('click',e=>{const b=e.target.closest('#bp [data-p]');if(b)bpShow(+b.dataset.p)});
 bpShow(0);
 </script>
+<script src="./assets/race-agent-web.js" defer></script>
 </body></html>
