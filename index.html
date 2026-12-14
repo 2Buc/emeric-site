@@ -518,6 +518,63 @@ details.more[open] ul{margin-top:14px;animation:dropin .35s cubic-bezier(.2,1.3,
  .splits li.early summary .when{grid-column:1 / -1}
  .splits li.early summary .org{grid-column:1}.splits li.early summary i{grid-row:2;grid-column:2}
 }
+
+/* V7: less text. Stops = one role, 3 visible items; Fast travel */
+.splits .stop h3{font:600 23px/1.2 "Inter Tight",sans-serif;margin-top:6px}
+.splits .stop h3 .org{font:400 17px "Inter",sans-serif;color:var(--mute)}
+.kp{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:12px}
+.kp .num{display:flex;align-items:baseline;gap:12px}
+.kp .num b{font:600 30px/1 "Inter Tight",sans-serif;letter-spacing:-.02em;color:var(--amber)}
+.kp .num b.t{font-size:20px}
+.kp .num span{color:var(--mute);font-size:13px;line-height:1.3;max-width:24ch}
+.kp .skill{display:inline-flex;align-items:center;gap:9px;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--bg2);font:500 13.5px Inter,sans-serif}
+.kp .skill i{font-style:normal;color:var(--soft);font-size:9.5px}
+details.mo>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin-top:10px;padding:6px 2px;color:var(--mute);font:500 13px Inter,sans-serif}
+details.mo>summary::-webkit-details-marker{display:none}
+details.mo>summary i{font-style:normal;color:var(--amber);transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+details.mo[open]>summary i{transform:rotate(45deg)}
+details.mo>summary:hover,details.mo>summary:focus-visible{color:var(--ink);outline:none}
+details.mo>summary:focus-visible{box-shadow:0 0 0 2px var(--amber);border-radius:6px}
+details.mo>ul,details.mo>div,details.mo>p{animation:dropin .35s cubic-bezier(.2,1.3,.4,1)}
+.cv-side{padding-top:8px;display:flex;flex-direction:column;gap:14px}
+.cv-side .mo.side>summary{margin-top:0;border-top:1px solid var(--rule);width:100%;justify-content:space-between;padding:12px 2px}
+.cv-side .mo ul{list-style:none;margin:6px 0 14px}.cv-side .mo li{padding:4px 0;color:#D5D7CF;font-size:14px}
+.btn.dl{margin-top:0}
+.rows a.cvrow{border-color:rgba(242,179,61,.5);background:rgba(242,179,61,.07)}
+.ftnote,.ft-end,.ftbar{display:none}
+.ftgo{display:flex;align-items:baseline;justify-content:space-between;gap:12px;text-align:left;padding:10px 18px;border-radius:14px;border:1px dashed rgba(241,238,230,.34);background:rgba(12,18,28,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F4F0E8;transition:transform .2s,border-color .2s}
+.ftgo span{color:#8A9084;font-size:10px}.ftgo b{font:600 16px "Inter Tight",sans-serif}
+.ftgo:hover,.ftgo:focus-visible{transform:translateY(-2px);border-color:#F2B33D;outline:none}
+body.ft .splits .stop:not(.cur){display:none}
+body.ft .splits::before{display:none}
+body.ft .cv-side,body.ft #t-cv .next{display:none}
+body.ft #t-cv .ftnote{display:flex;align-items:center;gap:14px;color:var(--mute);margin:10px 0 0}
+body.ft #t-cv .ftnote .mono{color:var(--amber)}
+body.ft #t-cv .splits{margin-top:20px}
+body.ft #t-cv .splits .stop{padding-left:0;padding-bottom:0}
+body.ft #t-cv .splits .stop::before{display:none}
+body.ft #t-cv .splits .stop h3{font-size:32px}
+body.ft #t-cv .kp .num b{font-size:48px}
+body.ft #t-cv.ft-last .splits{display:none}
+body.ft #t-cv.ft-last .ft-end{display:block;margin-top:20px}
+.ft-end h3{font:600 32px/1.15 "Inter Tight",sans-serif;margin:8px 0 22px}
+.ft-end .btn{max-width:300px}.ft-end .ft-link{display:inline-block;margin-top:18px;color:var(--mute);cursor:pointer}.ft-end .ft-link:hover{color:var(--amber)}
+body.ft .ftbar{display:flex}
+.ftbar{position:fixed;left:calc(var(--rail) + 24px);bottom:22px;z-index:30;align-items:center;gap:10px;padding:8px 10px;border-radius:999px;background:rgba(10,13,11,.94);border:1px solid rgba(241,238,230,.22);box-shadow:0 14px 40px rgba(0,0,0,.45);backdrop-filter:blur(10px)}
+.ftbar button{padding:9px 16px;border-radius:999px;border:1px solid rgba(241,238,230,.22);font:500 13.5px Inter,sans-serif}
+.ftbar button:hover,.ftbar button:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.ftbar button:disabled{opacity:.35;pointer-events:none}
+.ftbar .ftx{border-color:transparent;color:var(--mute)}
+.ftbar #ftpos{color:var(--mute);padding:0 6px;white-space:nowrap}
+@media (max-width:760px){
+ .doors{bottom:calc(2.6vh + 74px)}
+ .ftgo{padding:9px 15px}.ftgo b{font-size:15px}
+ body.ft .ftbar{left:10px;right:10px;bottom:74px;flex-wrap:wrap;justify-content:center;border-radius:20px;gap:8px}
+ body.ft .ftbar #ftpos{order:-1;width:100%;text-align:center}
+ body.ft #t-cv .splits .stop h3{font-size:26px}body.ft #t-cv .kp .num b{font-size:40px}
+ .kp .num{flex-wrap:wrap}
+ body.ft #t-cv .wrap{padding-bottom:190px}
+}
 </style></head>
 <body>
 <aside class="rail">
@@ -553,6 +610,7 @@ details.more[open] ul{margin-top:14px;animation:dropin .35s cubic-bezier(.2,1.3,
    <p class="mono dq">Pick your door · every tab stays open</p>
    <button type="button" class="door" data-door="participant"><span class="mono">Door 01</span><b>Participant</b><em>Friends, family &amp; foes</em><i>Run the race →</i></button>
    <button type="button" class="door" data-door="jury"><span class="mono">Door 02</span><b>Jury</b><em>Recruiters &amp; hiring</em><i>See the work →</i></button>
+   <button type="button" class="ftgo" id="ftgo" aria-label="Fast travel: skip the game and jump stop to stop"><span class="mono">Short on time?</span><b>Fast travel ⏩</b></button>
   </div>
   <nav class="dest" id="dest" aria-label="On the trail">
    <a data-go="cv"><em>01</em><span data-l="cv"></span></a>
@@ -566,29 +624,36 @@ details.more[open] ul{margin-top:14px;animation:dropin .35s cubic-bezier(.2,1.3,
 
 <!-- EXPERIENCE -->
 <section class="tab" id="t-cv"><div class="wrap">
+ <p class="mono eyebrow"><span>02</span> · <span data-l="cv"></span></p>
+ <h2 class="h" data-c="cv.title"></h2>
+ <div class="ftnote" id="ftnote"><span class="mono">Fast travel</span><span>Stop <b id="ftn">1</b> of 5</span></div>
  <div class="cvg">
   <div>
-   <p class="mono eyebrow"><span>02</span> · <span data-l="cv"></span></p>
-   <h2 class="h" data-c="cv.title"></h2>
-   <p class="lede" data-c="cv.lede"></p>
-   <ol class="splits">
-    <li class="now"><span class="when mono">Jul 2023 – now</span><h3>Senior Data Analyst</h3><p class="org">173tech · London data consultancy</p>
-     <div class="wins"><div><b>9</b><span>average NPS across 11 client projects</span></div><div><b>4× · 85×</b><span>faster pipeline runs · lower costs</span></div></div>
-     <ul><li>Leads client-facing data engineering and analytics engagements.</li><li>Oversaw client projects end to end, from requirements to delivery: average NPS of 9 across 11 projects.</li><li>Built data pipelines on Redshift and BigQuery feeding dashboards in Looker, Metabase and Mixpanel.</li><li>Developed dbt data models and enhanced the data stack: pipeline run times cut 4×, costs cut 85×.</li></ul></li>
-    <li class="early-h"><span class="mono">Earlier &amp; education · tap to expand</span></li>
-    <li class="early"><details><summary><span class="when mono">Nov – Jul 2023</span><b>Data Analyst</b><span class="org">Veolia · London</span><i aria-hidden="true">+</i></summary><ul><li>Automated dashboards to monitor business performance against measurable KPIs, using SQL, DAX and Power BI.</li><li>Built reports tailored to specific end users, with analytics to spot trends and highlight patterns.</li></ul></details></li>
-    <li class="early"><details><summary><span class="when mono">May – Aug 2022</span><b>Data Scientist (Master’s thesis)</b><span class="org">Cambridge · London</span><i aria-hidden="true">+</i></summary><ul><li>Fine-tuned BERT and LSTM models with PhD researchers.</li><li>Built an NLP-based ML model to predict the Y02 class of green patent technologies.</li></ul></details></li>
-    <li class="early"><details><summary><span class="when mono">Jan – Jul 2020</span><b>M&amp;A Analyst</b><span class="org">JCDecaux · Paris</span><i aria-hidden="true">+</i></summary><ul><li>Ran valuation analysis using DCF, multiples and comparable transactions.</li><li>Created a post-acquisition analysis across 19 countries for KPI tracking.</li></ul></details></li>
-    <li class="early"><details><summary><span class="when mono">Jul – Dec 2019</span><b>Account Manager</b><span class="org">Waze, Google · Paris</span><i aria-hidden="true">+</i></summary><ul><li>Built a strategic proposal from mid-to-long-term data points to increase traffic at point of sale.</li><li>Ran in-depth market research to grow the client portfolio (70% growth).</li></ul></details></li>
-    <li class="early"><details><summary><span class="when mono">2021 – 2022</span><b>Master in Business Analytics</b><span class="org">UCL · London</span><i aria-hidden="true">+</i></summary><ul><li>Predictive analytics, data visualisation, NLP, machine learning, operations analytics.</li></ul></details></li>
-    <li class="early"><details><summary><span class="when mono">2017 – 2021</span><b>BSc in Management</b><span class="org">Bath University · Bath</span><i aria-hidden="true">+</i></summary><ul><li>Graduated with first class honours. Minor in French Politics.</li></ul></details></li>
+   <ol class="splits" id="stops">
+    <li class="stop now" data-stop><span class="when mono">Jul 2023 – now</span><h3>Senior Data Analyst <span class="org">· 173tech</span></h3>
+     <div class="kp"><div class="num"><b>9</b><span>average NPS across 11 client projects</span></div><span class="skill"><i class="mono">Key skill</i>dbt</span></div>
+     <details class="mo"><summary><span>More</span><i aria-hidden="true">+</i></summary><ul><li>Leads client-facing data engineering and analytics engagements.</li><li>Oversaw client projects end to end, from requirements to delivery.</li><li>Built data pipelines on Redshift and BigQuery feeding dashboards in Looker, Metabase and Mixpanel.</li><li>Developed dbt data models and enhanced the data stack: pipeline run times cut 4×, costs cut 85×.</li></ul></details></li>
+    <li class="stop" data-stop><span class="when mono">Nov – Jul 2023</span><h3>Data Analyst <span class="org">· Veolia</span></h3>
+     <div class="kp"><div class="num"><b class="t">KPI dashboards</b><span>automated, tracking business performance</span></div><span class="skill"><i class="mono">Key skill</i>Power BI</span></div>
+     <details class="mo"><summary><span>More</span><i aria-hidden="true">+</i></summary><ul><li>Automated dashboards to monitor business performance against measurable KPIs, using SQL, DAX and Power BI.</li><li>Built reports tailored to specific end users, with analytics to spot trends and highlight patterns.</li></ul></details></li>
+    <li class="stop" data-stop><span class="when mono">May – Aug 2022</span><h3>Data Scientist <span class="org">· Cambridge (Master’s thesis)</span></h3>
+     <div class="kp"><div class="num"><b>2</b><span>models fine-tuned: BERT and LSTM</span></div><span class="skill"><i class="mono">Key skill</i>NLP</span></div>
+     <details class="mo"><summary><span>More</span><i aria-hidden="true">+</i></summary><ul><li>Fine-tuned BERT and LSTM models with PhD researchers.</li><li>Built an NLP-based ML model to predict the Y02 class of green patent technologies.</li></ul></details></li>
+    <li class="stop" data-stop><span class="when mono">Jan – Jul 2020</span><h3>M&amp;A Analyst <span class="org">· JCDecaux</span></h3>
+     <div class="kp"><div class="num"><b>19</b><span>countries in one post-acquisition KPI analysis</span></div><span class="skill"><i class="mono">Key skill</i>DCF valuation</span></div>
+     <details class="mo"><summary><span>More</span><i aria-hidden="true">+</i></summary><ul><li>Ran valuation analysis using DCF, multiples and comparable transactions.</li><li>Created a post-acquisition analysis across 19 countries for KPI tracking.</li></ul></details></li>
+    <li class="stop" data-stop><span class="when mono">Jul – Dec 2019</span><h3>Account Manager <span class="org">· Waze, Google</span></h3>
+     <div class="kp"><div class="num"><b>70%</b><span>client portfolio growth</span></div><span class="skill"><i class="mono">Key skill</i>Market research</span></div>
+     <details class="mo"><summary><span>More</span><i aria-hidden="true">+</i></summary><ul><li>Built a strategic proposal from mid-to-long-term data points to increase traffic at point of sale.</li><li>Ran in-depth market research to grow the client portfolio.</li></ul></details></li>
    </ol>
+   <div class="ft-end" id="ftend"><p class="mono">End of the trail</p><h3>That’s the whole route.</h3><a class="btn dl" href="./Emeric-Bucaille-CV.pdf" download="Emeric-Bucaille-CV.pdf"><span>Download CV</span> <span>↓</span></a><a class="ft-link" data-go="contact">Get in touch →</a></div>
   </div>
-  <div style="padding-top:8px">
-   <div class="panel"><span class="mono" data-c="cv.next"></span><ul><li>Product management</li><li>Data</li><li>AI usage &amp; strategy</li></ul></div>
-   <div class="panel"><span class="mono" data-c="cv.kit"></span><div class="chips"><span>BigQuery</span><span>Snowflake</span><span>dbt</span><span>Dataform</span><span>ThoughtSpot</span><span>Count</span><span>Redshift</span><span>Looker</span><span>Metabase</span><span>Mixpanel</span><span>Power BI</span><span>SQL</span><span>Python</span></div></div>
-   <div class="panel"><span class="mono">Also</span><ul><li>Google Cloud Engineer certificate</li><li>French (native) · English (native) · Spanish (proficient)</li></ul></div>
-   <a class="btn" href="./Emeric-Bucaille-CV.pdf" target="_blank" rel="noopener"><span data-c="cvBtn"></span> <span>↓</span></a>
+  <div class="cv-side">
+   <a class="btn dl" href="./Emeric-Bucaille-CV.pdf" download="Emeric-Bucaille-CV.pdf"><span>Download CV</span> <span>↓</span></a>
+   <details class="mo side"><summary><span>Education, kit &amp; languages</span><i aria-hidden="true">+</i></summary>
+    <ul><li><b>UCL</b> · Master in Business Analytics, 2021–22</li><li><b>Bath</b> · BSc Management, first class honours, 2017–21</li><li>Google Cloud Engineer certificate</li><li>French (native) · English (native) · Spanish (proficient)</li></ul>
+    <div class="chips"><span>BigQuery</span><span>Snowflake</span><span>dbt</span><span>Dataform</span><span>ThoughtSpot</span><span>Count</span><span>Redshift</span><span>Looker</span><span>Metabase</span><span>Mixpanel</span><span>Power BI</span><span>SQL</span><span>Python</span></div>
+   </details>
   </div>
  </div>
  <div class="next"><span class="mono">02 / 06</span><a data-go="work">Next · <span data-l="work"></span> →</a></div>
@@ -599,9 +664,9 @@ details.more[open] ul{margin-top:14px;animation:dropin .35s cubic-bezier(.2,1.3,
  <h2 class="h" data-c="work.title"></h2>
  <p class="lede" data-c="work.lede"></p>
  <div class="cards">
-  <div class="card" data-case="0"><div class="top mono"><span>01</span><span class="c" data-c="work.c1k"></span></div><h3 data-c="work.c1t"></h3><p data-c="work.c1s"></p><span class="cue">Open the case →</span><div class="met"><b>£267k+</b><span>Annual savings<br>identified</span></div></div>
-  <div class="card" data-case="1"><div class="top mono"><span>02</span><span class="c" data-c="work.c2k"></span></div><h3 data-c="work.c2t"></h3><p data-c="work.c2s"></p><span class="cue">Open the case →</span><div class="met"><b>4×</b><span>Faster pipeline runs<br>and 85× lower cost</span></div></div>
-  <div class="card" data-case="2"><div class="top mono"><span>03</span><span class="c" data-c="work.c3k"></span></div><h3 data-c="work.c3t"></h3><p data-c="work.c3s"></p><span class="cue">Open the case →</span><div class="met"><b>8 wks</b><span>Full model suite<br>across 7 data domains</span></div></div>
+  <div class="card" data-case="0"><div class="top mono"><span>01</span><span class="c" data-c="work.c1k"></span></div><h3 data-c="work.c1t"></h3><span class="cue">Open →</span><div class="met"><b>£267k+</b><span>Annual savings<br>identified</span></div></div>
+  <div class="card" data-case="1"><div class="top mono"><span>02</span><span class="c" data-c="work.c2k"></span></div><h3 data-c="work.c2t"></h3><span class="cue">Open →</span><div class="met"><b>4×</b><span>Faster pipeline runs<br>and 85× lower cost</span></div></div>
+  <div class="card" data-case="2"><div class="top mono"><span>03</span><span class="c" data-c="work.c3k"></span></div><h3 data-c="work.c3t"></h3><span class="cue">Open →</span><div class="met"><b>8 wks</b><span>Full model suite<br>across 7 data domains</span></div></div>
  </div>
  <div class="detail" id="detail"><div><span class="mono">Context</span><p id="dc"></p></div><div><span class="mono">Approach</span><p id="da"></p></div><div><span class="mono">Outcome</span><p id="do"></p></div></div>
 
@@ -713,12 +778,13 @@ details.more[open] ul{margin-top:14px;animation:dropin .35s cubic-bezier(.2,1.3,
   <a href="mailto:emeric.bucaille@gmail.com"><span class="mono">Email</span><b>emeric.bucaille@gmail.com</b><span>↗</span></a>
   <a href="https://www.linkedin.com/in/emeric-bucaille-b36809153/" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><b>linkedin.com/in/emeric-bucaille</b><span>↗</span></a>
   <a href="https://github.com/2Buc" target="_blank" rel="noopener"><span class="mono">GitHub</span><b>github.com/2Buc</b><span>↗</span></a>
-  <a href="./Emeric-Bucaille-CV.pdf" target="_blank" rel="noopener"><span class="mono">CV</span><b>Download CV (PDF)</b><span>↓</span></a>
+  <a href="./Emeric-Bucaille-CV.pdf" download="Emeric-Bucaille-CV.pdf" class="cvrow"><span class="mono">CV</span><b>Download CV</b><span>↓</span></a>
   <div class="static"><span class="mono">Based in</span><b>London, UK · GMT/BST</b><span></span></div>
  </div>
  <div class="next"><span class="mono">06 / 06</span><a data-go="home"><span data-c="contact.back"></span> ↺</a></div>
 </div></section>
 </main>
+<div class="ftbar" id="ftbar" role="group" aria-label="Fast travel controls"><button type="button" id="ftprev">← Previous</button><span class="mono" id="ftpos" aria-live="polite">Stop 1 / 5</span><button type="button" id="ftnext">Next →</button><button type="button" class="ftx" id="ftexit">Back to normal play</button></div>
 <div id="gear"><div class="g"><span data-c="gearK"></span><b data-c="gearT"></b></div></div>
 <div id="note"></div>
 <script>
@@ -774,8 +840,8 @@ const C={
     railFoot:'Open to\nPM · Data · AI strategy',
     cvBtn:'CV (PDF)',
     gearK:'Gear change',gearT:'The race',
-    cv:{title:'Experience.',lede:'Senior Data Analyst at 173tech, a London data consultancy, since July 2023.',next:'Next leg',kit:'Kit'},
-    work:{title:'Selected work.',lede:'Client engagements from my time at 173tech, a London data consultancy. Tap a case for the detail.',
+    cv:{title:'Experience.'},
+    work:{title:'Selected work.',lede:'Client work at 173tech. Tap a case.',
           c1k:'Strategy',c1t:'A data roadmap for 15% growth',c1s:'Digital Ventures: 30 data sources, no shared metric definitions, and a plan to move from 9.8% to 15% growth.',
           c2k:'Analysis',c2t:'Faster, cheaper pipelines',c2s:'dbt models and a leaner data stack on Redshift and BigQuery, feeding Looker, Metabase and Mixpanel.',
           c3k:'AI-powered analytics',c3t:'Self-serve analytics, AI-ready',c3s:'Blink IQ 2.0: the data models behind plain-English queries for enterprise customers.'},
@@ -851,7 +917,7 @@ window.addEventListener('wheel',e=>{if(curTab!=='home'||entered)return;if(e.delt
 let touchY=null;
 window.addEventListener('touchstart',e=>{if(curTab==='home'&&!entered)touchY=e.touches[0].clientY},{passive:true});
 window.addEventListener('touchend',e=>{if(touchY==null||entered||curTab!=='home')return;const y=e.changedTouches[0].clientY;if(touchY-y>36)enterTrail();touchY=null},{passive:true});
-document.addEventListener('keydown',e=>{if(curTab==='home'&&!entered&&(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'||e.key==='PageDown')){e.preventDefault();enterTrail()}});
+document.addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('button,a'))return;if(curTab==='home'&&!entered&&(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'||e.key==='PageDown')){e.preventDefault();enterTrail()}});
 
 
 
@@ -890,6 +956,35 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-chip]');if
  $$('[data-chip]').forEach(x=>x.setAttribute('aria-expanded','false'));
  if(open){d.hidden=true;return}c.setAttribute('aria-expanded','true');d.textContent=CHIPD[i];d.hidden=false;d.classList.remove('in');void d.offsetWidth;d.classList.add('in');SFX.click()});
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details'))SFX.click()},true);
+
+/* V7: Fast travel. Same journey (the five stops), no gameplay. */
+const FT={on:false,i:0,n:5};
+function ftRender(){
+  const stops=$$('#stops .stop');const last=FT.i>=FT.n;
+  stops.forEach((el,k)=>el.classList.toggle('cur',k===FT.i));
+  $('#t-cv').classList.toggle('ft-last',last);
+  $('#ftn').textContent=Math.min(FT.i+1,FT.n);
+  $('#ftpos').textContent=last?'End of trail':'Stop '+(FT.i+1)+' / '+FT.n;
+  $('#ftprev').disabled=FT.i===0;$('#ftnext').disabled=last;
+  const cur=stops[FT.i];if(cur){const d=cur.querySelector('details');if(d)d.open=false}
+}
+function ftStart(){
+  FT.on=true;FT.i=0;entered=true;document.body.classList.add('entered','ft');ftRender();
+  if(location.hash!=='#cv')location.hash='cv';else route();
+  setTimeout(()=>{const f=$('#ftnext');f&&f.focus({preventScroll:true})},450);
+}
+function ftStop(toHash){
+  if(!FT.on)return;FT.on=false;document.body.classList.remove('ft');$('#t-cv').classList.remove('ft-last');
+  $$('#stops .stop').forEach(el=>el.classList.remove('cur'));
+}
+function ftGo(d){if(!FT.on)return;FT.i=Math.max(0,Math.min(FT.n,FT.i+d));ftRender();window.scrollTo(0,0)}
+$('#ftgo').addEventListener('click',ftStart);
+$('#ftprev').addEventListener('click',()=>ftGo(-1));
+$('#ftnext').addEventListener('click',()=>ftGo(1));
+$('#ftexit').addEventListener('click',()=>{ftStop();location.hash='home'});
+window.addEventListener('hashchange',()=>{if(FT.on&&parseHash().t!=='cv'&&parseHash().t!=='contact')ftStop();else if(FT.on&&parseHash().t==='contact')ftStop()});
+document.addEventListener('keydown',e=>{if(!FT.on)return;const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
+ if(e.key==='ArrowRight'){e.preventDefault();ftGo(1)}else if(e.key==='ArrowLeft'){e.preventDefault();ftGo(-1)}else if(e.key==='Escape'){ftStop();location.hash='home'}});
 </script>
 <script src="./assets/race-agent-web.js" defer></script>
 </body></html>
