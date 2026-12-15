@@ -3,10 +3,10 @@
 <meta charset="utf-8"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><meta name="description" content="Emeric Bucaille: Senior Data Analyst at 173tech in London. Data, product and AI strategy. Endurance athlete."><meta property="og:title" content="Emeric Bucaille — data analyst and endurance athlete, London"><meta property="og:description" content="Personal site of Emeric Bucaille: Senior Data Analyst at 173tech in London, endurance athlete, and a trail mini-game."><meta property="og:type" content="website"><meta property="og:url" content="https://2buc.github.io/emeric-site/"><meta property="og:image" content="https://2buc.github.io/emeric-site/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Emeric Bucaille: dusk trail hero"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://2buc.github.io/emeric-site/og-image.png"><link rel="canonical" href="https://2buc.github.io/emeric-site/"><meta name="theme-color" content="#0C121C"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Emeric Bucaille — data analyst and endurance athlete</title>
 <style>
-@font-face{font-family:Oswald;src:url('./fonts/Oswald.woff2') format('woff2'),url('./fonts/Oswald.ttf') format('truetype');font-weight:200 700;font-display:swap}
-@font-face{font-family:"Inter Tight";src:url('./fonts/InterTight.woff2') format('woff2'),url('./fonts/InterTight.ttf') format('truetype');font-weight:100 900;font-display:swap}
-@font-face{font-family:Inter;src:url('./fonts/Inter.woff2') format('woff2'),url('./fonts/Inter.ttf') format('truetype');font-weight:100 900;font-display:swap}
-@font-face{font-family:"JetBrains Mono";src:url('./fonts/JetBrainsMono.woff2') format('woff2'),url('./fonts/JetBrainsMono.ttf') format('truetype');font-weight:100 800;font-display:swap}
+@font-face{font-family:Oswald;src:url('./fonts/Oswald.woff2') format('woff2');font-weight:200 700;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url('./fonts/InterTight.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url('./fonts/Inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url('./fonts/JetBrainsMono.woff2') format('woff2');font-weight:100 800;font-display:swap}
 
 </style>
 <style>
@@ -44,7 +44,6 @@ section.tab.on{display:block}
 .next a{font:500 15px "Inter Tight",sans-serif;color:var(--ink);cursor:pointer}.next a:hover{color:var(--amber)}
 .eyebrow{color:var(--mute);margin-bottom:16px}
 h2.h{font:600 42px/1.05 "Inter Tight",sans-serif;letter-spacing:-.025em}
-.kick{color:var(--dirt);margin-bottom:14px;letter-spacing:.12em}
 .lede{color:var(--mute);margin-top:10px;max-width:42ch;font-size:16px;line-height:1.45}
 .lede.big{max-width:36ch;font:400 20px/1.4 "Inter Tight",sans-serif;margin:16px 0 0;color:var(--ink)}
 .contact h2{font:600 clamp(48px,7vw,92px)/.96 "Inter Tight",sans-serif;letter-spacing:-.04em}
@@ -52,43 +51,24 @@ h2.h{font:600 42px/1.05 "Inter Tight",sans-serif;letter-spacing:-.025em}
 
 /* ---------- landing ---------- */
 .stage{position:relative;height:100vh;min-height:640px;overflow:hidden}
-#bg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hud{position:absolute;left:56px;right:40px;top:28px;display:flex;justify-content:space-between;align-items:center;z-index:2}
 .live{display:flex;align-items:center;gap:12px;padding:7px 14px 7px 10px;border:1px solid var(--rule);border-radius:999px;background:rgba(14,18,15,.55);backdrop-filter:blur(6px)}
-.live .rec{width:7px;height:7px;border-radius:50%;background:var(--dirt);animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.25}}
-.live canvas{width:120px;height:22px;display:block}
 .live b{font:500 13px "JetBrains Mono",monospace;min-width:74px}
-.live .tag{color:var(--soft);border-left:1px solid var(--rule);padding-left:12px}
-.hud .pos{color:var(--mute)}
 .hero{position:absolute;left:56px;top:15vh;z-index:2;max-width:760px}
 .hero h1{font:600 clamp(52px,6.8vw,92px)/.96 "Inter Tight",sans-serif;letter-spacing:-.035em}
 .hero h1 span{display:block;opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
 .hero h1 span:nth-child(2){animation-delay:.12s}
-.hero .sub{font:500 clamp(18px,1.6vw,22px) "Inter Tight",sans-serif;color:var(--dirt);margin-top:18px;opacity:0;animation:rise .7s .26s forwards}
 @keyframes rise{to{opacity:1;transform:none}}
-.idl{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;opacity:0;animation:rise .6s .4s forwards}
-.idl span{display:flex;align-items:center;gap:8px;padding:6px 11px;border:1px solid var(--rule);border-radius:7px;background:rgba(14,18,15,.5);color:#C9CCC1}
-.idl span i{width:6px;height:6px;border-radius:50%}
-.idl span:nth-child(1) i{background:var(--ink)}.idl span:nth-child(2) i{background:var(--dirt)}.idl span:nth-child(3) i{background:var(--amber)}
-.modes{display:flex;gap:12px;margin-top:34px;opacity:0;animation:rise .6s .55s forwards;position:relative;z-index:3}
 .mode{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:250px;height:112px;padding:16px 18px;border-radius:14px;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;overflow:hidden}
 .mode:hover{transform:translateY(-2px)}
 .mode .k{color:var(--mute)}
 .mode b{font:600 22px/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em}
 .mode small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
-.mode .arr{position:absolute;right:16px;top:14px;font-size:16px;transition:transform .25s}
-.mode:hover .arr{transform:translateX(3px)}
 .mode.work{border:1px solid rgba(241,238,230,.22);background:rgba(14,18,15,.6);backdrop-filter:blur(6px)}
 .mode.work:hover{background:rgba(241,238,230,.08)}
 .mode.race{background:var(--amber);color:#1A1405;box-shadow:0 0 0 1px rgba(242,179,61,.4),0 10px 40px -8px rgba(242,179,61,.55)}
 .mode.race .k,.mode.race small{color:rgba(26,20,5,.65)}
 .mode.race:hover{box-shadow:0 0 0 1px rgba(242,179,61,.6),0 14px 50px -6px rgba(242,179,61,.75)}
-.proof{position:absolute;left:56px;right:40px;bottom:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;z-index:2;opacity:0;animation:rise .6s .75s forwards}
-.proof div{padding:14px 16px;border:1px solid var(--rule);border-radius:12px;background:rgba(11,14,12,.72);backdrop-filter:blur(8px)}
-.proof .mono{color:var(--soft);font-size:10px}
-.proof b{display:block;font:600 26px/1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin-top:9px}
-.proof span{display:block;color:var(--mute);font-size:12.5px;margin-top:5px}
 /* ---------- CV ---------- */
 .cvg{display:grid;grid-template-columns:1fr 290px;gap:56px;padding-top:64px}
 .splits{list-style:none;margin-top:28px;position:relative}
@@ -100,9 +80,6 @@ h2.h{font:600 42px/1.05 "Inter Tight",sans-serif;letter-spacing:-.025em}
 .splits h3{font:600 23px/1.2 "Inter Tight",sans-serif;letter-spacing:-.015em;margin-top:6px}
 .splits .org{color:var(--mute)}
 .splits ul{margin-top:12px;list-style:none}.splits ul li{padding:5px 0 5px 16px;position:relative;color:#D5D7CF}.splits ul li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:1px;background:var(--mute)}
-.panel{border:1px solid var(--rule);border-radius:14px;background:var(--bg2);padding:20px;margin-bottom:12px}
-.panel .mono{color:var(--soft);display:block;margin-bottom:12px}
-.panel ul{list-style:none}.panel ul li{padding:6px 0;border-bottom:1px solid var(--rule);font-weight:500}.panel ul li:last-child{border:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font:500 12px "JetBrains Mono",monospace;padding:5px 9px;border-radius:6px;background:rgba(241,238,230,.06);border:1px solid var(--rule)}
 .btn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:13px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font:500 14px Inter,sans-serif;cursor:pointer}
 .btn:hover{background:#fff}
@@ -115,7 +92,6 @@ h2.h{font:600 42px/1.05 "Inter Tight",sans-serif;letter-spacing:-.025em}
 .card .top .c{color:var(--dirt)}
 .card h3{font:600 23px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin-top:24px}
 .card p{color:var(--mute);margin-top:8px;font-size:14px}
-.card canvas{width:100%;height:36px;margin-top:auto;display:block;opacity:.85}
 .card .met{border-top:1px solid var(--rule);padding-top:14px;margin-top:12px;display:flex;justify-content:space-between;align-items:end}
 .card .met b{font:600 38px/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
 .card .met span{color:var(--mute);font-size:12.5px;text-align:right}
@@ -137,10 +113,6 @@ body.fs .rail,body.fs .mbar,body.fs .mtabs,body.fs .race-head,body.fs .stats,bod
 body.fs main,body.fs[data-tab=race] main{margin:0;padding:0}
 body.fs .frame{height:100svh;min-height:0}
 body.fs .fsx{display:flex;align-items:center;gap:6px}
-
-.seg{display:flex;gap:2px;border:1px solid var(--rule);border-radius:9px;padding:3px;background:rgba(241,238,230,.04)}
-.seg button{padding:6px 12px;border-radius:6px;font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
-.seg button.on{background:var(--amber);color:#1A1405}
 .frame{position:relative;height:calc(100vh - 70px);min-height:560px}
 #game{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--dusk)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px 28px}
@@ -160,15 +132,6 @@ body.fs .fsx{display:flex;align-items:center;gap:6px}
 .rows a:hover{border-color:rgba(241,238,230,.3);transform:translateX(3px)}
 .rows a span:first-child{color:var(--soft)}
 .rows a b{font:500 20px "Inter Tight",sans-serif}
-.open-to{margin-top:26px;color:var(--mute)}
-/* gear shift */
-#gear{position:fixed;inset:0;z-index:50;pointer-events:none;background:radial-gradient(circle at var(--gx,10%) var(--gy,50%),#FFE7B8 0,#F2B33D 3%,rgba(242,179,61,.25) 9%,#0B1018 22%);clip-path:circle(0 at var(--gx,10%) var(--gy,50%));opacity:1;display:grid;place-items:center}
-#gear .g{font:500 13px "JetBrains Mono",monospace;letter-spacing:.2em;color:var(--amber);opacity:0;text-align:center}
-#gear .g b{display:block;font:600 34px "Inter Tight",sans-serif;letter-spacing:-.01em;color:var(--ink);margin-top:8px;text-transform:none}
-#gear.in{transition:clip-path .55s cubic-bezier(.7,0,.3,1);clip-path:circle(150% at var(--gx,10%) var(--gy,50%))}
-#gear.in .g{opacity:1;transition:opacity .2s .3s}
-#gear.out{transition:opacity .45s;opacity:0;clip-path:circle(150% at var(--gx,10%) var(--gy,50%))}
-#gear.back{background:#000;clip-path:none;opacity:0}#gear.back.in{opacity:1;transition:opacity .25s}#gear.back.out{opacity:0;transition:opacity .35s}
 #note{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font:500 13px Inter,sans-serif;padding:11px 16px;border-radius:999px;opacity:0;transition:all .3s;z-index:60;pointer-events:none}
 #note.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
@@ -186,16 +149,11 @@ body.fs .fsx{display:flex;align-items:center;gap:6px}
  .mtabs a[data-go=race] i{border-color:var(--amber)}.mtabs a[data-go=race].on i{background:var(--amber);box-shadow:0 0 10px var(--amber)}
  .wrap{padding:0 18px}
  .stage{height:calc(100svh - 118px);min-height:720px}
- .hud{left:18px;right:18px;top:16px}.hud .pos{display:none}
- .live canvas{width:90px}
  .hero{left:18px;right:18px;top:70px}
- .hero h1{font-size:46px}
- .idl{margin-top:18px;gap:6px}.idl span{font-size:10px;padding:5px 8px}
- .modes{flex-direction:column;margin-top:22px;gap:10px}.mode{width:100%;height:86px;padding:13px 16px}.mode b{font-size:19px}
- .proof{left:18px;right:18px;bottom:16px;grid-template-columns:repeat(3,1fr);gap:6px}.proof div{padding:10px}.proof b{font-size:18px}.proof span{font-size:10.5px}.proof .mono{font-size:9px}
+ .hero h1{font-size:46px}.mode{width:100%;height:86px;padding:13px 16px}.mode b{font-size:19px}
  .cvg{grid-template-columns:1fr;gap:24px;padding-top:32px}
  h2.h{font-size:32px}
- .cards{grid-template-columns:1fr}.card{min-height:0}.card canvas{margin-top:18px}
+ .cards{grid-template-columns:1fr}.card{min-height:0}
  .detail{grid-template-columns:1fr}
  .race-head{height:auto;flex-direction:column;align-items:flex-start;padding:10px 14px;gap:8px}
  .race-head{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}.race-head h2{font-size:19px}.race-head h2 small{display:block;margin:2px 0 0}.fsbtn{display:inline-flex}
@@ -222,26 +180,18 @@ body[data-tab=home] main{margin:0;padding:0}
   text-shadow:0 10px 48px rgba(0,0,0,.5);font-feature-settings:"kern"}
 #t-home h1 span{display:block}
 #t-home .line{margin-top:1.15rem;font:500 clamp(16px,1.55vw,22px)/1.35 "Inter Tight",sans-serif;color:#E8843C;letter-spacing:.01em;max-width:28ch}
-#enter{position:absolute;left:50%;bottom:6.5vh;transform:translateX(-50%);z-index:4;
-  font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#F4F0E8;
-  background:none;border:0;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;
-  transition:opacity .5s,transform .5s}
-#enter:hover{color:#E8843C}
-#enter i{display:block;width:1px;height:38px;background:linear-gradient(#E8843C,transparent);animation:drop 1.8s ease-in-out infinite}
 @keyframes drop{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(9px);opacity:.35}}
 #dest{position:absolute;left:0;right:0;bottom:6vh;z-index:4;display:flex;justify-content:center;gap:clamp(20px,4.5vw,56px);
   opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 body.entered #dest{opacity:1;pointer-events:auto;transform:none}
-body.entered #enter{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(8px)}
 #dest a{font:500 16px "Inter Tight",sans-serif;color:#F4F0E8;letter-spacing:.01em;opacity:.78;text-align:center}
 #dest a:hover{opacity:1;color:#E8843C}
 #dest a em{display:block;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#8A9084;margin-bottom:6px;font-style:normal}
-@media (prefers-reduced-motion:reduce){#enter i{animation:none}}
+@media (prefers-reduced-motion:reduce){}
 @media (max-width:760px){
   #t-home .type{left:7vw;right:6vw;bottom:22vh}
   #t-home h1{font-size:clamp(62px,21vw,118px);line-height:.8}
   #t-home .line{margin-top:.85rem;font-size:16px}
-  #enter{bottom:8.5vh}
   #dest{bottom:7.5vh;flex-wrap:wrap;gap:14px 26px;padding:0 18px}
   #dest a{font-size:15px}
 }
@@ -275,27 +225,16 @@ section.tab.leave{opacity:0;transform:translateY(-8px);transition:opacity .2s ea
 }
 @media (prefers-reduced-motion:reduce){section.tab.pre,section.tab.leave{transform:none}}
 
-/* V3: doors, modes, fixes */
-body:not([data-mode=jury]) .jury-only{display:none!important}
-body[data-mode=jury] .not-jury{display:none!important}
-.doors{position:absolute;right:5.5vw;bottom:16vh;z-index:6;display:grid;gap:12px;width:min(330px,28vw)}
-.doors .dq{color:#AEB4A8;font-size:10px;margin-bottom:2px}
-.door{display:grid;grid-template-columns:1fr auto;grid-template-areas:"k k" "b i" "e i";align-items:end;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid rgba(241,238,230,.24);background:rgba(12,18,28,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F4F0E8;box-shadow:0 18px 50px rgba(0,0,0,.35);transition:transform .2s,border-color .2s,background .2s}
-.door span{grid-area:k;color:#8A9084;font-size:10px}
-.door b{grid-area:b;font:650 26px/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;margin-top:6px}
-.door em{grid-area:e;font-style:normal;color:#C9CEC2;font-size:14px;margin-top:3px}
-.door i{grid-area:i;font:500 11px "JetBrains Mono",monospace;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#E8843C;white-space:nowrap;padding-left:10px}
-.door[data-door=jury] i{color:#F2B33D}
-.door:hover,.door:focus-visible{transform:translateY(-2px);border-color:#E8843C;background:rgba(12,18,28,.84);outline:none}
+/* entrance */
+.entry{position:absolute;right:5.5vw;bottom:16vh;z-index:6;display:grid;gap:12px;width:min(330px,28vw)}
+.go{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-radius:16px;border:1px solid #E8843C;background:#E8843C;color:#0C121C;font:650 24px/1.05 "Inter Tight",sans-serif;letter-spacing:-.01em;box-shadow:0 18px 50px rgba(0,0,0,.35);transition:transform .2s,background .2s,border-color .2s}
+.go i{font-style:normal}
+.go:hover,.go:focus-visible{transform:translateY(-2px);background:#F2B33D;border-color:#F2B33D;outline:none}
 #dest{opacity:1;pointer-events:auto;transform:none;bottom:4.5vh}
 #dest a{font-size:14px;opacity:.66}
 #t-home .type.hero .line{max-width:44ch}
 @media (max-width:1180px) and (min-width:761px){#t-home h1{font-size:11.5vw}}
-.mbar .mcv{font:500 12px Inter,sans-serif;padding:7px 12px;border:1px solid rgba(241,238,230,.25);border-radius:999px;color:var(--ink)}
-.wins{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px;max-width:560px}
-.wins div{border:1px solid var(--rule);border-radius:12px;background:var(--bg2);padding:12px 14px}
-.wins b{display:block;font:600 26px/1 "Inter Tight",sans-serif;letter-spacing:-.02em;color:var(--amber)}
-.wins span{display:block;margin-top:6px;color:var(--mute);font-size:12.5px;line-height:1.35}
+.mbar .mcv{white-space:nowrap;font:500 12px Inter,sans-serif;padding:7px 12px;border:1px solid rgba(241,238,230,.25);border-radius:999px;color:var(--ink)}
 .card .cue{margin-top:auto;padding-top:18px;color:var(--dirt);font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
 .card.open .cue{color:var(--amber)}
 .card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
@@ -305,73 +244,24 @@ body[data-mode=jury] .not-jury{display:none!important}
 .rows .static span:first-child{color:var(--soft)}.rows .static b{font:500 20px "Inter Tight",sans-serif}
 @media (max-width:760px){
  #t-home .type.hero{top:12vh;bottom:auto}
- .doors{left:16px;right:16px;width:auto;bottom:calc(4vh + 48px);gap:10px}
- .door{padding:13px 15px}.door b{font-size:22px}
+ .entry{left:16px;right:16px;width:auto;bottom:calc(4vh + 48px);gap:10px}
+ .go{padding:15px 17px;font-size:21px}
  #dest{bottom:2.6vh;gap:10px 22px}
  .rows .static{grid-template-columns:1fr auto}.rows .static span:first-child{grid-column:1 / -1}.rows .static b{font-size:17px}
- .wins b{font-size:22px}
  .frame{height:calc(100svh - 54px - 64px - var(--rh,92px));min-height:440px}
  .cards .detail{margin-top:0}
 }
 
 /* V4: Agents tab */
 .ag{padding-top:64px}
-.bp{margin-top:34px;border:1px solid var(--rule);border-radius:18px;background:var(--bg2);overflow:hidden}
-.bp-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule)}
-.bp-tabs button{text-align:left;padding:16px 18px;border-right:1px solid var(--rule);color:var(--mute);position:relative;transition:color .2s,background .2s}
-.bp-tabs button:last-child{border-right:0}
-.bp-tabs button span{color:var(--soft)}
-.bp-tabs button b{display:block;font:600 16px "Inter Tight",sans-serif;color:var(--ink);margin-top:6px}
-.bp-tabs button em{display:block;font-style:normal;font-size:12.5px;margin-top:2px}
-.bp-tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--amber);transform:scaleX(0);transition:transform .3s}
-.bp-tabs button.on{background:rgba(242,179,61,.06)}.bp-tabs button.on span{color:var(--amber)}.bp-tabs button.on::after{transform:none}
-.bp-tabs button:hover b{color:var(--amber)}
-.bp-body{padding:22px}
-.bp-sum{color:var(--ink);font-size:16px;max-width:70ch}
-.pipe{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:18px;counter-reset:s}
-.pipe li{position:relative;border:1px solid var(--rule);border-radius:12px;padding:14px 13px;background:#10150F;animation:pin .4s both;animation-delay:var(--d)}
-.pipe li:not(:last-child)::after{content:"→";position:absolute;right:-21px;width:20px;text-align:center;top:50%;transform:translateY(-50%);color:var(--dirt);font-size:14px;z-index:1}
-.pipe li span{color:var(--dirt);font-size:10px}
-.pipe li b{display:block;font:600 14.5px/1.25 "Inter Tight",sans-serif;margin-top:8px}
-.pipe li p{color:var(--mute);font-size:12.5px;line-height:1.4;margin-top:6px}
-.pipe li:nth-child(4){border-color:rgba(242,179,61,.35)}.pipe li:nth-child(4) span{color:var(--amber)}
 @keyframes pin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.bp-fail{margin-top:16px;padding:12px 14px;border-left:3px solid #D2603A;background:rgba(210,96,58,.07);border-radius:0 10px 10px 0}
-.bp-fail span{color:#E58A63;font-size:10px}.bp-fail p{color:var(--ink);font-size:14px;margin-top:4px}
-.ag-h{color:var(--soft);margin:44px 0 12px;font-weight:500}
-.sys{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.sc{border:1px solid var(--rule);border-radius:14px;background:var(--bg2);padding:18px 20px;display:flex;flex-direction:column}
-.sc .st{color:var(--dirt);font-size:10px}
-.sc h4{font:600 19px/1.2 "Inter Tight",sans-serif;margin-top:10px;letter-spacing:-.01em}
-.sc p{color:var(--mute);font-size:14px;margin-top:6px}
-.sc a{margin-top:12px;align-self:flex-start;color:var(--amber);border-bottom:1px solid currentColor;font-size:13.5px}
-.prin{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--rule)}
-.prin div{padding:18px 20px 18px 0;border-bottom:1px solid var(--rule)}
-.prin div:nth-child(odd){border-right:1px solid var(--rule)}.prin div:nth-child(even){padding-left:22px}
-.prin span{color:var(--amber);font-size:10px}.prin b{display:block;font:600 17px "Inter Tight",sans-serif;margin-top:6px}.prin p{color:var(--mute);font-size:14px;margin-top:4px}
-@media (prefers-reduced-motion:reduce){.pipe li{animation:none}}
-@media (max-width:1100px) and (min-width:761px){.pipe{grid-template-columns:repeat(3,1fr)}.pipe li::after{display:none}}
+@media (prefers-reduced-motion:reduce){}
+@media (max-width:1100px) and (min-width:761px){}
 @media (max-width:760px){
  .ag{padding-top:30px}
- .bp-tabs{grid-template-columns:1fr}
- .bp-tabs button{border-right:0;border-bottom:1px solid var(--rule);padding:12px 14px;display:grid;grid-template-columns:28px 1fr;column-gap:6px}
- .bp-tabs button span{grid-row:1 / 3;padding-top:3px}.bp-tabs button b{margin-top:0}
- .bp-tabs button::after{left:0;right:auto;top:0;bottom:0;width:2px;height:auto;transform:scaleY(0)}
- .bp-body{padding:16px}
- .pipe{grid-template-columns:1fr;gap:18px}
- .pipe li:not(:last-child)::after{content:"↓";left:0;right:0;width:auto;top:auto;bottom:-17px;height:16px;line-height:16px;transform:none}
- .sys,.prin{grid-template-columns:1fr}
- .prin div,.prin div:nth-child(even){padding:16px 0;border-right:0}
  .mtabs{grid-template-columns:repeat(6,1fr)}.mtabs a{font-size:10.5px;letter-spacing:-.01em}
 }
-
-.nxt{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.nc{border:1px dashed rgba(242,179,61,.45);border-radius:14px;background:linear-gradient(180deg,rgba(242,179,61,.05),transparent 60%),var(--bg2);padding:18px 20px}
-.nc .nb{display:flex;justify-content:space-between;align-items:center;gap:10px}.nc .nb>span:first-child{color:var(--soft);font-size:10px}
-.nc .badge{color:var(--amber);border:1px dashed rgba(242,179,61,.7);border-radius:4px;padding:2px 7px;font-size:9.5px;white-space:nowrap}
-.nc h4{font:600 19px/1.2 "Inter Tight",sans-serif;margin-top:12px;letter-spacing:-.01em}
-.nc p{color:var(--mute);font-size:14px;margin-top:6px}
-@media (max-width:760px){.nxt{grid-template-columns:1fr}}
+@media (max-width:760px){}
 
 /* V5: race-day agent showcase */
 .ra{margin-top:34px;border:1px solid rgba(242,179,61,.38);border-radius:18px;background:linear-gradient(180deg,rgba(242,179,61,.05),transparent 240px),var(--bg2);padding:22px}
@@ -450,7 +340,6 @@ body[data-mode=jury] .not-jury{display:none!important}
 .ra-states li.flash{animation:raflash 1.4s 2}@keyframes raflash{50%{background:rgba(242,179,61,.28)}}
 .ra-anti{border-left:3px solid var(--amber);padding-left:10px}
 .ra-evals{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:3px 18px}.ra-evals li{font-size:12.5px;color:var(--mute);padding-left:16px;position:relative}.ra-evals li::before{content:"✓";position:absolute;left:0;color:var(--ok)}
-.nxt.one{grid-template-columns:1fr;margin-top:12px}
 @media (max-width:1100px) and (min-width:761px){.ra-form{grid-template-columns:repeat(4,1fr)}.ra-file{grid-column:span 3}.ra-form .ra-btn{grid-column:span 1}.ra-trace{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){
  .ra{padding:16px;margin-top:24px}.ra-title{font-size:22px}
@@ -496,7 +385,6 @@ h2.h .dim{color:var(--mute)}
 .snd:hover,.snd.on{color:var(--ink);border-color:rgba(241,238,230,.3)}
 .snd .x{display:inline}.snd .w{display:none}.snd.on .x{display:none}.snd.on .w{display:inline}
 .mbar .msnd{margin:0 8px 0 auto;padding:6px 8px}
-.splits .early-h{list-style:none;margin-top:6px}.splits .early-h .mono{color:var(--soft)}
 .splits li.early details summary{list-style:none;display:grid;grid-template-columns:120px 1fr auto auto;align-items:baseline;gap:12px;cursor:pointer;padding:9px 0;border-bottom:1px solid var(--rule)}
 .splits li.early summary::-webkit-details-marker{display:none}
 .splits li.early summary b{font:600 15.5px "Inter Tight",sans-serif;color:var(--ink)}
@@ -567,7 +455,7 @@ body.ft .ftbar{display:flex}
 .ftbar .ftx{border-color:transparent;color:var(--mute)}
 .ftbar #ftpos{color:var(--mute);padding:0 6px;white-space:nowrap}
 @media (max-width:760px){
- .doors{bottom:calc(2.6vh + 74px)}
+ .entry{bottom:calc(2.6vh + 74px)}
  .ftgo{padding:9px 15px}.ftgo b{font-size:15px}
  body.ft .ftbar{left:10px;right:10px;bottom:74px;flex-wrap:wrap;justify-content:center;border-radius:20px;gap:8px}
  body.ft .ftbar #ftpos{order:-1;width:100%;text-align:center}
@@ -588,15 +476,15 @@ body.ft .ftbar{display:flex}
   <a data-go="contact"><i></i><span class="n mono">06</span><span class="t" data-l="contact"></span></a>
  </nav>
  <button type="button" class="snd" data-snd aria-pressed="false" aria-label="Sound off"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M17 9c1.2 1.6 1.2 4.4 0 6"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sound off</span></button>
- <div class="foot jury-only"><p class="mono" data-c="railFoot"></p><a href="./Emeric-Bucaille-CV.pdf" target="_blank" rel="noopener"><span data-c="cvBtn"></span> ↓</a></div>
+ <div class="foot"><p class="mono" data-c="railFoot"></p><a href="./Emeric-Bucaille-CV.pdf" target="_blank" rel="noopener"><span data-c="cvBtn"></span> ↓</a></div>
 </aside>
-<div class="mbar"><b data-go="home">Emeric Bucaille</b><button type="button" class="snd msnd" data-snd aria-pressed="false" aria-label="Sound off"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M17 9c1.2 1.6 1.2 4.4 0 6"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button><span class="mono not-jury" data-c="railTag"></span><a class="mcv jury-only" href="./Emeric-Bucaille-CV.pdf" target="_blank" rel="noopener">CV (PDF) ↓</a></div>
+<div class="mbar"><b data-go="home">Emeric Bucaille</b><button type="button" class="snd msnd" data-snd aria-pressed="false" aria-label="Sound off"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M17 9c1.2 1.6 1.2 4.4 0 6"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button><a class="mcv" href="./Emeric-Bucaille-CV.pdf" target="_blank" rel="noopener">CV (PDF) ↓</a></div>
 <nav class="mtabs"><a data-go="home"><i></i><span data-ls="home"></span></a><a data-go="cv"><i></i><span data-ls="cv"></span></a><a data-go="work"><i></i><span data-ls="work"></span></a><a data-go="agents"><i></i><span data-ls="agents"></span></a><a data-go="race"><i></i><span data-ls="race"></span></a><a data-go="contact"><i></i><span data-ls="contact"></span></a></nav>
 <main>
 <!-- START / LANDING -->
 <section class="tab" id="t-home">
  <div class="stage">
-  <iframe id="land3d" title="Dusk trail, sample data" src="./game/footprints/index.html?landing=1"></iframe>
+  <iframe id="land3d" title="Dusk trail, sample data" data-src="./game/footprints/index.html?landing=1"></iframe>
   <div class="veil"></div>
   <div class="type hero">
    <h1><span>Emeric</span><span>Bucaille</span></h1>
@@ -606,10 +494,8 @@ body.ft .ftbar{display:flex}
    <h1><span>Emeric</span><span>Bucaille</span></h1>
    <p class="line">Data analyst in London. Endurance athlete.</p>
   </div>
-  <div class="doors" id="doors" role="group" aria-label="Choose your way in">
-   <p class="mono dq">Pick your door · every tab stays open</p>
-   <button type="button" class="door" data-door="participant"><span class="mono">Door 01</span><b>Participant</b><em>Friends, family &amp; foes</em><i>Run the race →</i></button>
-   <button type="button" class="door" data-door="jury"><span class="mono">Door 02</span><b>Jury</b><em>Recruiters &amp; hiring</em><i>See the work →</i></button>
+  <div class="entry" id="entry">
+   <button type="button" class="go" id="startgo">Start the race <i aria-hidden="true">→</i></button>
    <button type="button" class="ftgo" id="ftgo" aria-label="Fast travel: skip the game and jump stop to stop"><span class="mono">Short on time?</span><b>Fast travel ⏩</b></button>
   </div>
   <nav class="dest" id="dest" aria-label="On the trail">
@@ -631,26 +517,26 @@ body.ft .ftbar{display:flex}
   <div>
    <ol class="splits" id="stops">
     <li class="stop now" data-stop><span class="when mono">Jul 2023 – now</span><h3>Senior Data Analyst <span class="org">· 173tech</span></h3>
-     <div class="kp"><div class="num"><b>9.4/10</b><span>average NPS across 11+ client projects</span></div><span class="skill"><i class="mono">Key skill</i>dbt</span></div>
-     <details class="mo"><summary><span>More</span><i aria-hidden="true">+</i></summary><ul><li>Leads client-facing data engineering and analytics engagements.</li><li>Oversaw client projects end to end, from requirements to delivery.</li><li>Built data pipelines on Redshift and BigQuery feeding dashboards in Looker, Metabase and Mixpanel.</li><li>Developed dbt data models and enhanced the data stack: pipeline run times cut 4×, costs cut 85×.</li></ul></details></li>
+     <div class="kp"><div class="num"><b>9.4/10</b><span>average client NPS, 11+ projects</span></div><span class="skill"><i class="mono">Skill</i>dbt</span></div>
+     <details class="mo"><summary><span>More</span><i aria-hidden="true">+</i></summary><ul><li>Lead client data engineering and analytics projects, from requirements to delivery.</li><li>Built pipelines on Redshift and BigQuery for dashboards in Looker, Metabase and Mixpanel.</li><li>Built dbt models and improved the data stack: run times cut 4×, costs cut 85×.</li></ul></details></li>
     <li class="stop" data-stop><span class="when mono">Nov – Jul 2023</span><h3>Data Analyst <span class="org">· Veolia</span></h3>
-     <div class="kp"><div class="num"><b class="t">KPI dashboards</b><span>automated, tracking business performance</span></div><span class="skill"><i class="mono">Key skill</i>Power BI</span></div>
-     <details class="mo"><summary><span>More</span><i aria-hidden="true">+</i></summary><ul><li>Automated dashboards to monitor business performance against measurable KPIs, using SQL, DAX and Power BI.</li><li>Built reports tailored to specific end users, with analytics to spot trends and highlight patterns.</li></ul></details></li>
+     <div class="kp"><div class="num"><b class="t">KPI dashboards</b><span>automated, tracking performance</span></div><span class="skill"><i class="mono">Skill</i>Power BI</span></div>
+     <details class="mo"><summary><span>More</span><i aria-hidden="true">+</i></summary><ul><li>Automated dashboards that track performance against KPIs, using SQL, DAX and Power BI.</li><li>Built reports for specific users, with analytics to spot trends.</li></ul></details></li>
     <li class="stop" data-stop><span class="when mono">May – Aug 2022</span><h3>Data Scientist <span class="org">· Cambridge (Master’s thesis)</span></h3>
-     <div class="kp"><div class="num"><b>2</b><span>models fine-tuned: BERT and LSTM</span></div><span class="skill"><i class="mono">Key skill</i>NLP</span></div>
-     <details class="mo"><summary><span>More</span><i aria-hidden="true">+</i></summary><ul><li>Fine-tuned BERT and LSTM models with PhD researchers.</li><li>Built an NLP-based ML model to predict the Y02 class of green patent technologies.</li></ul></details></li>
+     <div class="kp"><div class="num"><b>2</b><span>models fine-tuned: BERT and LSTM</span></div><span class="skill"><i class="mono">Skill</i>NLP</span></div>
+     <details class="mo"><summary><span>More</span><i aria-hidden="true">+</i></summary><ul><li>Fine-tuned BERT and LSTM models with PhD researchers.</li><li>Built an NLP model to predict the Y02 class of green patent technologies.</li></ul></details></li>
     <li class="stop" data-stop><span class="when mono">Jan – Jul 2020</span><h3>M&amp;A Analyst <span class="org">· JCDecaux</span></h3>
-     <div class="kp"><div class="num"><b>19</b><span>countries in one post-acquisition KPI analysis</span></div><span class="skill"><i class="mono">Key skill</i>DCF valuation</span></div>
-     <details class="mo"><summary><span>More</span><i aria-hidden="true">+</i></summary><ul><li>Ran valuation analysis using DCF, multiples and comparable transactions.</li><li>Created a post-acquisition analysis across 19 countries for KPI tracking.</li></ul></details></li>
+     <div class="kp"><div class="num"><b>19</b><span>countries in one post-acquisition KPI analysis</span></div><span class="skill"><i class="mono">Skill</i>DCF valuation</span></div>
+     <details class="mo"><summary><span>More</span><i aria-hidden="true">+</i></summary><ul><li>Valuation analysis using DCF, multiples and comparable transactions.</li><li>Post-acquisition KPI analysis across 19 countries.</li></ul></details></li>
     <li class="stop" data-stop><span class="when mono">Jul – Dec 2019</span><h3>Account Manager <span class="org">· Waze, Google</span></h3>
-     <div class="kp"><div class="num"><b>70%</b><span>client portfolio growth</span></div><span class="skill"><i class="mono">Key skill</i>Market research</span></div>
-     <details class="mo"><summary><span>More</span><i aria-hidden="true">+</i></summary><ul><li>Built a strategic proposal from mid-to-long-term data points to increase traffic at point of sale.</li><li>Ran in-depth market research to grow the client portfolio.</li></ul></details></li>
+     <div class="kp"><div class="num"><b>70%</b><span>client portfolio growth</span></div><span class="skill"><i class="mono">Skill</i>Market research</span></div>
+     <details class="mo"><summary><span>More</span><i aria-hidden="true">+</i></summary><ul><li>Built a proposal from mid- and long-term data to increase traffic at point of sale.</li><li>Ran market research to grow the client portfolio.</li></ul></details></li>
    </ol>
-   <div class="ft-end" id="ftend"><p class="mono">End of the trail</p><h3>That’s the whole route.</h3><a class="btn dl" href="./Emeric-Bucaille-CV.pdf" download="Emeric-Bucaille-CV.pdf"><span>Download CV</span> <span>↓</span></a><a class="ft-link" data-go="contact">Get in touch →</a></div>
+   <div class="ft-end" id="ftend"><p class="mono">The end</p><h3>That’s everything.</h3><a class="btn dl" href="./Emeric-Bucaille-CV.pdf" download="Emeric-Bucaille-CV.pdf"><span>Download CV</span> <span>↓</span></a><a class="ft-link" data-go="contact">Get in touch →</a></div>
   </div>
   <div class="cv-side">
    <a class="btn dl" href="./Emeric-Bucaille-CV.pdf" download="Emeric-Bucaille-CV.pdf"><span>Download CV</span> <span>↓</span></a>
-   <details class="mo side"><summary><span>Education, kit &amp; languages</span><i aria-hidden="true">+</i></summary>
+   <details class="mo side"><summary><span>Education, tools &amp; languages</span><i aria-hidden="true">+</i></summary>
     <ul><li><b>UCL</b> · Master in Business Analytics, 2021–22</li><li><b>Bath</b> · BSc Management, first class honours, 2017–21</li><li>Google Cloud Engineer certificate</li><li>French (native) · English (native) · Spanish (proficient)</li></ul>
     <div class="chips"><span>BigQuery</span><span>Snowflake</span><span>dbt</span><span>Dataform</span><span>ThoughtSpot</span><span>Count</span><span>Redshift</span><span>Looker</span><span>Metabase</span><span>Mixpanel</span><span>Power BI</span><span>SQL</span><span>Python</span></div>
    </details>
@@ -664,17 +550,17 @@ body.ft .ftbar{display:flex}
  <h2 class="h" data-c="work.title"></h2>
  <p class="lede" data-c="work.lede"></p>
  <div class="cards">
-  <div class="card" data-case="0"><div class="top mono"><span>01</span><span class="c" data-c="work.c1k"></span></div><h3 data-c="work.c1t"></h3><span class="cue">Open →</span><div class="met"><b>£267k+</b><span>Annual savings<br>identified</span></div></div>
-  <div class="card" data-case="1"><div class="top mono"><span>02</span><span class="c" data-c="work.c2k"></span></div><h3 data-c="work.c2t"></h3><span class="cue">Open →</span><div class="met"><b>4×</b><span>Faster pipeline runs<br>and 85× lower cost</span></div></div>
-  <div class="card" data-case="2"><div class="top mono"><span>03</span><span class="c" data-c="work.c3k"></span></div><h3 data-c="work.c3t"></h3><span class="cue">Open →</span><div class="met"><b>8 wks</b><span>Full model suite<br>across 7 data domains</span></div></div>
+  <div class="card" data-case="0"><div class="top mono"><span>01</span><span class="c" data-c="work.c1k"></span></div><h3 data-c="work.c1t"></h3><span class="cue">Open →</span><div class="met"><b>£267k+</b><span>Yearly savings<br>found</span></div></div>
+  <div class="card" data-case="1"><div class="top mono"><span>02</span><span class="c" data-c="work.c2k"></span></div><h3 data-c="work.c2t"></h3><span class="cue">Open →</span><div class="met"><b>4×</b><span>Faster runs,<br>85× lower cost</span></div></div>
+  <div class="card" data-case="2"><div class="top mono"><span>03</span><span class="c" data-c="work.c3k"></span></div><h3 data-c="work.c3t"></h3><span class="cue">Open →</span><div class="met"><b>8 wks</b><span>Data models<br>for 7 areas</span></div></div>
  </div>
  <div class="detail" id="detail"><div><span class="mono">Context</span><p id="dc"></p></div><div><span class="mono">Approach</span><p id="da"></p></div><div><span class="mono">Outcome</span><p id="do"></p></div></div>
 
  <details class="more"><summary class="more-t">5 more case studies <i>→</i></summary><ul>
-  <li><a href="https://173tech.com/washclub/" target="_blank" rel="noopener">WashClub →</a><span>Cost per conversion down 72% ($122 to $34); customer lifetime value up 41.4% in two months.</span></li>
-  <li><a href="https://173tech.com/rebrandly/" target="_blank" rel="noopener">Rebrandly →</a><span>Five data sources unified; manual data requests down 80%; conversion numbers found inflated by up to 75%.</span></li>
+  <li><a href="https://173tech.com/washclub/" target="_blank" rel="noopener">WashClub →</a><span>Cost per conversion down 72% ($122 to $34). Customer lifetime value up 41.4% in two months.</span></li>
+  <li><a href="https://173tech.com/rebrandly/" target="_blank" rel="noopener">Rebrandly →</a><span>Five data sources combined. Manual data requests down 80%. Conversion numbers were inflated by up to 75%.</span></li>
   <li><a href="https://173tech.com/routine/" target="_blank" rel="noopener">Routine →</a><span>15 product features tracked, 50+ business metrics modelled, 4 core dashboards.</span></li>
-  <li><a href="https://173tech.com/simplifyvms/" target="_blank" rel="noopener">SimplifyVMS →</a><span>$330,000+ in annual tech stack savings identified; client onboarding down 75%.</span></li>
+  <li><a href="https://173tech.com/simplifyvms/" target="_blank" rel="noopener">SimplifyVMS →</a><span>Found $330,000+ in yearly tech savings. Client onboarding down 75%.</span></li>
   <li><a href="https://173tech.com/digital-ventures-revenue-intelligence/" target="_blank" rel="noopener">Digital Ventures: revenue intelligence →</a><span>84 KPIs, under 0.01% revenue reconciliation gap, automated executive dashboard.</span></li>
  </ul></details>
  <div class="next"><span class="mono">03 / 06</span><a data-go="agents">Next · <span data-l="agents"></span> →</a></div>
@@ -685,72 +571,73 @@ body.ft .ftbar{display:flex}
  <h2 class="h">Agents I run and build. <span class="dim">Try one.</span></h2>
 
  <div class="ra" id="ra">
-  <div class="ra-top"><span class="mono">01 · Race-day &amp; conditions agent</span><span class="mono ra-live"><i></i>Live · interactive</span></div>
+  <div class="ra-top"><span class="mono">Agent 01</span><span class="mono ra-live"><i></i>Live</span></div>
   <h3 class="ra-title">Race-day &amp; conditions agent</h3>
-  <p class="ra-lead">Give it a GPX file or a distance, a venue and a date: it returns a pacing, fuelling and gear plan from live forecasts, and refuses to invent conditions it can’t verify.</p>
+  <p class="ra-lead">Give it a race. It plans pacing, fuelling and gear from live forecasts, and says when it can’t verify conditions.</p>
   <div class="ra-doors" role="tablist" aria-label="Race-day agent views">
-   <button role="tab" class="on" aria-selected="true" data-rv="live"><span class="mono">Door 1</span><b>Try it live</b><em>Using the agent is the best way to test it</em></button>
-   <button role="tab" aria-selected="false" data-rv="tech"><span class="mono">Door 2</span><b>Under the hood</b><em>Go deep on the tech, guardrails &amp; evals</em></button>
+   <button role="tab" class="on" aria-selected="true" data-rv="live"><b>Try it live</b></button>
+   <button role="tab" aria-selected="false" data-rv="tech"><b>How it works</b></button>
   </div>
 
   <div class="ra-view" id="raLive">
-   <p class="mono ra-k">Pick a preset · runs in your browser · live forecasts · no API key</p>
+   <p class="mono ra-k">Examples run in your browser. Live forecasts, no API key.</p>
    <div class="ra-presets">
-    <button data-preset="0"><b>Playa Blanca 5K swim</b><span class="mono">Tomorrow · open water · Lanzarote</span></button>
-    <button data-preset="1"><b>Surrey Hills 25K trail</b><span class="mono">Tomorrow · real GPX parsed in-browser</span></button>
-    <button data-preset="2"><b>45-day guardrail test</b><span class="mono">Out of horizon · 0 API calls</span></button>
+    <button data-preset="0"><b>Playa Blanca 5K swim</b><span class="mono">Tomorrow · Lanzarote</span></button>
+    <button data-preset="1"><b>Surrey Hills 25K trail</b><span class="mono">Tomorrow · real GPX file</span></button>
+    <button data-preset="2"><b>45-day safety test</b><span class="mono">Too far ahead · 0 API calls</span></button>
    </div>
+   <details class="mo ra-own"><summary><span>Enter your own race</span><i aria-hidden="true">+</i></summary>
    <form class="ra-form" id="raForm" autocomplete="off">
-    <label><span class="mono">Discipline</span><select name="disc"><option value="open_water_swim">Open-water swim</option><option value="trail_run">Trail run</option><option value="road_run">Road run</option></select></label>
+    <label><span class="mono">Sport</span><select name="disc"><option value="open_water_swim">Open-water swim</option><option value="trail_run">Trail run</option><option value="road_run">Road run</option></select></label>
     <label><span class="mono">Date</span><input name="date" type="date" required></label>
     <label><span class="mono">Start</span><input name="start" type="time" value="09:00"></label>
     <label><span class="mono">Lat</span><input name="lat" inputmode="decimal" placeholder="from GPX"></label>
     <label><span class="mono">Lon</span><input name="lon" inputmode="decimal" placeholder="from GPX"></label>
     <label><span class="mono">Distance km</span><input name="km" inputmode="decimal" placeholder="from GPX"></label>
     <label><span class="mono" id="raPaceL">CSS /100m</span><input name="pace" placeholder="m:ss"></label>
-    <label class="ra-file"><span class="mono">GPX · <em id="raGpxName">none</em></span><input name="gpx" type="file" accept=".gpx,application/gpx+xml"><i>Drop / upload .gpx</i></label>
+    <label class="ra-file"><span class="mono">GPX · <em id="raGpxName">none</em></span><input name="gpx" type="file" accept=".gpx,application/gpx+xml"><i>Upload .gpx</i></label>
     <button class="ra-btn" id="raRun" type="submit">Run agent →</button>
-   </form>
-   <div class="ra-out" id="raOut" aria-live="polite"><p class="ra-wait mono">Pick a preset or fill in your own race. The trace, the guardrail status and the plan appear here.</p></div>
+   </form></details>
+   <div class="ra-out" id="raOut" aria-live="polite"><p class="ra-wait mono">Results appear here.</p></div>
   </div>
 
   <div class="ra-view" id="raTech" hidden>
    <p class="ra-last" id="raLastRun" hidden></p>
    <div class="ra-tg">
     <div class="ra-tb"><span class="mono">Architecture &amp; method</span>
-     <ol class="ra-arch"><li><b>CLI · MCP host</b><span>race-agent · race-agent-mcp (stdio)</span></li><li><b>Agent loop</b><span>Anthropic / OpenAI tool-calling, or a deterministic mode with no key</span></li><li><b>3 deterministic tools</b><span>parse_gpx · fetch_conditions · build_race_plan</span></li><li class="g"><b>Guardrail gate</b><span>status · staleness · date and location match</span></li><li><b>Plan + checked narrative</b><span>pacing · fuelling · gear · flags</span></li></ol>
-     <p>Code does everything that has one right answer: GPX parsing, elevation smoothing, grade-adjusted pacing (Riegel + Minetti energy cost), heat slowdown, carb, fluid and sodium maths, and the wetsuit and thermal thresholds. The LLM orchestrates the tools and explains the result. The same three-tool core runs both the Python CLI agent loop and a stdio MCP server, so Claude Desktop, Cursor or any MCP host can call it directly. This page runs a JavaScript port of the same engine.</p>
+     <ol class="ra-arch"><li><b>CLI · MCP host</b><span>race-agent · race-agent-mcp (stdio)</span></li><li><b>Agent loop</b><span>Anthropic or OpenAI tool calls, or a fixed mode with no key</span></li><li><b>3 code tools</b><span>parse_gpx · fetch_conditions · build_race_plan</span></li><li class="g"><b>Safety check</b><span>status · data age · date and place match</span></li><li><b>Plan + checked summary</b><span>pacing · fuelling · gear · warnings</span></li></ol>
+     <p>Plain code does everything that has one right answer: GPX parsing, elevation smoothing, pacing adjusted for slope (Riegel + Minetti), heat slowdown, carb, fluid and sodium maths, and wetsuit and cold limits. The AI model only calls the tools and explains the result. The same three tools run in the Python CLI and in an MCP server, so Claude Desktop, Cursor or any MCP app can use them. This page runs a JavaScript port of the same engine.</p>
     </div>
-    <div class="ra-tb"><span class="mono">Guardrail gate · 4 states</span>
+    <div class="ra-tb"><span class="mono">Safety check · 4 states</span>
      <ul class="ra-states">
-      <li data-state="OK"><b class="mono">OK</b><span>All required fields are live for the race window, so the plan is verified.</span></li>
-      <li data-state="PARTIAL_DATA"><b class="mono">PARTIAL_DATA</b><span>An API failed or returned nulls. Missing fields are named and stay empty.</span></li>
+      <li data-state="OK"><b class="mono">OK</b><span>All needed data is live for race time, so the plan is verified.</span></li>
+      <li data-state="PARTIAL_DATA"><b class="mono">PARTIAL_DATA</b><span>A data source failed or returned blanks. Missing fields are named and left empty.</span></li>
       <li data-state="STALE_DATA"><b class="mono">STALE_DATA</b><span>Conditions older than 6 h are discarded, not reused.</span></li>
-      <li data-state="OUT_OF_HORIZON"><b class="mono">OUT_OF_HORIZON</b><span>Past dates, weather beyond 14 days or marine beyond 7 days. Zero HTTP calls, baseline plan only.</span></li>
+      <li data-state="OUT_OF_HORIZON"><b class="mono">OUT_OF_HORIZON</b><span>Past date, weather over 14 days away, or sea over 7 days away. No HTTP calls; basic plan only.</span></li>
      </ul>
-     <p class="ra-anti"><b>Anti-hallucination check:</b> every °C, m, km/h and % figure in the LLM’s prose must exist in the tool outputs, and a non-OK status must be stated. Otherwise the narrative is thrown out and replaced by a deterministic briefing.</p>
+     <p class="ra-anti"><b>Made-up numbers check:</b> every °C, m, km/h and % figure in the AI’s text must appear in the tool results, and any non-OK status must be stated. If not, the text is discarded and replaced by a fixed briefing.</p>
     </div>
    </div>
-   <div class="ra-tb"><span class="mono">Verified evals · 40/40 pytest · 14/14 guardrail &amp; live evals</span>
+   <div class="ra-tb"><span class="mono">Tests · 40/40 pytest · 14/14 safety and live checks</span>
     <ul class="ra-evals"><li>45 days out → OUT_OF_HORIZON, 0 HTTP calls, 0 values</li><li>Marine beyond 7 days → weather kept, sea withheld</li><li>Past date refused</li><li>Marine API 503 → PARTIAL_DATA, fields named</li><li>Null sea temperature → PARTIAL_DATA [water_temp_c]</li><li>9 h-old conditions discarded</li><li>13 °C water → wetsuit, neoprene cap, warm feeds</li><li>17.5 °C → wetsuit optional, ambient feeds</li><li>23 °C → no wetsuit, cool feeds</li><li>Hot &amp; hilly trail → heat, sodium and grade pacing</li><li>Invented LLM numbers caught</li><li>MCP stdio round-trip</li><li>Live: Lanzarote swim</li><li>Live: Surrey Hills trail</li></ul>
    </div>
    <div class="ra-hand"><button class="ra-btn" data-rv="live">Try it live →</button><a class="ra-btn ghost" href="https://github.com/2Buc/race-day-agent" target="_blank" rel="noopener">Open <code>2Buc/race-day-agent</code> on GitHub ↗</a></div>
   </div>
  </div>
 
- <p class="ag-next"><span class="mono">Next</span><b>Travel &amp; race-logistics agent</b><em>flights, pools and trails, weather windows · human sign-off before anything is booked</em></p>
+ <p class="ag-next"><span class="mono">Next</span><b>Travel &amp; race-logistics agent</b><em>Flights, pools, trails, weather. Nothing booked without my sign-off.</em></p>
 
  <div class="ag-row">
   <div><span class="mono ag-k">Running today</span>
    <div class="chips2" id="agChips">
     <button type="button" class="chip" data-chip="0" aria-expanded="false">Daily AI briefing · weekdays 08:00 <i>+</i></button>
     <button type="button" class="chip" data-chip="1" aria-expanded="false">Endurance coach · twice daily <i>+</i></button>
-    <a class="chip" href="https://173tech.com/blink/" target="_blank" rel="noopener">Blink semantic layer →</a>
+    <a class="chip" href="https://173tech.com/blink/" target="_blank" rel="noopener">Blink: AI-ready data models →</a>
    </div>
    <p class="chipd" id="agChipD" hidden></p>
   </div>
   <div><span class="mono ag-k">How I build</span>
-   <div class="chips2 prin2"><span>Clean data first</span><span>Code does the maths</span><span>Human approves</span><span>Routines, not demos</span></div>
+   <div class="chips2 prin2"><span>Clean data first</span><span>Code does the maths</span><span>Human approves</span><span>Daily use, not demos</span></div>
   </div>
  </div>
  <div class="next"><span class="mono">04 / 06</span><a data-go="race">Next · <span data-l="race"></span> →</a></div>
@@ -763,7 +650,7 @@ body.ft .ftbar{display:flex}
  <div class="stats">
   <div><span class="mono" data-c="race.s1"></span><b>8h35</b><span>Étape du Tour 2026 · 169 km · 6,339 m</span></div>
   <div><span class="mono" data-c="race.s2"></span><b>≈21 h</b><span>Gran Canaria ultra · Feb 2025</span></div>
-  <div><span class="mono" data-c="race.s3"></span><b>≈2,800 km</b><span>logged since 2020</span></div>
+  <div><span class="mono" data-c="race.s3"></span><b>≈2,800 km</b><span>run since 2020</span></div>
   <div><span class="mono" data-c="race.s4"></span><b>59</b><span>VO2 Max</span></div>
  </div>
  <div class="offtrail"><span class="mono" data-c="race.offK"></span><p data-c="race.off"></p><a data-go="contact"><span data-l="contact"></span> →</a></div>
@@ -773,19 +660,18 @@ body.ft .ftbar{display:flex}
  <p class="mono eyebrow"><span>06</span> · <span data-l="contact"></span></p>
  <h2 data-c="contact.title"></h2>
  <p class="lede big" data-c="contact.lede"></p>
- <p class="lede jury-only roles" data-c="contact.roles"></p>
+ <p class="lede roles" data-c="contact.roles"></p>
  <div class="rows">
   <a href="mailto:emeric.bucaille@gmail.com"><span class="mono">Email</span><b>emeric.bucaille@gmail.com</b><span>↗</span></a>
   <a href="https://www.linkedin.com/in/emeric-bucaille-b36809153/" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><b>linkedin.com/in/emeric-bucaille</b><span>↗</span></a>
   <a href="https://github.com/2Buc" target="_blank" rel="noopener"><span class="mono">GitHub</span><b>github.com/2Buc</b><span>↗</span></a>
-  <a href="./Emeric-Bucaille-CV.pdf" download="Emeric-Bucaille-CV.pdf" class="cvrow"><span class="mono">CV</span><b>Download CV</b><span>↓</span></a>
+  <a href="./Emeric-Bucaille-CV.pdf" download="Emeric-Bucaille-CV.pdf" class="cvrow"><span class="mono">PDF</span><b>Download CV</b><span>↓</span></a>
   <div class="static"><span class="mono">Based in</span><b>London, UK · GMT/BST</b><span></span></div>
  </div>
  <div class="next"><span class="mono">06 / 06</span><a data-go="home"><span data-c="contact.back"></span> ↺</a></div>
 </div></section>
 </main>
 <div class="ftbar" id="ftbar" role="group" aria-label="Fast travel controls"><button type="button" id="ftprev">← Previous</button><span class="mono" id="ftpos" aria-live="polite">Stop 1 / 5</span><button type="button" id="ftnext">Next →</button><button type="button" class="ftx" id="ftexit">Back to normal play</button></div>
-<div id="gear"><div class="g"><span data-c="gearK"></span><b data-c="gearT"></b></div></div>
 <div id="note"></div>
 <script>
 /* shared: hash router, game embed, notes, landing profile */
@@ -825,10 +711,6 @@ document.addEventListener('click',e=>{
 let noteT=null;
 function note(msg){const n=$('#note');n.textContent=msg;n.classList.add('on');clearTimeout(noteT);noteT=setTimeout(()=>n.classList.remove('on'),2600)}
 window.addEventListener('hashchange',route);
-/* elevation profile from the game course (sample data) */
-const PROF=[[0,323],[0.1,328],[0.2,333],[0.3,340],[0.4,347],[0.5,353],[0.6,360],[0.7,367],[0.8,373],[0.9,379],[1,385],[1.1,390],[1.2,395],[1.3,400],[1.4,407],[1.5,416],[1.6,427],[1.7,441],[1.8,457],[1.9,473],[2,489],[2.1,503],[2.2,514],[2.3,522],[2.4,528],[2.5,532],[2.6,534],[2.7,533],[2.8,528],[2.9,520],[3,510],[3.1,500],[3.2,493],[3.3,491],[3.4,494],[3.5,503],[3.6,514],[3.7,526],[3.8,537],[3.9,550],[4,565],[4.1,583],[4.2,603],[4.3,625],[4.4,647],[4.5,667],[4.6,686],[4.7,702],[4.8,717],[4.9,730],[5,743],[5.1,752],[5.2,755],[5.3,750],[5.4,738],[5.5,721],[5.6,705],[5.7,689],[5.8,673],[5.9,656],[6,639],[6.1,621],[6.2,602],[6.3,583],[6.4,564],[6.5,545],[6.6,526],[6.7,507],[6.8,488],[6.9,470],[7,455],[7.1,441],[7.2,430],[7.3,420],[7.4,410],[7.5,401],[7.6,395]];
-function profilePath(w,h,pad){const mn=300,mx=770;return PROF.map(([k,e],i)=>{const x=pad+(w-2*pad)*k/7.6,y=h-pad-(h-2*pad)*(e-mn)/(mx-mn);return(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join(' ')}
-function profAt(k){for(let i=1;i<PROF.length;i++){if(PROF[i][0]>=k){const a=PROF[i-1],b=PROF[i],u=(k-a[0])/Math.max(1e-6,b[0]-a[0]);return{e:a[1]+(b[1]-a[1])*u,g:(b[1]-a[1])/Math.max(1,(b[0]-a[0])*1000)}}}return{e:PROF[PROF.length-1][1],g:0}}
 window.addEventListener('DOMContentLoaded',route);
 
 
@@ -837,21 +719,20 @@ const C={
     labels:{home:'Start',cv:'Experience',work:'Work',agents:'Agents',race:'The race',contact:'Contact'},
     short:{home:'Start',cv:'Career',work:'Work',agents:'Agents',race:'Race',contact:'Contact'},
     railTag:'Data · Endurance · London',
-    railFoot:'Open to\nPM · Data · AI strategy',
+    railFoot:'Open to\nProduct · Data · AI strategy',
     cvBtn:'CV (PDF)',
-    gearK:'Gear change',gearT:'The race',
+    
     cv:{title:'Experience.'},
     work:{title:'Selected work.',lede:'Client work at 173tech. Tap a case.',
-          c1k:'Strategy',c1t:'A data roadmap for 15% growth',c1s:'Digital Ventures: 30 data sources, no shared metric definitions, and a plan to move from 9.8% to 15% growth.',
-          c2k:'Analysis',c2t:'Faster, cheaper pipelines',c2s:'dbt models and a leaner data stack on Redshift and BigQuery, feeding Looker, Metabase and Mixpanel.',
-          c3k:'AI-powered analytics',c3t:'Self-serve analytics, AI-ready',c3s:'Blink IQ 2.0: the data models behind plain-English queries for enterprise customers.'},
-    race:{title:'Make the calls. See if you\'d finish.',lede:'Trail mini-game · pick a race · stop at each numbered arch · ≈3 min',
+          c1k:'Strategy',c1t:'A data plan to reach 15% growth',
+          c2k:'Analysis',c2t:'Faster, cheaper pipelines',
+          c3k:'AI analytics',c3t:'Ask data questions in plain English'},
+    race:{title:'Make the calls. Can you finish?',lede:'Trail mini-game. Pick a race, stop at each numbered arch. About 3 min.',
           fs:'Full screen',fsx:'Exit',
-          s1:'Real · Bike',s2:'Real · Ultra',s3:'Real · Run',s4:'Real · Engine',
-          offK:'Off-trail',off:'Ultras, long days on the bike, and games. Same habit every time: read the numbers, make the call.'},
-    contact:{title:'Get in touch.',lede:'Say hello, swap race notes, or talk product, data and AI.',roles:'Open to product management, data and AI strategy roles.',back:'Back to start'}
+          s1:'Bike',s2:'Ultra',s3:'Run',s4:'Fitness',
+          offK:'Outside the game',off:'Ultras, long bike days, games. Same habit each time: read the numbers, make the call.'},
+    contact:{title:'Get in touch.',lede:'Say hello or swap race notes.',roles:'Open to product management, data and AI strategy roles.',back:'Back to start'}
 };
-function setPath(el,path){const v=path.split('.').reduce((o,k)=>o&&o[k],C);if(v!=null)el.textContent=v}
 function applyCopy(){
   $$('[data-l]').forEach(el=>el.textContent=C.labels[el.dataset.l]||'');$$('[data-ls]').forEach(el=>el.textContent=C.short[el.dataset.ls]||'');
   $$('[data-c]').forEach(el=>{const v=el.dataset.c.split('.').reduce((o,k)=>o&&o[k],C);if(v!=null)el.textContent=v});
@@ -860,24 +741,18 @@ function applyCopy(){
 applyCopy();
 
 const CASES=[
-["Digital Ventures runs classified advertising platforms in the UK, Brazil and Belgium, growing 9.8% a year with a 15% ambition. Its data sat in 30 sources and three visualisation tools, with no shared metric definitions.","A review of the data infrastructure, a half-day strategy workshop, a shared data dictionary with agreed KPIs, a first revenue dashboard, and a prioritised roadmap weighing time, cost and return.","£267,000+ in identified annual savings, including a 40% BigQuery cost reduction (£17k+) found in the architecture review.","https://173tech.com/digital-ventures/","Read the 173tech case study"],
-["Client work at 173tech (client not named), with data pipelines on Redshift and BigQuery feeding dashboards in Looker, Metabase and Mixpanel.","Developed dbt data models and enhanced the data stack.","Pipeline run times cut 4× and costs cut 85×."],
-["Blink's customer analytics product ran on an undocumented, untested legacy stack and static Power BI dashboards. Blink rebuilt it as Blink IQ 2.0 on ThoughtSpot with AI-powered natural-language querying.","A data dictionary covering every metric, dimension and filter; a tested, documented dbt codebase replacing the legacy transformations; models, naming and metric definitions built for ThoughtSpot's natural-language engine.","7 data domains modelled; the full model suite designed, built, tested and documented in 8 weeks. Customers can build their own dashboards and ask questions in plain English.","https://173tech.com/blink/","Read the 173tech case study"]];
+["Digital Ventures runs classified ad sites in the UK, Brazil and Belgium. Growth was 9.8% a year; the goal was 15%. Its data sat in 30 sources and 3 reporting tools, with no shared definitions.","Reviewed the data setup. Ran a half-day workshop. Agreed KPIs and a shared data dictionary. Built a first revenue dashboard and a roadmap ranked by time, cost and return.","Found £267,000+ in yearly savings, including 40% off BigQuery costs (£17k+).","https://173tech.com/digital-ventures/","Read the 173tech case study"],
+["Client not named. Data pipelines on Redshift and BigQuery fed dashboards in Looker, Metabase and Mixpanel.","Built dbt data models and improved the data stack.","Pipeline run times cut 4×, costs cut 85×."],
+["Blink's customer analytics ran on an undocumented, untested old stack and static Power BI dashboards. Blink rebuilt it as Blink IQ 2.0 on ThoughtSpot, so users can ask questions in plain English.","Wrote a data dictionary for every metric, dimension and filter. Replaced the old transformations with tested, documented dbt code. Built the models so ThoughtSpot can answer plain-English questions.","7 areas of data modelled. The full set of models was designed, built, tested and documented in 8 weeks. Customers can build their own dashboards and ask questions in plain English.","https://173tech.com/blink/","Read the 173tech case study"]];
 let openCase=-1;
 document.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const i=+c.dataset.case;const d=$('#detail');
  if(openCase===i){openCase=-1;d.classList.remove('on');c.classList.remove('open');return}
  openCase=i;$$('.card').forEach(x=>x.classList.toggle('open',x===c));$('#dc').textContent=CASES[i][0];$('#da').textContent=CASES[i][1];$('#do').textContent=CASES[i][2];const L=CASES[i][3];if(L){const k=document.createElement('a');k.href=L;k.target='_blank';k.rel='noopener';k.className='srcl';k.textContent=CASES[i][4]+' →';$('#do').appendChild(document.createElement('br'));$('#do').appendChild(k)}if(matchMedia('(max-width:760px)').matches)c.after(d);else $('.cards').after(d);d.classList.add('on');if(matchMedia('(max-width:760px)').matches)setTimeout(()=>window.scrollTo({top:c.getBoundingClientRect().top+scrollY-66,behavior:RM?'auto':'smooth'}),60)});
 
-/* gear shift: flash opens from the Race checkpoint */
-function gearIn(swap){const g=$('#gear');const src=[...$$('[data-go=race]')].find(a=>a.offsetParent)||$('#raceLink');const r=src.getBoundingClientRect();
- g.style.setProperty('--gx',(r.left+14)+'px');g.style.setProperty('--gy',(r.top+r.height/2)+'px');g.className='';void g.offsetWidth;g.className='in';
- setTimeout(()=>{swap();g.className='in out'},700);setTimeout(()=>g.className='',1200)}
-function gearOut(swap){const g=$('#gear');g.className='back';void g.offsetWidth;g.className='back in';setTimeout(()=>{swap();g.className='back out'},260);setTimeout(()=>g.className='',700)}
-
-/* small waves on case cards (decorative) */
-function waves(){ $$('.card canvas').forEach(c=>{const r=c.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.scale(d,d);const n=44,bw=r.width/n,s=+c.dataset.seed;
-  for(let i=0;i<n;i++){const v=.25+.6*Math.abs(Math.sin(i*.37*s+s)*Math.cos(i*.11+s*2));const h=v*r.height;x.fillStyle=i>n*.72?'#E8843C':'rgba(241,238,230,.22)';x.fillRect(i*bw+1,(r.height-h)/2,Math.max(1,bw-2.2),h)}})}
-window.onTab=t=>{if(t==='race')requestAnimationFrame(fitRace);if(t!=='race')document.body.classList.remove('fs')};
+window.onTab=t=>{if(t==='race')requestAnimationFrame(fitRace);if(t!=='race')document.body.classList.remove('fs');if(t==='agents')loadAgent()};
+/* load heavy parts late: the agent runner on the Agents tab, the 3D backdrop after the page has loaded */
+let agL=0;function loadAgent(){if(agL)return;agL=1;const s=document.createElement('script');s.src='./assets/race-agent-web.js';document.body.appendChild(s)}
+window.addEventListener('load',()=>{const go=()=>{const f=$('#land3d');if(f&&!f.getAttribute('src'))f.src=f.dataset.src};'requestIdleCallback' in window?requestIdleCallback(go,{timeout:1500}):setTimeout(go,300)});
 
 /* full-screen game on mobile */
 function fsOn(){document.body.classList.add('fs');const f=$('#game');try{f.contentWindow&&f.contentWindow.dispatchEvent(new Event('resize'))}catch(e){}}
@@ -905,12 +780,10 @@ function landingStart(){
   const boot=()=>{const w=landWin();if(w&&w.__landReady){setLand(entered?1:0);return}setTimeout(boot,60)};
   boot();
 }
-/* V3: two doors + visitor mode */
-function setMode(m){document.body.dataset.mode=m;try{localStorage.setItem('eb-mode',m)}catch(e){}}
-try{const m0=localStorage.getItem('eb-mode');if(m0==='jury'||m0==='participant')document.body.dataset.mode=m0}catch(e){}
-let doorT=0;
-document.addEventListener('click',e=>{const d=e.target.closest('[data-door]');if(!d)return;e.preventDefault();const m=d.dataset.door;setMode(m);const go=m==='jury'?'work':'race';
-  clearTimeout(doorT);if(!entered&&!RM){enterTrail(1500);doorT=setTimeout(()=>{location.hash=go},1150)}else{entered=true;document.body.classList.add('entered');location.hash=go}});
+/* entrance: one button, same fly-in, then the race */
+let startT=0;
+document.addEventListener('click',e=>{if(!e.target.closest('#startgo'))return;e.preventDefault();
+  clearTimeout(startT);if(!entered&&!RM){enterTrail(1500);startT=setTimeout(()=>{location.hash='race'},1150)}else{entered=true;document.body.classList.add('entered');location.hash='race'}});
 function fitRace(){const h=$('.race-head');if(h&&h.offsetHeight)document.documentElement.style.setProperty('--rh',h.offsetHeight+'px')}
 window.addEventListener('resize',fitRace);
 window.addEventListener('wheel',e=>{if(curTab!=='home'||entered)return;if(e.deltaY>18){e.preventDefault();enterTrail()}},{passive:false});
@@ -923,7 +796,7 @@ document.addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.
 
 /* V6: watch-style sound (Web Audio, no files) + run animation + disclosures */
 const SND={ctx:null,m:null};
-function sndPref(){try{const v=localStorage.getItem('eb-sound');if(v==='1'||v==='0')return v==='1'}catch(e){}return document.body.dataset.mode==='participant'}
+function sndPref(){try{const v=localStorage.getItem('eb-sound');if(v==='1'||v==='0')return v==='1'}catch(e){}return false}
 function sndPaint(){const on=sndPref();$$('[data-snd]').forEach(b=>{b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Sound on':'Sound off');b.classList.toggle('on',on);const t=b.querySelector('span');if(t)t.textContent=on?'Sound on':'Sound off'})}
 function actx(){if(!sndPref())return null;try{if(!SND.ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;SND.ctx=new A();SND.m=SND.ctx.createGain();SND.m.gain.value=.1;const lp=SND.ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;SND.m.connect(lp);lp.connect(SND.ctx.destination)}if(SND.ctx.state==='suspended')SND.ctx.resume();return SND.ctx}catch(e){return null}}
 function tone(f,at,dur,type,vol,f2){const a=SND.ctx;if(!a||!sndPref()||a.state!=='running')return;const t=a.currentTime+.005+(at||0),o=a.createOscillator(),g=a.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
@@ -937,7 +810,6 @@ const SFX={
 document.addEventListener('pointerdown',()=>{if(sndPref())actx()},{capture:true});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-snd]');if(!b)return;e.preventDefault();const on=!sndPref();try{localStorage.setItem('eb-sound',on?'1':'0')}catch(_){}sndPaint();if(on){actx();setTimeout(()=>SFX.click(),30)}});
 sndPaint();
-const _setMode=setMode;setMode=function(m){_setMode(m);sndPaint();if(sndPref())actx()};
 window.addEventListener('hashchange',()=>SFX.click());
 document.addEventListener('ra:door',()=>SFX.click());
 document.addEventListener('ra:start',()=>SFX.beep());
@@ -951,7 +823,7 @@ document.addEventListener('ra:done',e=>{
    const g=/guardrail_gate/.test(li.textContent);if(g&&bad){li.classList.add('alarm');SFX.low()}else SFX.tick(i);
    setTimeout(()=>li.classList.remove('lit'),360)},110*i+40));
  setTimeout(finish,110*lis.length+160)});
-const CHIPD=['Every weekday around 08:00 UK time: the web and public X scanned for AI news, every item verified against its source, then 5–7 ranked updates or a one-line quiet-day note.','Twice-daily check-ins and a Monday review on COROS and Garmin data. It flags stale logins or missing data instead of guessing, then prescribes swim, run and bike blocks.'];
+const CHIPD=['Every weekday around 08:00 UK time it scans the web and public X for AI news, checks each item against its source, then sends 5–7 ranked updates (or a one-line note on quiet days).','Checks in twice a day and reviews each Monday, using COROS and Garmin data. If a login is stale or data is missing, it says so instead of guessing. Then it sets swim, run and bike training.'];
 document.addEventListener('click',e=>{const c=e.target.closest('[data-chip]');if(!c)return;const d=$('#agChipD'),i=+c.dataset.chip,open=c.getAttribute('aria-expanded')==='true';
  $$('[data-chip]').forEach(x=>x.setAttribute('aria-expanded','false'));
  if(open){d.hidden=true;return}c.setAttribute('aria-expanded','true');d.textContent=CHIPD[i];d.hidden=false;d.classList.remove('in');void d.offsetWidth;d.classList.add('in');SFX.click()});
@@ -986,5 +858,5 @@ window.addEventListener('hashchange',()=>{if(FT.on&&parseHash().t!=='cv'&&parseH
 document.addEventListener('keydown',e=>{if(!FT.on)return;const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
  if(e.key==='ArrowRight'){e.preventDefault();ftGo(1)}else if(e.key==='ArrowLeft'){e.preventDefault();ftGo(-1)}else if(e.key==='Escape'){ftStop();location.hash='home'}});
 </script>
-<script src="./assets/race-agent-web.js" defer></script>
+
 </body></html>

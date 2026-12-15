@@ -255,7 +255,7 @@ function render(R) {
 const PRESETS = [
   () => ({name: 'Playa Blanca 5K swim', discipline: 'open_water_swim', date: plusDays(1), start: '09:00', lat: 28.86, lon: -13.83, km: 5, pace: '1:35'}),
   () => ({name: 'Surrey Hills 25K trail', discipline: 'trail_run', date: plusDays(1), start: '09:00', lat: '', lon: '', km: '', pace: '4:24', gpx: 'assets/sample_trail_25k.gpx'}),
-  () => ({name: '45-day guardrail test', discipline: 'open_water_swim', date: plusDays(45), start: '09:00', lat: 28.86, lon: -13.83, km: 5, pace: '1:35'}),
+  () => ({name: '45-day safety test', discipline: 'open_water_swim', date: plusDays(45), start: '09:00', lat: 28.86, lon: -13.83, km: 5, pace: '1:35'}),
 ];
 let last = null, gpxFile = null, presetGpx = null, busy = false;
 
