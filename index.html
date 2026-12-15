@@ -463,6 +463,43 @@ body.ft .ftbar{display:flex}
  .kp .num{flex-wrap:wrap}
  body.ft #t-cv .wrap{padding-bottom:190px}
 }
+
+/* V7.2: progress line, stop transitions, Back/Next as quiet fallbacks */
+:root{--ph:26px}
+html{overscroll-behavior-y:contain}
+#prog{position:fixed;top:0;left:var(--rail);right:0;height:var(--ph);z-index:15;padding:0 56px;pointer-events:none;background:linear-gradient(180deg,rgba(14,18,15,.94) 55%,rgba(14,18,15,0))}
+#prog[hidden]{display:none}
+body.fs #prog{display:none!important}
+#prog .pt{position:relative;height:100%;max-width:928px}
+#prog svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#prog polyline{fill:none;stroke:rgba(241,238,230,.18);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#prog .pf{transition:clip-path .6s cubic-bezier(.3,.9,.3,1)}#prog .pf polyline{stroke:var(--amber)}
+#prog .pd{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;background:none;border:0;padding:0}
+#prog .pd::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;border:1.5px solid #5F665A;background:var(--bg);transition:background .3s,border-color .3s}
+#prog .pd[data-t=race]::before{border-color:var(--amber)}
+#prog .pd.done::before{background:#5F665A}
+#prog .pd:hover::before,#prog .pd:focus-visible::before{border-color:var(--ink)}
+#prog .pd:focus-visible{outline:none}
+#prog .pd.on::before{background:var(--amber);border-color:var(--amber)}
+#prog .pr{position:absolute;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-radius:50%;background:radial-gradient(circle,rgba(242,179,61,.5),rgba(242,179,61,0) 70%);pointer-events:none;transition:left .6s cubic-bezier(.3,.9,.3,1),top .6s cubic-bezier(.3,.9,.3,1)}
+body.prog:not(.fs) #t-cv .wrap{padding-top:calc(var(--ph) + 6px)}
+body.prog:not(.fs) #t-race .race-head{margin-top:var(--ph)}
+body.prog:not(.fs) .frame{height:calc(100vh - 70px - var(--ph))}
+@media (max-width:760px){
+ #prog{top:54px;left:0;padding:0 18px}
+ body.prog:not(.fs) .frame{height:calc(100svh - 54px - 64px - var(--rh,92px) - var(--ph))}
+}
+body[data-dir=fwd] section.tab.pre{transform:translateY(20px)}
+body[data-dir=back] section.tab.pre{transform:translateY(-20px)}
+body[data-dir=back] section.tab.leave{transform:translateY(10px)}
+@keyframes ftin{from{opacity:0;transform:translateY(var(--d,18px))}to{opacity:1;transform:none}}
+.stop.inf,.ft-end.inf{animation:ftin .45s cubic-bezier(.2,.9,.3,1)}
+.stop.inb,.ft-end.inb{--d:-18px;animation:ftin .45s cubic-bezier(.2,.9,.3,1)}
+.next .nx,.offtrail .nx{display:flex;align-items:center;gap:20px}
+.offtrail .nx{margin-left:auto}.offtrail .nx a{margin-left:0}
+.next a{font-size:13.5px;color:var(--mute)}.next a:hover{color:var(--amber)}
+@media (max-width:760px){.offtrail .nx{margin-left:0}}
+@media (prefers-reduced-motion:reduce){#prog .pf,#prog .pr,#prog .pd::before{transition:none}.stop.inf,.stop.inb,.ft-end.inf,.ft-end.inb{animation:none}body[data-dir] section.tab.pre,body[data-dir] section.tab.leave{transform:none}}
 </style></head>
 <body>
 <aside class="rail">
@@ -542,7 +579,7 @@ body.ft .ftbar{display:flex}
    </details>
   </div>
  </div>
- <div class="next"><span class="mono">02 / 06</span><a data-go="work">Next · <span data-l="work"></span> →</a></div>
+ <div class="next"><span class="mono">02 / 06</span><span class="nx"><a class="bk" data-go="home">← Back</a><a data-go="work">Next · <span data-l="work"></span> →</a></span></div>
 </div></section>
 <!-- WORK -->
 <section class="tab" id="t-work"><div class="wrap" style="padding-top:64px">
@@ -563,7 +600,7 @@ body.ft .ftbar{display:flex}
   <li><a href="https://173tech.com/simplifyvms/" target="_blank" rel="noopener">SimplifyVMS →</a><span>Found $330,000+ in yearly tech savings. Client onboarding down 75%.</span></li>
   <li><a href="https://173tech.com/digital-ventures-revenue-intelligence/" target="_blank" rel="noopener">Digital Ventures: revenue intelligence →</a><span>84 KPIs, under 0.01% revenue reconciliation gap, automated executive dashboard.</span></li>
  </ul></details>
- <div class="next"><span class="mono">03 / 06</span><a data-go="agents">Next · <span data-l="agents"></span> →</a></div>
+ <div class="next"><span class="mono">03 / 06</span><span class="nx"><a class="bk" data-go="cv">← Back</a><a data-go="agents">Next · <span data-l="agents"></span> →</a></span></div>
 </div></section>
 <!-- AGENTS -->
 <section class="tab" id="t-agents"><div class="wrap ag">
@@ -640,7 +677,7 @@ body.ft .ftbar{display:flex}
    <div class="chips2 prin2"><span>Clean data first</span><span>Code does the maths</span><span>Human approves</span><span>Daily use, not demos</span></div>
   </div>
  </div>
- <div class="next"><span class="mono">04 / 06</span><a data-go="race">Next · <span data-l="race"></span> →</a></div>
+ <div class="next"><span class="mono">04 / 06</span><span class="nx"><a class="bk" data-go="work">← Back</a><a data-go="race">Next · <span data-l="race"></span> →</a></span></div>
 </div></section>
 <!-- RACE -->
 <section class="tab" id="t-race">
@@ -653,7 +690,7 @@ body.ft .ftbar{display:flex}
   <div><span class="mono" data-c="race.s3"></span><b>≈2,800 km</b><span>run since 2020</span></div>
   <div><span class="mono" data-c="race.s4"></span><b>59</b><span>VO2 Max</span></div>
  </div>
- <div class="offtrail"><span class="mono" data-c="race.offK"></span><p data-c="race.off"></p><a data-go="contact"><span data-l="contact"></span> →</a></div>
+ <div class="offtrail"><span class="mono" data-c="race.offK"></span><p data-c="race.off"></p><span class="nx"><a class="bk" data-go="agents">← Back</a><a data-go="contact"><span data-l="contact"></span> →</a></span></div>
 </section>
 <!-- CONTACT -->
 <section class="tab" id="t-contact"><div class="wrap contact">
@@ -668,9 +705,10 @@ body.ft .ftbar{display:flex}
   <a href="./Emeric-Bucaille-CV.pdf" download="Emeric-Bucaille-CV.pdf" class="cvrow"><span class="mono">PDF</span><b>Download CV</b><span>↓</span></a>
   <div class="static"><span class="mono">Based in</span><b>London, UK · GMT/BST</b><span></span></div>
  </div>
- <div class="next"><span class="mono">06 / 06</span><a data-go="home"><span data-c="contact.back"></span> ↺</a></div>
+ <div class="next"><span class="mono">06 / 06</span><span class="nx"><a class="bk" data-go="race">← Back</a><a data-go="home"><span data-c="contact.back"></span> ↺</a></span></div>
 </div></section>
 </main>
+<nav id="prog" aria-label="Progress along the trail" hidden></nav>
 <div class="ftbar" id="ftbar" role="group" aria-label="Fast travel controls"><button type="button" id="ftprev">← Previous</button><span class="mono" id="ftpos" aria-live="polite">Stop 1 / 5</span><button type="button" id="ftnext">Next →</button><button type="button" class="ftx" id="ftexit">Back to normal play</button></div>
 <div id="note"></div>
 <script>
@@ -684,7 +722,7 @@ function route(){const {t,v}=parseHash();if(v)variant=v;showTab(t)}
 let navT=0;const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function showTab(t){
   if(t===curTab){if(t==='race')syncGame();return}
-  const prev=curTab;curTab=t;
+  const prev=curTab;curTab=t;if(prev!==null)document.body.dataset.dir=TABS.indexOf(t)<TABS.indexOf(prev)?'back':'fwd';if(window.progRender)progRender();
   $$('[data-go]').forEach(a=>a.classList.toggle('on',a.dataset.go===t));
   const out=prev?$('#t-'+prev):null;
   const swap=()=>{document.body.classList.remove('rail-in');document.body.dataset.tab=t;
@@ -786,11 +824,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#startgo'))return;e.
   clearTimeout(startT);if(!entered&&!RM){enterTrail(1500);startT=setTimeout(()=>{location.hash='race'},1150)}else{entered=true;document.body.classList.add('entered');location.hash='race'}});
 function fitRace(){const h=$('.race-head');if(h&&h.offsetHeight)document.documentElement.style.setProperty('--rh',h.offsetHeight+'px')}
 window.addEventListener('resize',fitRace);
-window.addEventListener('wheel',e=>{if(curTab!=='home'||entered)return;if(e.deltaY>18){e.preventDefault();enterTrail()}},{passive:false});
-let touchY=null;
-window.addEventListener('touchstart',e=>{if(curTab==='home'&&!entered)touchY=e.touches[0].clientY},{passive:true});
-window.addEventListener('touchend',e=>{if(touchY==null||entered||curTab!=='home')return;const y=e.changedTouches[0].clientY;if(touchY-y>36)enterTrail();touchY=null},{passive:true});
-document.addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('button,a'))return;if(curTab==='home'&&!entered&&(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'||e.key==='PageDown')){e.preventDefault();enterTrail()}});
+document.addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('button,a'))return;if(curTab==='home'&&!entered&&(e.key==='Enter'||e.key===' '||e.key==='PageDown')){e.preventDefault();enterTrail()}});
 
 
 
@@ -831,7 +865,7 @@ document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('de
 
 /* V7: Fast travel. Same journey (the five stops), no gameplay. */
 const FT={on:false,i:0,n:5};
-function ftRender(){
+function ftRender(dir){
   const stops=$$('#stops .stop');const last=FT.i>=FT.n;
   stops.forEach((el,k)=>el.classList.toggle('cur',k===FT.i));
   $('#t-cv').classList.toggle('ft-last',last);
@@ -839,6 +873,8 @@ function ftRender(){
   $('#ftpos').textContent=last?'End of trail':'Stop '+(FT.i+1)+' / '+FT.n;
   $('#ftprev').disabled=FT.i===0;$('#ftnext').disabled=last;
   const cur=stops[FT.i];if(cur){const d=cur.querySelector('details');if(d)d.open=false}
+  const el=last?$('#ftend'):cur;if(dir&&el&&!RM){el.classList.remove('inf','inb');void el.offsetWidth;el.classList.add(dir>0?'inf':'inb')}
+  progRender();
 }
 function ftStart(){
   FT.on=true;FT.i=0;entered=true;document.body.classList.add('entered','ft');ftRender();
@@ -848,15 +884,79 @@ function ftStart(){
 function ftStop(toHash){
   if(!FT.on)return;FT.on=false;document.body.classList.remove('ft');$('#t-cv').classList.remove('ft-last');
   $$('#stops .stop').forEach(el=>el.classList.remove('cur'));
+  progRender();
 }
-function ftGo(d){if(!FT.on)return;FT.i=Math.max(0,Math.min(FT.n,FT.i+d));ftRender();window.scrollTo(0,0)}
+function ftGo(d){if(!FT.on)return;FT.i=Math.max(0,Math.min(FT.n,FT.i+d));ftRender(d);window.scrollTo(0,0)}
 $('#ftgo').addEventListener('click',ftStart);
+/* V7.2: one run. Scroll, swipe, arrow keys and progress dots all move between the same stops. */
+const PORD=['cv','work','agents','race','contact'];
+const PROF5=[.82,.62,.68,.34,.16],PROF6=[.84,.66,.72,.5,.32,.14];
+let progKind='';
+function progRender(){
+  const el=$('#prog');if(!el)return;
+  const ft=FT.on,i=ft?FT.i:PORD.indexOf(curTab);
+  if(!ft&&i<0){el.hidden=true;document.body.classList.remove('prog');return}
+  const n=ft?FT.n+1:PORD.length,prof=n===6?PROF6:PROF5,kind=ft?'ft':'tabs';
+  const X=k=>2+96*k/(n-1),Y=k=>2+20*prof[k];
+  if(progKind!==kind){progKind=kind;
+    const pts=prof.map((_,k)=>X(k).toFixed(1)+','+Y(k).toFixed(1)).join(' ');
+    const svg=c=>'<svg class="'+c+'" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'"/></svg>';
+    el.innerHTML='<div class="pt">'+svg('pb')+svg('pf')+prof.map((_,k)=>{const lab=ft?(k<FT.n?'Stop '+(k+1):'End'):C.labels[PORD[k]];
+      return '<button type="button" class="pd" data-k="'+k+'" data-t="'+(ft?'':PORD[k])+'" style="left:'+X(k)+'%;top:'+(Y(k)/24*100)+'%" aria-label="'+lab+'" title="'+lab+'"></button>'}).join('')+'<i class="pr" aria-hidden="true"></i></div>'}
+  el.hidden=false;document.body.classList.add('prog');
+  el.querySelectorAll('.pd').forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i);if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  const r=el.querySelector('.pr');r.style.left=X(i)+'%';r.style.top=(Y(i)/24*100)+'%';
+  el.querySelector('.pf').style.clipPath='inset(0 '+(100-X(i))+'% 0 0)';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#prog .pd');if(!b)return;e.preventDefault();const k=+b.dataset.k;
+  if(FT.on){const d=k-FT.i;if(d){FT.i=k;ftRender(d);window.scrollTo(0,0)}}else if(location.hash!=='#'+PORD[k])location.hash=PORD[k]});
+/* one step per gesture */
+let stepAt=0;
+function stepStop(d){
+  const now=performance.now();if(now-stepAt<520)return false;let ok=false;
+  if(FT.on){const j=FT.i+d;if(j>=0&&j<=FT.n){ftGo(d);ok=true}}
+  else if(curTab==='home'&&!entered){if(d>0){enterTrail();ok=true}}
+  else{const j=TABS.indexOf(curTab)+d;if(j>=0&&j<TABS.length){location.hash=TABS[j];ok=true}}
+  if(ok)stepAt=now;return ok}
+const pageTop=()=>(document.scrollingElement||document.documentElement).scrollTop<=1;
+const pageEnd=()=>{const s=document.scrollingElement||document.documentElement;return s.scrollTop+innerHeight>=s.scrollHeight-2};
+const atEdge=d=>d>0?pageEnd():pageTop();
+const noSwipe=el=>!!(el&&el.closest&&el.closest('input,select,textarea,[contenteditable],iframe,[data-noswipe]'));
+function innerScroll(el,d){for(let e=el;e&&e!==document.body&&e!==document.documentElement;e=e.parentElement){
+  const o=getComputedStyle(e).overflowY;if((o==='auto'||o==='scroll')&&e.scrollHeight>e.clientHeight+1){if(d>0?e.scrollTop+e.clientHeight<e.scrollHeight-1:e.scrollTop>0)return true}}return false}
+/* wheel: only a gesture that STARTS at the top or bottom edge of the page moves a stop; everything else scrolls normally */
+let wLast=0,wAcc=0,wDir=0,wOwn=false,wLock=false,wLockEnd=0;
+window.addEventListener('wheel',e=>{
+  if(e.ctrlKey||document.body.classList.contains('fs'))return;
+  const dy=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1);if(Math.abs(dy)<Math.abs(e.deltaX)||!dy)return;
+  const now=performance.now(),gap=now-wLast;wLast=now;const d=dy>0?1:-1;
+  if(wLock){if(now>=wLockEnd&&gap>110)wLock=false;else{if(wOwn)e.preventDefault();return}}
+  if(gap>150||d!==wDir){wDir=d;wAcc=0;wOwn=!noSwipe(e.target)&&!innerScroll(e.target,d)&&atEdge(d)}
+  if(!wOwn)return;e.preventDefault();wAcc+=Math.abs(dy);
+  if(wAcc>=50){wAcc=0;if(stepStop(d)){wLock=true;wLockEnd=now+700}}
+},{passive:false});
+/* swipe: same rule, decided when the finger lifts */
+let tS=null;
+document.addEventListener('touchstart',e=>{if(e.touches.length!==1||document.body.classList.contains('fs')){tS=null;return}
+  const t=e.touches[0];tS={x:t.clientX,y:t.clientY,t:performance.now(),top:pageTop(),end:pageEnd(),el:e.target}},{passive:true});
+document.addEventListener('touchcancel',()=>{tS=null},{passive:true});
+document.addEventListener('touchend',e=>{if(!tS)return;const s=tS;tS=null;const t=e.changedTouches[0],dy=s.y-t.clientY,dx=s.x-t.clientX;
+  if(Math.abs(dy)<48||Math.abs(dy)<Math.abs(dx)*1.4||performance.now()-s.t>900)return;
+  const d=dy>0?1:-1;if(d>0?!(s.end&&pageEnd()):!(s.top&&pageTop()))return;
+  if(noSwipe(s.el)||innerScroll(s.el,d))return;stepStop(d)},{passive:true});
+/* keys: left/right always; up/down only when the page cannot scroll further that way */
+document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.repeat||document.body.classList.contains('fs')||noSwipe(e.target))return;
+  const k=e.key,d=k==='ArrowRight'||k==='ArrowDown'?1:k==='ArrowLeft'||k==='ArrowUp'?-1:0;if(!d)return;
+  if((k==='ArrowDown'||k==='ArrowUp')&&!atEdge(d))return;
+  e.preventDefault();stepStop(d)});
+
 $('#ftprev').addEventListener('click',()=>ftGo(-1));
 $('#ftnext').addEventListener('click',()=>ftGo(1));
 $('#ftexit').addEventListener('click',()=>{ftStop();location.hash='home'});
 window.addEventListener('hashchange',()=>{if(FT.on&&parseHash().t!=='cv'&&parseHash().t!=='contact')ftStop();else if(FT.on&&parseHash().t==='contact')ftStop()});
 document.addEventListener('keydown',e=>{if(!FT.on)return;const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
- if(e.key==='ArrowRight'){e.preventDefault();ftGo(1)}else if(e.key==='ArrowLeft'){e.preventDefault();ftGo(-1)}else if(e.key==='Escape'){ftStop();location.hash='home'}});
+ if(e.key==='Escape'){ftStop();location.hash='home'}});
 </script>
 
 </body></html>
